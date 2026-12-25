@@ -69,7 +69,7 @@ details summary{cursor:pointer;color:var(--red);font-size:17px;padding:12px 0;mi
 nav,#fab{transition:visibility 0s .35s}
 .ops .up{margin-top:0}
 body[data-v=write] #fab{display:none}@media(max-width:759px){[data-v=day] .hero .art{height:150px;object-fit:contain;margin:0 auto}.prog{gap:0 10px}.prog a::before{width:16px;height:16px}}
-#login{max-width:440px}
+#login{max-width:440px}input.dir{font-size:21px;flex:1}.dir+.ck{flex:none}
 body:not(.ai) [data-ask]{display:none}mark{background:none;color:var(--red);text-decoration:underline}
 </style>
 <main id="m"><div class="top"><div class="in"><h1>我的手帳 2027</h1><p class="mut" style="padding:20px 0 60px">正在打開你的手帳</p></div></div></main>
@@ -80,7 +80,7 @@ body:not(.ai) [data-ask]{display:none}mark{background:none;color:var(--red);text
 {
 const FIN=/*FIN*/,TEC=/*TEC*/,TH=/*TH*/,HOL=/*HOL*/;
 const C=[['w','工作與專題'],['l','學習'],['s','Side project'],['i','興趣與出門'],['p','滑手機'],['z','睡眠']];
-const ZH='一二三四五六日',VN=['有智慧','有表達力','有成就','財務自主','有品味且健康'],VS=['讀幾頁，寫一句自己的看法','用英文錄一分鐘，說今天的收穫','專案往前一小步','弄懂一個理財名詞','唱一首歌、走路、運動'];
+const ZH='一二三四五六日';
 const $=s=>document.querySelector(s),M=$('#m'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const D=(m,d)=>new Date(2027,m-1,d),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),wd=d=>(d.getDay()+6)%7,md=d=>`${d.getMonth()+1}.${d.getDate()}`;
 const J=D(1,1),A=new Date(2026,11,25),Z=D(12,31),days=[];for(let d=A;d<=Z;d=add(d,1))days.push(d);
@@ -100,7 +100,8 @@ idea:{name:'點子',why:'為什麼想做',heart:'心動（1–5）',dec:'決定'
 book:{name:'名稱',type:'類型',date:'看完',one:'一句話：在說什麼',q1:'喜歡的句子 1',q2:'喜歡的句子 2',q3:'喜歡的句子 3',gain:'收穫',spark:'啟發',tryit:'想試的一件事'}};
 for(let i=0;i<7;i++)LB.week['n'+i]='下週週'+ZH[i];
 for(const g of[1,2]){LB.month[`g${g}_goal`]=`目標 ${g}：這個月完成`;LB.month[`g${g}_fin`]=`目標 ${g}：做到什麼算完成`;for(let j=1;j<6;j++)LB.month[`g${g}_w${j}`]=`目標 ${g}：第 ${j} 週做哪一步`;LB.q[`g${g}_goal`]=`目標 ${g}：我要完成`;LB.q[`g${g}_why`]=`目標 ${g}：為什麼是現在`;LB.q[`g${g}_fin`]=`目標 ${g}：做到什麼算完成`;for(let j=1;j<4;j++)LB.q[`g${g}_m${j}`]=`目標 ${g}：第 ${j} 個月做哪一塊`}
-VN.forEach((v,i)=>{LB.vision['v'+i]=v;LB.vision['see'+i]=v+'：今年要看到';LB.vision['first'+i]=v+'：第一步'});
+const DIR=[0,1,2,3,4],dn=i=>String(get('vision','n'+i)||'').trim();
+for(const i of DIR){LB.vision['n'+i]='方向 '+(i+1);for(const[k,l]of[['v','是什麼樣子'],['see','今年要看到'],['first','第一步'],['d','每天可以做']])LB.vision[k+i]=`方向 ${i+1}：${l}`}
 /* store: S = saved, P = not yet confirmed, kept on this device until the cloud has it */
 let S={},P={},col=null,uid=null,ready=false,dead='',AS=null,DL=null,tmr,busy=false;
 try{const x=JSON.parse(localStorage.getItem('planner27')||'{}');P=x.P||{};uid=x.uid||null}catch{}
@@ -180,9 +181,9 @@ month(m){m=Math.min(12,Math.max(1,+m||mo(cur())));const id='month-'+String(m).pa
  <p class="row" style="margin-top:12px;gap:4px 18px">${[...new Set(ds.map(wk))].map(w=>`<a href="#week-${w}" style="padding:8px 0">第 ${w} 週</a>`).join('')}</p></div>
  <div class="sec"><h2>${m} 月目標</h2><p class="mut">從季目標拆下來。這個月的名詞：${TH[m-1][0]}、${TH[m-1][1]}</p><div class="two">${[1,2].map(g=>`${T(id,`g${g}_goal`,`目標 ${g}：這個月完成`)}${T(id,`g${g}_fin`,'做到什麼算完成')}${DT('mw'+g,[1,2,3,4,5].some(j=>get(id,`g${g}_w${j}`)),'拆成每週一步',`<div class="ops">${ASK(`month|${id}|${g}`,'請 Claude 幫我拆')}</div>`+[1,2,3,4,5].map(j=>T(id,`g${g}_w${j}`,`第 ${j} 週`,{s:1})).join(''))}`).map((h,i)=>i?DT('mg2',get(id,'g2_goal'),'加第二個目標',h):h).map(h=>`<div>${h}</div>`).join('')}</div></div>
  <div class="sec"><h2>${m} 月反思</h2><div class="two"><div><p class="f">月目標做到了嗎？</p>${OP(id,'status',['做到了','一部分','還沒有'])}${T(id,'evid','證據',{r:2})}${T(id,'energy','哪件事讓我有精神？',{r:3})}</div><div><p class="f">時間花在哪裡？</p>${bar(ds,1)}${T(id,'time','和我想要的一樣嗎？',{r:2})}</div></div>
- <p class="f">哪一塊願景被我忽略了？</p><div class="ops">${VN.map(v=>`<button data-miss="${id}|${v}" aria-pressed="${miss.split('、').includes(v)}">${v}</button>`).join('')}</div><div class="two">${T(id,'more','下個月多做',{r:2})}${T(id,'less','下個月少做',{r:2})}</div></div></div>`},
+ <p class="f">哪一塊願景被我忽略了？</p>${DIR.some(dn)?'':'<p class="mut">先到<a href="#vision">目標頁</a>寫下你的方向，這裡就能選。</p>'}<div class="ops">${DIR.map(i=>esc(dn(i).replace(/[、|]/g,' '))).filter(Boolean).map(v=>`<button data-miss="${id}|${v}" aria-pressed="${miss.split('、').includes(v)}">${v}</button>`).join('')}</div><div class="two">${T(id,'more','下個月多做',{r:2})}${T(id,'less','下個月少做',{r:2})}</div></div></div>`},
 vision(){const id='vision',on='vision';return top(`<input type="text" id="vt" aria-label="願景的一句話" data-d="vision" data-k="title" value="${esc(get(id,'title'))}" placeholder="用一句話寫下你的願景" style="font:400 32px/1.3 var(--n);color:var(--red);background:none;padding:0">`,GT(on))+
- `<div class="in">${ART('vision','鋼筆畫：檯燈、扶手椅和一疊書')}<div class="sec">${T(id,'say','我想成為',{r:2})}${T(id,'wed','一年後的普通星期三，我怎麼過？',{r:4})}</div><div style="padding:26px 4px 0"><h2>年度目標</h2><p class="mut">不用五塊都追，勾出最想先做的一兩塊。</p></div>${VN.map((v,i)=>`<div class="sec"><div class="row sp"><h3>${v}</h3>${CK(id,'star'+i,'今年主攻')}</div><p>${esc(get(id,'v'+i))}</p>${DT('v'+i,get(id,'star'+i)||get(id,'see'+i),'寫今年要看到什麼',`<div class="two"><div>${T(id,'see'+i,'今年要看到')}${T(id,'first'+i,'第一步')}<p class="mut" style="margin-top:8px">每天可以做：${VS[i]}</p></div><div>${T(id,'v'+i,'對我來說是什麼樣子',{r:2})}</div></div>`)}</div>`).join('')}</div>`},
+ `<div class="in">${ART('vision','鋼筆畫：檯燈、扶手椅和一疊書')}<div class="sec">${T(id,'say','我想成為',{r:2})}${T(id,'wed','一年後的普通星期三，我怎麼過？',{r:4})}</div><div style="padding:26px 4px 0"><h2>年度目標</h2><p class="mut">最多寫五個方向，寫一兩個也可以。勾出今年最想先做的。</p></div>${DIR.map(i=>`<div class="sec"><div class="row sp" style="flex-wrap:nowrap"><input type="text" class="dir" id="dn${i}" aria-label="方向 ${i+1}" data-d="vision" data-k="n${i}" value="${esc(get(id,'n'+i))}" placeholder="${['例如：身體健康','例如：學會一件事','方向 3','方向 4','方向 5'][i]}">${CK(id,'star'+i,'今年主攻')}</div>${get(id,'v'+i)?`<p>${esc(get(id,'v'+i))}</p>`:''}${DT('v'+i,get(id,'star'+i)||get(id,'see'+i),'寫今年要看到什麼',`<div class="two"><div>${T(id,'see'+i,'今年要看到')}${T(id,'first'+i,'第一步')}</div><div>${T(id,'v'+i,'對我來說是什麼樣子',{r:2})}${T(id,'d'+i,'每天可以做')}</div></div>`)}</div>`).join('')}</div>`},
 season(q){q=Math.min(4,Math.max(1,+q||1));const id='season-'+q,f=q*3-2;return top(`<h1>第${ZH[q-1]}季</h1><p>${f} 月到 ${f+2} 月</p>`,GT('season-'+q))+
  `<div class="in"><div class="sec"><h2>本季目標</h2><p class="mut">寫做完看得到的結果，最多兩個。</p><div class="two">${[1,2].map(g=>`${T(id,`g${g}_goal`,`目標 ${g}：我要完成`)}${T(id,`g${g}_why`,'為什麼是現在')}${T(id,`g${g}_fin`,'做到什麼算完成')}${DT('sm'+g,[1,2,3].some(j=>get(id,`g${g}_m${j}`)),'拆成每個月一塊',`<div class="ops">${ASK(`season|${id}|${g}`,'請 Claude 幫我拆')}</div>`+[1,2,3].map(j=>T(id,`g${g}_m${j}`,`${f+j-1} 月`,{s:1})).join(''))}`).map((h,i)=>i?DT('sg2',get(id,'g2_goal'),'加第二個目標',h):h).map(h=>`<div>${h}</div>`).join('')}</div></div>
  <div class="sec"><h2>季末總結</h2>${bar(days.filter(d=>d>=J&&Math.floor(d.getMonth()/3)===q-1),1)}<div class="two"><div>${T(id,'r_goal','兩個目標做到哪裡？證據是什麼？',{r:3})}${T(id,'r_proj','Side project 哪些繼續、哪些暫停、哪些結束？',{r:2})}</div><div>${T(id,'r_idea','點子庫裡，還心動的是哪幾個？',{r:2})}${T(id,'r_gain','這一季最重要的一個收穫',{r:2})}${T(id,'r_next',q<4?'下一季主攻什麼？':'明年主攻什麼？',{r:2})}</div></div></div></div>`},
