@@ -11,11 +11,14 @@ for k, v in data.items():
     s = s.replace(f'/*{k}*/', json.dumps(v, ensure_ascii=False, separators=(',', ':')))
 (R / 'artifact').mkdir(exist_ok=True)
 (R / 'artifact/index.html').write_text(s, 'utf-8')
+# 手帳自己的 Supabase 專案，例如 {'url': 'https://xxxx.supabase.co', 'key': 'sb_publishable_...'}
+# None：網站上沒有登入，內容只存在裝置裡。只能放 publishable key，不要放 secret key。
+DB = None
 HEAD = '''<meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="我的手帳">
-<script>window.PLANNER_DB={url:"https://ezhvybaggwhgjytrunbl.supabase.co",key:"sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o"}</script>
-<script src="vendor/supabase.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 '''
+if DB:
+    HEAD += '<script>window.PLANNER_DB=' + json.dumps(DB) + '</script>\n<script src="vendor/supabase.js" defer></script>\n'
 (R / 'docs/index.html').write_text(s.replace('<link rel="stylesheet"', HEAD + '<link rel="stylesheet"', 1), 'utf-8')
 print('docs/index.html, artifact/index.html', len(s))

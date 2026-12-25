@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="我的手帳">
-<script>window.PLANNER_DB={url:"https://ezhvybaggwhgjytrunbl.supabase.co",key:"sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o"}</script>
-<script src="vendor/supabase.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=swap">
 <style>
@@ -229,7 +227,10 @@ M.addEventListener('change',async e=>{const t=e.target;if(t.dataset.re)draw();if
 const today=()=>{const t=new Date();return`${t.getMonth()+1}/${t.getDate()}`},nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const newp=(o={})=>{if(ids('proj-').length>=12){toast('一年 12 個位置已經用完');return}const d='proj-'+nid();save(d,'name',o.name||'');save(d,'stage','啟動');if(o.why)save(d,'who',o.why);location.hash=d};
 M.addEventListener('submit',async e=>{e.preventDefault();
- if(e.target.id==='login'){const m=$('#lmsg');m.textContent='登入中';const{error}=await SB.auth.signInWithPassword({email:$('#lem').value.trim(),password:$('#lpw').value}).catch(()=>({error:{}}));if(!error){location.hash='day-'+iso(cur());location.reload();return}m.textContent=error.code==='invalid_credentials'?'Email 或密碼不對，請再試一次':error.code==='email_not_confirmed'?'這個帳號還沒確認，請先點確認信裡的連結':'現在連不上，請稍後再試';return}
+ if(e.target.id==='login'){const m=$('#lmsg');const up=e.submitter?.value==='up',c={email:$('#lem').value.trim(),password:$('#lpw').value};m.textContent=up?'註冊中':'登入中';
+  const{data,error}=await(up?SB.auth.signUp({...c,options:{emailRedirectTo:location.origin+location.pathname}}):SB.auth.signInWithPassword(c)).catch(()=>({error:{}}));
+  if(!error&&data?.session){location.hash='day-'+iso(cur());location.reload();return}
+  m.textContent=!error?'確認信寄出了，點信裡的連結再回來登入':({invalid_credentials:'Email 或密碼不對，請再試一次',email_not_confirmed:'這個帳號還沒確認，請先點確認信裡的連結',user_already_exists:'這個 Email 註冊過了，請按登入',email_exists:'這個 Email 註冊過了，請按登入',weak_password:'密碼太簡單，請換長一點的',email_address_invalid:'這個 Email 不能用，請換一個',over_email_send_rate_limit:'現在註冊的人太多，請一小時後再試',over_request_rate_limit:'試太多次了，請等幾分鐘',signup_disabled:'目前沒有開放註冊'}[error.code]||'現在連不上，請稍後再試');return}
 const v=$('#nit').value.trim();if(!v)return;const d='idea-'+nid();save(d,'name',v);save(d,'date',today());$('#nit').value='';draw();$('#nit').focus()});
 M.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
  if(s.i!=null){if(e.detail===0)paint(+s.i,+s.i,true);return}
@@ -298,7 +299,7 @@ const LOCAL=!window.claude,LK='planner27-local';
 const localCol=()=>{let f;const read=()=>JSON.parse(localStorage.getItem(LK)||'{}'),write=o=>{try{localStorage.setItem(LK,JSON.stringify(o))}catch{throw{code:'quota_exceeded'}}},fire=()=>{const o=read();f?.({docs:Object.keys(o).map(id=>({id,data:()=>o[id]})),metadata:{fromCache:false}})};
  addEventListener('storage',e=>{if(e.key===LK)fire()});
  return{onSnapshot:g=>{f=g;fire()},doc:id=>({get:async()=>({exists:id in read(),metadata:{fromCache:false}}),set:async v=>{const o=read();o[id]=v;write(o)},update:async v=>{const o=read();if(!o[id])throw{code:'invalid_argument'};Object.assign(o[id],v);write(o)},delete:async()=>{const o=read();delete o[id];write(o)}})}};
-/* Supabase: same project and account as 荒謬樂園. A copy stays on the device, so opening is quick and works on a bad connection */
+/* Supabase: the planner's own project and accounts. A copy stays on the device, so opening is quick and works on a bad connection */
 let SB=null,ME=null;
 const cloudCol=()=>{const K='planner27-c-'+ME.id;let f,C={},last='',run=null;try{const x=JSON.parse(localStorage.getItem(K)||'{}');C=x.C||{};last=x.last||''}catch{}
  const keepC=()=>{try{localStorage.setItem(K,JSON.stringify({C,last}))}catch{}},fire=c=>f?.({docs:Object.keys(C).map(id=>({id,data:()=>C[id]})),metadata:{fromCache:c}});
@@ -313,7 +314,7 @@ const cloudCol=()=>{const K='planner27-c-'+ME.id;let f,C={},last='',run=null;try
 const pics={};
 const cloudPics={upload:async b=>{const id=`${ME.id}/${nid()}.jpg`,{error}=await SB.storage.from('planner-photos').upload(id,b,{contentType:'image/jpeg'});if(error)throw error;pics[id]=URL.createObjectURL(b);return{id}}};
 const showPics=()=>{if(SB&&ME)M.querySelectorAll('img[data-pic]').forEach(async e=>{const p=e.dataset.pic;if(!p.startsWith(ME.id+'/'))return;if(!pics[p]){const{data}=await SB.storage.from('planner-photos').download(p).catch(()=>({}));if(!data)return;pics[p]??=URL.createObjectURL(data)}if(e.getAttribute('src')!==pics[p])e.src=pics[p]})};
-const ACC=()=>!LOCAL||!SB?'':ME?`<div class="sec"><h2>帳號</h2><p>已登入 ${esc(ME.email||'')}。這個帳號的手機和電腦會同步。</p><button id="out" style="margin-top:12px">登出</button><p class="mut" style="margin-top:8px">登出後，這台裝置上的荒謬樂園也會一起登出。</p></div>`:`<div class="sec"><h2>登入後同步</h2><p>用荒謬樂園的帳號登入。這台裝置寫過的內容會一起帶進去。</p><form id="login"><label class="f"><span>Email</span><input type="email" id="lem" autocomplete="username" required></label><label class="f"><span>密碼</span><input type="password" id="lpw" autocomplete="current-password" required></label><div class="ops"><button class="pri">登入</button></div><p id="lmsg" role="alert" style="color:var(--red)"></p></form></div>`;
+const ACC=()=>!LOCAL||!SB?'':ME?`<div class="sec"><h2>帳號</h2><p>已登入 ${esc(ME.email||'')}。這個帳號的手機和電腦會同步。</p><button id="out" style="margin-top:12px">登出</button></div>`:`<div class="sec"><h2>登入後同步</h2><p>第一次用就按註冊。這台裝置寫過的內容會一起帶進去，每個人只看得到自己的手帳。</p><form id="login"><label class="f"><span>Email</span><input type="email" id="lem" autocomplete="username" required></label><label class="f"><span>密碼</span><input type="password" id="lpw" autocomplete="current-password" minlength="6" placeholder="至少 6 個字" required></label><div class="ops"><button class="pri" name="do" value="in">登入</button><button name="do" value="up">註冊</button></div><p id="lmsg" role="alert" style="color:var(--red)"></p></form></div>`;
 const fill=docs=>{let n=0;for(const d in docs){if(!/^(day-\d{4}-\d\d-\d\d|(week|month)-\d\d|season-[1-4]|vision|(proj|idea|book)-[a-z0-9]+)$/.test(d))continue;for(const[k,v]of Object.entries(docs[d]||{})){if(k==='photos'||!/^\w+$/.test(k)||!v||get(d,k))continue;save(d,k,v);n++}}return n};
 const localSave=async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
 M.addEventListener('change',async e=>{if(e.target.id!=='mvin')return;const f=e.target.files[0];if(!f)return;let o;try{o=JSON.parse(await f.text());if(o.app!=='planner27'||!o.docs||typeof o.docs!=='object')throw 0}catch{toast('這不是手帳的搬家檔');return}

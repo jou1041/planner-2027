@@ -1,5 +1,5 @@
 -- 我的手帳 2027：資料表和照片空間
--- 在 Supabase 的 SQL Editor 執行一次。可重複執行，不會刪除任何內容，也不會動到荒謬樂園的資料表。
+-- 在 Supabase 的 SQL Editor 執行一次。可重複執行，不會刪除任何內容。
 
 create table if not exists public.planner_docs (
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
