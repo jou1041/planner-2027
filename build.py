@@ -1,4 +1,4 @@
-"""把 src/ 的名詞、假日填進 src/index.src.html，產生 site/index.html。"""
+"""把 src/ 的名詞、假日填進 src/index.src.html，產生 docs/index.html（GitHub Pages）和 artifact/index.html（Claude）。"""
 import json, sys
 from pathlib import Path
 R = Path(__file__).resolve().parent
@@ -9,5 +9,11 @@ s = (R / 'src/index.src.html').read_text('utf-8')
 data = dict(FIN=FIN, TEC=TEC, TH=TH, HOL={f'{m}-{d}': n for (m, d), n in HOL.items()})
 for k, v in data.items():
     s = s.replace(f'/*{k}*/', json.dumps(v, ensure_ascii=False, separators=(',', ':')))
-(R / 'site/index.html').write_text(s, 'utf-8')
-print('site/index.html', len(s))
+(R / 'artifact').mkdir(exist_ok=True)
+(R / 'artifact/index.html').write_text(s, 'utf-8')
+HEAD = '''<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="我的手帳">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+'''
+(R / 'docs/index.html').write_text(s.replace('<link rel="stylesheet"', HEAD + '<link rel="stylesheet"', 1), 'utf-8')
+print('docs/index.html, artifact/index.html', len(s))

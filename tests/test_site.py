@@ -1,5 +1,5 @@
 import asyncio,datetime,os,pathlib
-PAGE=(pathlib.Path(__file__).resolve().parent.parent/'site'/'index.html').as_uri()
+PAGE=(pathlib.Path(__file__).resolve().parent.parent/'artifact'/'index.html').as_uri()
 from playwright.async_api import async_playwright
 MOCK='''window.__db=JSON.parse(sessionStorage.db||'{"vision":{"title":"Beautiful Mind"},"day-2027-01-01":{"mood":2,"gain":"","time":"zzzz............................................"}}');const L=[];const fire=()=>{sessionStorage.db=JSON.stringify(__db);L.forEach(f=>f({docs:Object.keys(__db).sort().map(id=>({id,data:()=>structuredClone(__db[id])})),metadata:{fromCache:false}}))};window.__fire=fire;
 window.claude={use:async n=>({db:{collection:p=>({onSnapshot:f=>{L.push(f);setTimeout(fire,80)},doc:id=>({get:async()=>({exists:!!__db[id],metadata:{fromCache:false}}),set:async v=>{__db[id]=v;fire()},update:async v=>{if(!__db[id])throw{code:'invalid_argument'};Object.assign(__db[id],v);fire()},delete:async()=>{delete __db[id];fire()}})})},user:{id:async()=>'u1'},assets:{upload:async b=>({id:'x1'})},sample:Object.assign(async q=>{(window.__q??=[]).push(q);return{text:'把每一筆錢花去哪裡寫下來。\\n例子：買飲料也記。'}},{json:async q=>{(window.__q??=[]).push(q);return['一','二','三','四','五']}}),downloads:{save:async o=>{window.__dl=o.data}}}[n]||null)};'''

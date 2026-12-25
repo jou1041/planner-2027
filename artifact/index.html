@@ -66,6 +66,7 @@ details summary{cursor:pointer;color:var(--red);font-size:17px;padding:12px 0;mi
 .step2{display:flex;justify-content:space-between;gap:12px;margin:26px 0 10px}.step2>*{min-width:120px;min-height:50px}
 #fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:4;width:56px;height:56px;padding:0;font-size:30px;line-height:1;background:var(--red);color:#fff;border-color:var(--red);border-radius:50% 46% 52% 48%}
 #q{border:1.6px solid var(--ink);border-radius:4px 8px 3px 9px/8px 4px 9px 4px;padding:20px;width:min(460px,calc(100% - 28px));color:var(--ink);background:#fff}#q::backdrop{background:#1c1a1a80}@media(max-width:759px){#q{margin:14px auto auto}body:has(main textarea:focus,main input[type=text]:focus) nav,body:has(main textarea:focus,main input[type=text]:focus) #fab{display:none}}
+.ops .up{margin-top:0}
 body[data-v=write] #fab{display:none}@media(max-width:759px){[data-v=day] .hero .art{height:150px;object-fit:contain;margin:0 auto}.prog{gap:0 10px}.prog a::before{width:16px;height:16px}}
 body:not(.ai) [data-ask]{display:none}mark{background:none;color:var(--red);text-decoration:underline}
 </style>
@@ -191,7 +192,7 @@ ideas(){const a=ids('idea-').sort().reverse();return top('<h1>點子庫</h1><p>�
 books(){const a=ids('book-').sort().reverse();return top('<div class="row sp"><div><h1>閱讀紀錄</h1><p>想看才看，看完再寫。</p></div><button class="pri" id="newb">新增一本</button></div>',ST('books'))+`<div class="in">${ART('books','鋼筆畫：一疊書')}${a.map(d=>`<div class="item"><a href="#${d}"><h2>${esc(get(d,'name')||'還沒寫名稱')}</h2><p class="mut">${esc([get(d,'type')||'書',get(d,'date'),get(d,'one')].filter(Boolean).join('　'))}</p></a></div>`).join('')||'<p class="sec">還沒有紀錄。書、電影、展覽、Podcast 都可以寫。</p>'}</div>`},
 book(x){const id='book-'+x;if(!S[id]&&!P[id])return top('<h1>閱讀紀錄</h1>')+`<div class="in"><p class="sec">${ready?'找不到這一篇。':'正在讀取。'}<a href="#books">回到清單</a></p></div>`;return top(`<p><a href="#books">閱讀紀錄</a></p><input type="text" id="bn" aria-label="名稱" data-d="${id}" data-k="name" value="${esc(get(id,'name'))}" placeholder="書名" style="font:400 32px/1.3 var(--n);color:var(--red);background:none;padding:0">`,OP(id,'type',['書','電影','展覽','Podcast']))+`<div class="in"><div class="sec">${T(id,'date','看完的日期')}${T(id,'one','一句話：在說什麼')}</div><div class="two"><div class="sec"><h2>喜歡的句子</h2>${[1,2,3].map(i=>T(id,'q'+i,'第 '+i+' 句',{p:'句子和頁碼'})).join('')}</div><div class="sec">${T(id,'gain','收穫：它教了我什麼',{r:3})}${T(id,'spark','啟發：我因此改變了什麼想法',{r:3})}${T(id,'tryit','想試的一件事')}</div></div><p class="sec"><button data-drop="${id}">刪除這一篇</button></p></div>`},
 terms(){return top('<h1>名詞</h1>',ST('terms')+`<input type="search" id="tq" placeholder="找名詞" aria-label="找名詞" value="${esc(tq)}"><div class="ops">${['全部','金融','科技','寫過','還不太懂'].map(x=>`<button data-tf="${x}" aria-pressed="${tf===x}">${x}</button>`).join('')}</div><button data-quiz="1" class="pri" style="margin-top:12px">考我一個</button>${quiz?`<div class="say"><h2>${esc(get(quiz.k,'term')||term(pd(quiz.k.slice(4))).t)}</h2>${quiz.show?`<p>${esc(get(quiz.k,'plain'))}</p><div class="ops"><button data-know="1">記得</button><button data-know="0">忘了</button></div>`:'<p>先在心裡說一遍。</p><button data-show="1">看我寫的</button>'}</div>`:''}`)+`<div class="in"><div class="tm sec" id="tl">${tlist()}</div></div>`},
-search(){return top('<h1>搜尋</h1>',ST('search')+`<input type="search" id="sq" placeholder="找你寫過的內容" aria-label="找你寫過的內容" value="${esc(sq)}">`)+`<div class="in"><div id="sl">${slist()}</div><div class="sec" id="bk" ${DL?'':'hidden'}><h2>備份</h2><p>把寫過的文字存成一個檔案，照片不包含在內。</p><button id="exp" style="margin-top:12px">下載備份</button></div></div>`}};
+search(){return top('<h1>搜尋</h1>',ST('search')+`<input type="search" id="sq" placeholder="找你寫過的內容" aria-label="找你寫過的內容" value="${esc(sq)}">`)+`<div class="in"><div id="sl">${slist()}</div><div class="sec" id="bk" ${DL?'':'hidden'}><h2>備份</h2><p>把寫過的文字存成一個檔案，照片不包含在內。</p><button id="exp" style="margin-top:12px">下載備份</button><h2 style="margin-top:28px">搬家</h2><p>${LOCAL?'這裡的內容只存在這台裝置。':''}搬家檔可以把文字和時間格帶到另一個手帳網址，不含照片。</p><div class="ops"><button id="mvout">下載搬家檔</button><label class="ck up"><input type="file" id="mvin" accept=".json,application/json">放入搬家檔</label></div></div></div>`}};
 const GT=on=>tabs([['vision','願景與年度'],...[1,2,3,4].map(q=>['season-'+q,`第${ZH[q-1]}季`])],on),ST=on=>tabs([['ideas','點子庫'],['books','閱讀'],['terms','名詞'],['search','搜尋與備份']],on);
 let tq='',tf='全部',sq='';
 function tlist(){const r=days.map(d=>{const t=term(d),k='day-'+iso(d);return{k,w:get(k,'term')||t.t,f:t.f,y:!!get(k,'plain'),q:!!get(k,'dunno'),d}}).filter(x=>x.w.toLowerCase().includes(tq.toLowerCase())&&(tf==='全部'||tf==='金融'&&x.f||tf==='科技'&&!x.f||tf==='寫過'&&x.y||tf==='還不太懂'&&x.q));return r.map(x=>`<a href="#${x.k}"><span>${esc(x.w)}</span><span class="mut ${x.y?'y':''}">${x.q?'還不太懂　':x.y?'寫過　':''}${md(x.d)}</span></a>`).join('')||'<p>沒有符合的名詞。</p>'}
@@ -245,6 +246,7 @@ M.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)re
  else if(b.id==='newp')newp();
  else if(b.id==='newb'){const d='book-'+nid();save(d,'type','書');save(d,'date',today());location.hash=d}
  else if(b.id==='tu'){save(timeUndo.id,'time',timeUndo.v);timeUndo=null;draw()}
+ else if(b.id==='mvout'){const docs={};for(const d of ids('')){const{photos,...o}=all(d);docs[d]=o}try{await DL.save({filename:'planner2027.json',data:JSON.stringify({app:'planner27',docs})})}catch{toast('沒有下載')}}
  else if(b.id==='exp'){const t='我的手帳 2027\n\n'+ids('').sort().map(d=>{const o=txt(d),w=d.startsWith('day')?bartxt(d):'';if(!o.length&&!w)return'';return`## ${nm(d)}\n${w}${o.map(([l,v])=>`${l}：${v}`).join('\n')}\n`}).filter(Boolean).join('\n');try{await DL.save({filename:'我的手帳2027備份.txt',data:t})}catch{toast('沒有下載')}}});
 const bartxt=d=>{const o=cnt([pd(d.slice(4))]),a=C.filter(([k])=>o[k]).map(([k,l])=>`${l} ${o[k]/2} 小時`);return a.length?'時間：'+a.join('、')+'\n':''};
 const setT=(id,v)=>{timeUndo={id,v:get(id,'time')||''};save(id,'time',v);draw()};
@@ -279,14 +281,24 @@ addEventListener('pointermove',e=>{if(!drag)return;const c=document.elementFromP
 const end=ok=>{if(!drag)return;if(ok){const{a,z}=drag;paint(a,z,true)}else[...$('#g').children].forEach((x,i)=>drag.o[i]==='.'?x.removeAttribute('data-c'):x.dataset.c=drag.o[i]);drag=null;if(late){late=false;fresh()}};
 addEventListener('pointerup',()=>end(true));addEventListener('pointercancel',()=>end(false));
 addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+/* outside Claude there is no account: everything stays in this browser */
+const LOCAL=!window.claude,LK='planner27-local';
+const localCol=()=>{let f;const read=()=>JSON.parse(localStorage.getItem(LK)||'{}'),write=o=>{try{localStorage.setItem(LK,JSON.stringify(o))}catch{throw{code:'quota_exceeded'}}},fire=()=>{const o=read();f?.({docs:Object.keys(o).map(id=>({id,data:()=>o[id]})),metadata:{fromCache:false}})};
+ addEventListener('storage',e=>{if(e.key===LK)fire()});
+ return{onSnapshot:g=>{f=g;fire()},doc:id=>({get:async()=>({exists:id in read(),metadata:{fromCache:false}}),set:async v=>{const o=read();o[id]=v;write(o)},update:async v=>{const o=read();if(!o[id])throw{code:'invalid_argument'};Object.assign(o[id],v);write(o)},delete:async()=>{const o=read();delete o[id];write(o)}})}};
+const localSave=async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
+M.addEventListener('change',async e=>{if(e.target.id!=='mvin')return;const f=e.target.files[0];if(!f)return;let o;try{o=JSON.parse(await f.text());if(o.app!=='planner27'||!o.docs||typeof o.docs!=='object')throw 0}catch{toast('這不是手帳的搬家檔');return}
+ let n=0;for(const d in o.docs){if(!/^(day-\d{4}-\d\d-\d\d|(week|month)-\d\d|season-[1-4]|vision|(proj|idea|book)-[a-z0-9]+)$/.test(d))continue;for(const[k,v]of Object.entries(o.docs[d]||{})){if(k==='photos'||!/^\w+$/.test(k)||!v||get(d,k))continue;save(d,k,v);n++}}
+ draw();toast(n?`搬進來 ${n} 格，原本寫過的沒有動`:'沒有新的內容要搬')});
 /* boot */
 route();
-(async()=>{const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
- use('sample').then(x=>{SM=x;document.body.classList.toggle('ai',!!x)});use('assets').then(x=>{AS=x;if(x&&$('#addph'))$('#addph').hidden=false});use('downloads').then(x=>{DL=x;if(x&&$('#bk'))$('#bk').hidden=false});
+(async()=>{if(LOCAL){DL={save:localSave};col=localCol();navigator.storage?.persist?.().catch(()=>{})}
+ const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+ use('sample').then(x=>{SM=x;document.body.classList.toggle('ai',!!x)});use('assets').then(x=>{AS=x;if(x&&$('#addph'))$('#addph').hidden=false});use('downloads').then(x=>{DL=x||DL;if(DL&&$('#bk'))$('#bk').hidden=false});
  const slow=setTimeout(()=>{if(!ready){dead='還連不上雲端，內容先留在這台裝置';status()}},10000);
- const[db,us]=await Promise.all([use('db'),use('user')]),me=await us?.id?.();
+ if(!LOCAL){const[db,us]=await Promise.all([use('db'),use('user')]),me=await us?.id?.();
  if(!db||!me){clearTimeout(slow);dead='這裡不能存到雲端，請登入 Claude 再開';status();return}
- if(uid&&uid!==me){P={}}uid=me;keep();col=db.collection('data/users/'+me);
+ if(uid&&uid!==me){P={}}uid=me;keep();col=db.collection('data/users/'+me)}
  col.onSnapshot(q=>{const n={};for(const d of q.docs)n[d.id]=d.data();const same=JSON.stringify(n)===JSON.stringify(S);if(q.metadata.fromCache&&ready)return;S=n;if(!q.metadata.fromCache&&!ready){ready=true;clearTimeout(slow);dead='';flush()}status();if(!same)fresh()},e=>{clearTimeout(slow);ready=false;dead='和雲端的連線中斷了，請重新打開頁面';status()})})();
 }
 </script></body></html>

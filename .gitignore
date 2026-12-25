@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 .DS_Store
 我的手帳備份*
+artifact/art

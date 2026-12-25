@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>我的手帳 2027</title>
+<meta name="claude:search" content="A personal 2027 planner in Traditional Chinese. Each day has a half-hour time grid to colour in, one small step, a finance or tech term to explain, a daily takeaway, mood and diary. It also holds weekly progress, month and season goals, side projects, an idea bank, reading notes and a term index. White page with scratchy black pen drawings, small dark red doodles and handwritten lettering; each month has its own picture. Also known as a journal, bullet journal or habit diary.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="我的手帳">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1c1a1a;--mut:#5e5a5a;--line:#8d8686;--red:#8f1620;--n:Iansui,"LXGW WenKai TC","Kaiti TC",KaiTi,cursive}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 var(--n);overflow-x:clip;padding-bottom:110px}
+h1,h2,h3,p{margin:0;font-weight:400}h1{font-size:40px;line-height:1.2;color:var(--red)}h2{font-size:22px;line-height:1.35;color:var(--red)}h2::before{content:"";display:inline-block;width:24px;height:24px;margin:0 4px -4px -4px;background:url(art/m-ray.svg) center/contain no-repeat}.sec:nth-of-type(even) h2::before{background-image:url(art/m-spiral.svg)}h3{font-size:21px}
+a{color:var(--red);text-underline-offset:4px}button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1.4px solid var(--ink);border-radius:3px 6px 2px 7px/6px 3px 7px 3px;min-height:44px;padding:5px 16px}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+textarea,input[type=text],input[type=number],input[type=search]{width:100%;border:0;background:#fff url(art/line.svg) bottom/100% 5px no-repeat;padding:7px 2px 9px;min-height:44px;font-size:19px;line-height:1.5;border-radius:0}
+textarea:focus,input:focus{outline:0;background-image:url(art/rule.svg)}
+textarea{display:block;resize:none;field-sizing:content;overflow:hidden}textarea::placeholder,input::placeholder{color:#7d7676;opacity:1}
+.in{max-width:1000px;margin:auto;padding:0 max(22px,4vw)}
+.top{padding:22px 0 6px}
+.sec{padding:28px 0 36px;background:url(art/rule.svg) bottom/100% 6px no-repeat}p.sec,.in>.sec:last-child,.two>div>.sec:last-child{background:none}
+.f{display:block;margin-top:14px}.f>span{display:block;font-size:15px;color:var(--mut)}
+.f.s{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;margin-top:4px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sp{justify-content:space-between}
+.two{display:grid;gap:0 52px}@media(min-width:760px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mut{color:var(--mut);font-size:15px}
+.ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.ck input{width:20px;height:20px;accent-color:var(--red);flex:none;margin:0}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:#fff url(art/rule.svg) top/100% 6px no-repeat;display:flex;justify-content:center;padding:6px 8px env(safe-area-inset-bottom,0)}
+nav a{flex:1;max-width:130px;display:flex;align-items:center;justify-content:center;gap:1px;text-decoration:none;height:54px;font-size:17px;color:var(--ink)}nav a::before{content:"";width:22px;height:22px;background:center/contain no-repeat}
+nav a:nth-child(1)::before{background-image:url(art/m-ray.svg)}nav a:nth-child(2)::before{background-image:url(art/m-moon.svg)}nav a:nth-child(3)::before{background-image:url(art/m-spiral.svg)}nav a:nth-child(4)::before{background-image:url(art/m-sprig.svg)}nav a:nth-child(5)::before{background-image:url(art/m-drop.svg)}
+nav a.on{color:var(--red);text-decoration:underline;text-underline-offset:6px}
+#st{position:fixed;left:14px;bottom:72px;z-index:6;font-size:14px;background:var(--ink);color:#fff;padding:3px 12px}#st:empty{display:none}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));z-index:7;background:var(--ink);color:#fff;padding:4px 8px 4px 18px;display:none;align-items:center;gap:6px;white-space:nowrap}#toast.on{display:flex}#toast button{border:0;background:none;text-decoration:underline;padding:6px 12px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{display:grid;align-items:end}.hero img,.art{display:block;width:100%;max-width:440px;margin:6px auto 0}@media(min-width:760px){.hero{grid-template-columns:minmax(0,1fr) 440px}.art{margin:0 0 0 auto}}
+.date{font-size:28px;line-height:1.2;color:var(--red)}.date b{font-weight:400;font-size:84px;line-height:1;color:var(--ink);margin-right:12px}.date small{font-size:19px;white-space:nowrap}
+.ar{width:44px;height:44px;font-size:24px;line-height:40px;text-align:center;text-decoration:none;color:var(--ink);border:1.4px solid var(--ink);border-radius:3px 6px 2px 7px/6px 3px 7px 3px;display:inline-block;flex:none}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px 0;margin-top:20px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.g button{height:38px;min-height:0;padding:0 0 0 3px;border:1.3px solid var(--ink);border-left-width:0;border-radius:0;font-size:16px;line-height:34px;text-align:left;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 2px #fff,0 0 2px #fff}.g button:nth-child(odd){border-right-color:#c9c4c4}.g button:nth-child(12n+1){border-left-width:1.3px}.g span{padding:0 2px}.g [data-c]:not([data-c=w]):not([data-c=i]) span{background:#fff}.g button[data-c=w],.g button[data-c=i]{color:#fff;text-shadow:none}
+[data-c=w]{--c:#1c1a1a}[data-c=i]{--c:#8f1620}[data-c=l]{--c:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 4Q4 0 8 4T16 4' fill='none' stroke='%231c1a1a' stroke-width='1.4'/%3E%3C/svg%3E") #fff}[data-c=s]{--c:repeating-linear-gradient(115deg,#8f1620 0 1.8px,#fff 2.2px 6px)}[data-c=p]{--c:repeating-linear-gradient(115deg,#1c1a1a 0 1.6px,#fff 2px 6px)}[data-c=z]{--c:radial-gradient(#1c1a1a 1.1px,#fff 1.5px) 0 0/7px 7px}
+[data-c]{background:var(--c)}
+.pal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.pal button{background:#fff;font-size:14.5px;padding:2px;white-space:nowrap;line-height:1.2;display:flex;align-items:center;justify-content:center;gap:4px;border-color:#b9b3b3}.pal button::before{content:"";flex:none;width:18px;height:18px;background:var(--c);border:1.2px solid var(--ink)}.pal button[aria-pressed=true]{border:2px solid var(--red);color:var(--red)}
+@media(min-width:760px){.g{grid-template-columns:repeat(24,minmax(0,1fr))}.g button:nth-child(12n+1):not(:nth-child(24n+1)){border-left-width:0}.pal{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.gain{padding:28px 0 36px;background:url(art/rule.svg) bottom/100% 6px no-repeat}.gain h2{font-size:26px}.gain textarea{font-size:23px}
+.mood{gap:0;flex-wrap:nowrap}.mood button{width:36px;padding:0;border:0;background:none;display:grid;place-items:center}.mood i{width:32px;height:32px;background:url(art/m-spiral.svg) center/contain no-repeat;filter:grayscale(1);opacity:.35}.mood button[data-on] i{filter:none;opacity:1}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}.ph div{position:relative}.ph img{width:100%;height:160px;object-fit:cover;display:block;border:1.4px solid var(--ink)}.ph button{position:absolute;right:6px;top:6px;font-size:15px;padding:2px 12px}
+.bar{display:flex;height:24px;overflow:hidden;border:1.3px solid var(--ink);margin:10px 0}.bar i+i{border-left:1.3px solid var(--ink)}.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px}.lg i{display:inline-block;width:18px;height:16px;margin:0 6px -2px 0;border:1.2px solid var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px 0;margin-top:6px;text-align:center}.cal>*{padding:5px 2px;min-height:74px;text-decoration:none;font-size:14px;line-height:1.35;overflow:hidden;color:var(--ink)}.cal .h{min-height:0;color:var(--mut)}.cal b{display:block;font-weight:400;font-size:23px;line-height:1.1}.cal .off b,.cal .now b{color:var(--red)}.cal .now b{text-decoration:underline;text-underline-offset:4px}.cal .bar{height:9px;margin:4px 3px;border-width:1px}.cal .bar i+i{border-left:0}.cal img{display:block;width:24px;height:24px;margin:0 auto}.cal span{display:none}
+@media(min-width:760px){.cal>*{min-height:112px;padding:8px}.cal span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+.tabs{display:flex;gap:18px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none}.tabs a{flex:none;text-decoration:none;padding:9px 2px;font-size:18px;color:var(--ink)}.tabs a.on{color:var(--red);text-decoration:underline;text-underline-offset:6px}
+.seg{display:flex;gap:4px;margin:12px 0 2px}.seg i{flex:1;height:18px;border:1.3px solid var(--ink)}.seg i.f1{background:var(--red)}
+.ops{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ops button[aria-pressed=true],.pri{background:var(--red);color:#fff;border-color:var(--red)}
+.up{border:1.4px solid var(--ink);padding:0 18px;margin-top:14px;border-radius:3px 6px 2px 7px/6px 3px 7px 3px}.up input{position:absolute;opacity:0;width:1px;height:1px}.up:focus-within{outline:2px solid var(--red)}
+.item{padding:20px 0;background:url(art/rule.svg) bottom/100% 6px no-repeat}.item>a{text-decoration:none;display:block;color:inherit}
+.log{padding:14px 0 18px}.log+.log{background:url(art/line.svg) top/100% 5px no-repeat}
+.tm{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 40px;background:none}.tm a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-decoration:none;padding:9px 0;color:var(--ink);background:url(art/line.svg) bottom/100% 4px no-repeat;font-size:19px}.tm .y{color:var(--red)}
+.foot span{flex:none}.foot{display:flex;gap:26px;white-space:nowrap;overflow:hidden;color:var(--red);padding:34px 0 14px}
+details summary{cursor:pointer;color:var(--red);font-size:17px;padding:12px 0;min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 16px;border:1.4px solid var(--ink);border-radius:3px 6px 2px 7px/6px 3px 7px 3px;text-decoration:none;color:var(--ink)}.btn.pri{color:#fff;border-color:var(--red)}
+.go{margin-top:16px;font-size:20px;min-height:52px;width:100%;max-width:440px}
+.prog{display:flex;gap:4px 16px;margin-top:8px;flex-wrap:wrap}.prog a{color:var(--mut);text-decoration:none;min-height:44px;display:flex;align-items:center;gap:2px}.prog a::before{content:"";width:22px;height:22px;background:url(art/m-ray.svg) center/contain no-repeat;filter:grayscale(1);opacity:.4}.prog a.ok{color:var(--red)}.prog a.ok::before{filter:none;opacity:1}
+.note{margin-top:14px;padding:12px 14px;border:1.4px solid var(--ink);border-radius:3px 6px 2px 7px/6px 3px 7px 3px}.note button{margin-top:8px;display:block}
+.say{margin-top:14px;padding:12px 0 12px 16px;border-left:3px solid var(--red)}.say p{white-space:pre-line;overflow-wrap:anywhere}.say button{margin-top:10px}
+.sug{display:grid;gap:8px;margin-top:10px}.sug button{text-align:left;line-height:1.4;padding:8px 14px}.sug small{display:block;color:var(--red);font-size:14px}
+.step2{display:flex;justify-content:space-between;gap:12px;margin:26px 0 10px}.step2>*{min-width:120px;min-height:50px}
+#fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:4;width:56px;height:56px;padding:0;font-size:30px;line-height:1;background:var(--red);color:#fff;border-color:var(--red);border-radius:50% 46% 52% 48%}
+#q{border:1.6px solid var(--ink);border-radius:4px 8px 3px 9px/8px 4px 9px 4px;padding:20px;width:min(460px,calc(100% - 28px));color:var(--ink);background:#fff}#q::backdrop{background:#1c1a1a80}@media(max-width:759px){#q{margin:14px auto auto}body:has(main textarea:focus,main input[type=text]:focus) nav,body:has(main textarea:focus,main input[type=text]:focus) #fab{display:none}}
+.ops .up{margin-top:0}
+body[data-v=write] #fab{display:none}@media(max-width:759px){[data-v=day] .hero .art{height:150px;object-fit:contain;margin:0 auto}.prog{gap:0 10px}.prog a::before{width:16px;height:16px}}
+body:not(.ai) [data-ask]{display:none}mark{background:none;color:var(--red);text-decoration:underline}
+</style>
+<main id="m"><div class="top"><div class="in"><h1>我的手帳 2027</h1><p class="mut" style="padding:20px 0 60px">正在打開你的手帳</p></div></div></main>
+<nav id="nav" aria-label="主選單"></nav><div id="st" aria-live="polite"></div><div id="toast" role="status"><span></span><button id="undo">復原</button></div>
+<button id="fab" aria-label="隨手記一筆">＋</button>
+<dialog id="q" aria-label="隨手記一筆"><form id="qf"><h2>隨手記一筆</h2><textarea id="qi" rows="3" style="min-height:102px" aria-label="內容" placeholder="想到什麼寫什麼"></textarea><p class="mut" style="margin-top:12px">放到哪裡</p><div class="ops" id="qc" style="margin-top:6px"></div><div class="step2"><button type="button" id="qx">取消</button><button class="pri">存起來</button></div></form></dialog>
+<script>
+{
+const FIN=[["單利","複利","本金","年利率","實質利率","通貨膨脹","活期存款","定期存款","緊急預備金","固定支出","變動支出","儲蓄率","資產","負債","淨資產","現金流"],["信用評分","信用卡循環利息","分期付款","總費用年百分率","最低應繳金額","存款保險","外幣存款","匯率","買入匯率","賣出匯率","機會成本","沉沒成本","72 法則","預算"],["股票","債券","基金","ETF","股利","殖利率","資本利得","證券帳戶","交割","零股","定期定額","投資風險","報酬率","年化報酬率","流動性","投資組合"],["分散投資","資產配置","再平衡","指數","台灣加權指數","大盤","市值","市值型 ETF","高股息 ETF","除息","填息","淨值","折價與溢價","內扣費用","追蹤誤差"],["營收","營業成本","毛利","毛利率","營業費用","營業利益","淨利","淨利率","財務報表","損益表","資產負債表","現金流量表","每股盈餘 EPS","本益比","股價淨值比","股東權益報酬率"],["應收帳款","應付帳款","存貨","折舊","攤銷","固定成本","變動成本","損益兩平點","自由現金流","負債比","流動比率","營運資金","商譽","無形資產","庫藏股"],["國內生產毛額 GDP","景氣循環","經濟衰退","停滯性通膨","通貨緊縮","消費者物價指數","中央銀行","基準利率","升息","降息","量化寬鬆","財政政策","貨幣政策","失業率","貿易順差","供給與需求"],["票面利率","到期殖利率","殖利率曲線","殖利率倒掛","信用評等","公債","公司債","違約風險","存續期間","牛市","熊市","波動率","成交量","市價單","限價單","停損"],["期貨","選擇權","槓桿","融資","融券","避險","保證金","黃金存摺","原物料","不動產投資信託","加密貨幣","穩定幣","主動型基金","被動投資","避險基金"],["創業投資","天使投資人","種子輪","A 輪募資","估值","股權","股權稀釋","燒錢率","現金跑道","首次公開發行 IPO","併購","單位經濟","顧客獲取成本","顧客終身價值","經常性收入","投資報酬率 ROI"],["定期壽險","醫療險","意外險","保費","保額","綜合所得稅","扣除額","免稅額","累進稅率","扣繳","健保補充保費","勞保","勞工退休金","勞退自提","遺產稅"],["損失趨避","定錨效應","從眾效應","確認偏誤","過度自信","心理帳戶","均值回歸","安全邊際","護城河","能力圈","黑天鵝","系統性風險","夏普值","最大回撤","財務自由","4% 法則"]],TEC=[["人工智慧","機器學習","深度學習","神經網路","生成式 AI","大型語言模型 LLM","Token","提示詞 Prompt","上下文視窗","訓練資料","推論 Inference","模型參數","AI 幻覺","多模態","RAG"],["Embedding","向量資料庫","語意搜尋","微調 Fine-tuning","Temperature","系統提示詞","少樣本提示 Few-shot","思維鏈","AI Agent","工具呼叫","MCP","工作流程自動化","開源模型","模型評測 Evals"],["前端","後端","全端","API","HTTP","JSON","資料庫","SQL","伺服器","瀏覽器","網域","DNS","雲端運算","部署 Deploy","環境變數"],["版本控制","Git","GitHub","Repository","Commit","Branch","Merge","合併衝突","Pull Request","Clone","Fork","Push 與 Pull","Rebase","Code Review","README"],["變數","函式","迴圈","條件判斷","陣列","物件","演算法","時間複雜度","遞迴","Bug","Debug","框架 Framework","函式庫 Library","套件管理","重構 Refactor"],["MVP","使用者訪談","使用者故事","痛點","人物誌 Persona","產品市場契合 PMF","產品路線圖","優先排序","A/B 測試","留存率","轉換率","每日活躍用戶 DAU","漏斗分析","北極星指標","迭代"],["UI","UX","線框圖 Wireframe","原型 Prototype","設計系統","資訊架構","使用者流程","易用性測試","無障礙設計","響應式設計","視覺層級","留白","微互動","深色模式","設計思考"],["資料清理","結構化資料","非結構化資料","ETL","資料倉儲","資料視覺化","儀表板","網路爬蟲","趨勢偵測","時間序列","相關與因果","抽樣偏差","平均數與中位數","標準差","離群值"],["遊戲引擎","遊戲迴圈","核心玩法","關卡設計","難度曲線","碰撞偵測","影格率 FPS","精靈圖 Sprite","粒子效果","物理引擎","像素風格","程序化生成","心流","遊戲測試 Playtest","新手引導"],["加密","雜湊 Hash","雙重驗證","釣魚攻擊","惡意軟體","防火牆","VPN","HTTPS","Cookie","OAuth","API 金鑰","權限管理","零信任","個資保護","提示詞注入"],["快取 Cache","負載平衡","微服務","容器 Docker","Kubernetes","CI/CD","單元測試","Log 紀錄檔","系統監控","延遲 Latency","可擴展性","Webhook","排程 Cron","佇列 Queue","技術債"],["GPU","半導體","晶圓代工","邊緣運算","物聯網 IoT","數位分身","擴增實境 AR","虛擬實境 VR","區塊鏈","智慧合約","量子運算","機器人","自動駕駛","開放原始碼","AI 對齊"]],TH=[["存錢與利息","AI 基礎"],["生活裡的錢","AI 應用"],["投資入門","軟體怎麼運作"],["ETF 與配置","Git 與協作"],["看懂公司","寫程式的基礎"],["公司怎麼運轉","做產品"],["經濟怎麼動","設計"],["債券與市場","資料分析"],["槓桿與另類資產","做遊戲"],["創業與募資","資訊安全"],["保險、稅與退休","系統架構"],["投資心理與判斷","科技趨勢"]],HOL={"1-1":"元旦","2-4":"小年夜","2-5":"除夕","2-6":"春節","2-7":"初二","2-8":"初三","2-9":"補假","2-10":"補假","2-28":"和平紀念日","3-1":"補假","4-4":"兒童節","4-5":"清明節","4-6":"補假","4-30":"補假","5-1":"勞動節","6-9":"端午節","9-15":"中秋節","9-28":"教師節","10-10":"國慶日","10-11":"補假","10-25":"光復節","12-24":"補假","12-25":"行憲紀念日","12-31":"補假"};
+const C=[['w','工作與專題'],['l','學習'],['s','Side project'],['i','興趣與出門'],['p','滑手機'],['z','睡眠']];
+const ZH='一二三四五六日',VN=['有智慧','有表達力','有成就','財務自主','有品味且健康'],VS=['讀幾頁，寫一句自己的看法','用英文錄一分鐘，說今天的收穫','專案往前一小步','弄懂一個理財名詞','唱一首歌、走路、運動'];
+const $=s=>document.querySelector(s),M=$('#m'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const D=(m,d)=>new Date(2027,m-1,d),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),wd=d=>(d.getDay()+6)%7,md=d=>`${d.getMonth()+1}.${d.getDate()}`;
+const J=D(1,1),A=new Date(2026,11,25),Z=D(12,31),days=[];for(let d=A;d<=Z;d=add(d,1))days.push(d);
+const doy=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2027,0,1))/864e5);
+const wk=d=>Math.floor((doy(d)+4)/7)+1,wr=n=>[n?add(J,(n-1)*7-4):A,add(J,Math.min(364,(n-1)*7+2))];
+const now=()=>{const t=new Date();t.setHours(t.getHours()-6);return new Date(t.getFullYear(),t.getMonth(),t.getDate())},cur=()=>{const t=now();return t<A?A:t>Z?Z:t};
+const PRE=['記帳','記憶體','薪資單','作業系統','手續費','雲端硬碟','年終獎金'],mo=d=>d.getFullYear()<2027?1:d.getMonth()+1,hol=d=>d.getFullYear()<2027&&d.getDate()!==25?'':HOL[(d.getMonth()+1)+'-'+d.getDate()]||'';
+const term=d=>{if(d<J)return{t:PRE[d.getDate()-25],f:d.getDate()%2==1};const n=d.getDate(),f=n%2==1;return{t:(f?FIN:TEC)[d.getMonth()][(n-1)>>1],f}};
+/* labels: used by export and search */
+const LB={day:{step:'今天的一小步',term:'換成的名詞',plain:'白話',use:'用在',gain:'今天的收穫',gainuse:'可以用在哪裡',mood:'心情（1–5）',diary:'日記'},
+week:{p1_name:'進度 1',p1_done:'完成',p1_total:'總數',p2_name:'進度 2',p2_done:'完成',p2_total:'總數',p3_name:'進度 3',p3_done:'完成',p3_total:'總數',stuck:'卡在哪裡',look:'Claude 的觀察'},
+month:{status:'月目標做到了嗎',evid:'證據',energy:'哪件事讓我有精神',time:'時間花在哪裡，和我想要的一樣嗎',miss:'被忽略的願景',more:'下個月多做',less:'下個月少做'},
+q:{r_goal:'兩個目標做到哪裡，證據是什麼',r_proj:'Side project 去留',r_idea:'還心動的點子',r_gain:'這一季最重要的收穫',r_next:'下一季主攻什麼'},
+vision:{title:'一句話',say:'我想成為',wed:'一年後的普通星期三，我怎麼過'},
+proj:{name:'專案名稱',stage:'階段',who:'給誰，解決什麼',fin:'做到什麼算完成',dec:'月底決定',why:'因為'},
+idea:{name:'點子',why:'為什麼想做',heart:'心動（1–5）',dec:'決定'},
+book:{name:'名稱',type:'類型',date:'看完',one:'一句話：在說什麼',q1:'喜歡的句子 1',q2:'喜歡的句子 2',q3:'喜歡的句子 3',gain:'收穫',spark:'啟發',tryit:'想試的一件事'}};
+for(let i=0;i<7;i++)LB.week['n'+i]='下週週'+ZH[i];
+for(const g of[1,2]){LB.month[`g${g}_goal`]=`目標 ${g}：這個月完成`;LB.month[`g${g}_fin`]=`目標 ${g}：做到什麼算完成`;for(let j=1;j<6;j++)LB.month[`g${g}_w${j}`]=`目標 ${g}：第 ${j} 週做哪一步`;LB.q[`g${g}_goal`]=`目標 ${g}：我要完成`;LB.q[`g${g}_why`]=`目標 ${g}：為什麼是現在`;LB.q[`g${g}_fin`]=`目標 ${g}：做到什麼算完成`;for(let j=1;j<4;j++)LB.q[`g${g}_m${j}`]=`目標 ${g}：第 ${j} 個月做哪一塊`}
+VN.forEach((v,i)=>{LB.vision['v'+i]=v;LB.vision['see'+i]=v+'：今年要看到';LB.vision['first'+i]=v+'：第一步'});
+/* store: S = saved, P = not yet confirmed, kept on this device until the cloud has it */
+let S={},P={},col=null,uid=null,ready=false,dead='',AS=null,DL=null,tmr,busy=false;
+try{const x=JSON.parse(localStorage.getItem('planner27')||'{}');P=x.P||{};uid=x.uid||null}catch{}
+const keep=()=>{try{localStorage.setItem('planner27',JSON.stringify({P,uid}))}catch{}};
+const all=d=>({...S[d],...P[d]}),get=(d,k)=>P[d]?.[k]??S[d]?.[k]??'';
+const has=d=>Object.values(all(d)).some(v=>v&&(!Array.isArray(v)||v.length));
+const ids=p=>[...new Set([...Object.keys(S),...Object.keys(P)])].filter(d=>d.startsWith(p));
+const stat=t=>{const e=$('#st');if(e.textContent!==t)e.textContent=t};
+function save(d,k,v){(P[d]??={})[k]=v;keep();status();clearTimeout(tmr);tmr=setTimeout(flush,700)}
+function status(){const n=Object.keys(P).length;stat(dead||(n?(ready?'儲存中':'先存在這台裝置'):''))}
+async function flush(){
+ if(busy||!ready||!col)return;busy=true;let bad=false;
+ for(const d of Object.keys(P)){const v={...P[d]};const r=col.doc(d);
+  try{try{if(!S[d])throw{code:'invalid_argument'};await r.update(v)}catch(e){if(e.code!=='invalid_argument')throw e;const s=await r.get();if(s.exists)await r.update(v);else{if(s.metadata.fromCache)throw{code:'unavailable'};await r.set(v)}}
+   S[d]={...S[d],...v};for(const k in v)if(P[d]&&P[d][k]===v[k])delete P[d][k];if(P[d]&&!Object.keys(P[d]).length)delete P[d];keep();dead=''}
+  catch(e){bad=true;dead=e.code==='quota_exceeded'?'空間滿了，存不進去':e.code==='invalid_argument'?'這個帳號不能在這裡儲存':'還沒存到雲端，會再試一次';break}}
+ busy=false;status();if(Object.keys(P).length)tmr=setTimeout(flush,bad?15000:300)}
+async function drop(d){const old=all(d);delete P[d];delete S[d];keep();draw();const back=()=>{for(const k in old)save(d,k,old[k]);draw()};toast('已刪除',back);try{await col?.doc(d).delete()}catch{back();toast('刪除失敗，已放回來')}}
+let und;function toast(t,f){const e=$('#toast');e.firstChild.textContent=t;$('#undo').hidden=!f;und=f;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),f?7000:3000)}
+$('#undo').onclick=()=>{und?.();$('#toast').classList.remove('on')};
+/* pieces */
+let brush='w',timeUndo=null,quiz=null;const AI={};
+const DT=(n,open,sum,html)=>`<details data-n="${n}" ${open?'open':''}><summary>${sum}</summary>${html}</details>`;
+const ASK=(a,l)=>`<button data-ask="${a}">${AI[a]?.busy?'Claude 正在想':l}</button>`;
+const slot=()=>{const t=new Date();return((t.getHours()+18)%24)*2+(t.getMinutes()>=30?1:0)};
+const bn=()=>C.find(c=>c[0]===brush)[1];
+const GRID=id=>{const d=pd(id.slice(4)),tm=(get(id,'time')||'').padEnd(48,'.'),y='day-'+iso(add(d,-1));return`<div class="g" id="g" data-id="${id}">${[...tm].map((c,i)=>{const hr=(6+(i>>1))%24;return`<button data-i="${i}" ${c!=='.'?`data-c="${c}"`:''} aria-label="${hr}:${i%2?'30':'00'} ${C.find(x=>x[0]===c)?.[1]||'沒塗'}">${i%2?'':`<span>${hr}</span>`}</button>`}).join('')}</div>
+ <div class="pal" role="group" aria-label="選一個類別再塗">${C.map(([k,l])=>`<button data-c="${k}" data-brush="${k}" aria-pressed="${brush===k}">${l}</button>`).join('')}</div>
+ <div class="ops">${+d===+now()?`<button class="pri" data-now="${id}">剛剛到現在：<span id="bn">${bn()}</span></button>`:''}${!tm.replaceAll('.','')&&get(y,'time')?`<button data-same="${id}">照昨天塗</button>`:''}<button id="tu" ${timeUndo?.id===id?'':'hidden'}>復原</button></div>
+ <p class="mut" style="margin-top:8px">先選類別，再點格子或橫著滑；再塗一次就擦掉。</p>`};
+const TERM=(id,d)=>{const t=term(d),w=get(id,'term')||t.t,k=`term|${id}`,o=AI[k]?.text;return`<div class="row sp"><h2>${esc(w)}</h2><span class="mut">${t.f?'金融':'科技'}</span></div>
+ <div class="ops">${ASK(k,'請 Claude 講給我聽')}<a class="btn" href="https://www.google.com/search?q=${encodeURIComponent(w+' 是什麼 白話')}" target="_blank" rel="noopener">自己查</a></div><div class="say" id="say" ${o?'':'hidden'}><p>${esc(o||'')}</p><button data-use="${id}">放進白話</button></div>
+ ${T(id,'plain','白話',{r:2,p:'用自己的話說說看'})}${T(id,'use','用在')}${CK(id,'dunno','還不太懂')}
+ ${DT('term',get(id,'term'),'已經會了，換一個詞',`<input type="text" id="${id}_term" data-d="${id}" data-k="term" value="${esc(get(id,'term'))}" placeholder="今天遇到的詞" aria-label="換成今天遇到的詞">`)}`};
+const live=()=>ids('proj-').filter(p=>!/完成|暫停/.test(get(p,'stage'))&&!/暫停|結束/.test(get(p,'dec')));
+const sug=d=>{const o=[],p=(t,f)=>{t=String(t||'').trim();if(t&&!o.some(x=>x[0]===t))o.push([t,f])},y='day-'+iso(add(d,-1)),f=new Date(d.getFullYear(),d.getMonth(),1),j=Math.floor((d.getDate()-1+wd(f))/7)+1,m='month-'+String(mo(d)).padStart(2,'0');
+ p(get('week-'+String(wk(d)-1).padStart(2,'0'),'n'+wd(d)),'週計畫');if(get(y,'step')&&!get(y,'stepok'))p(get(y,'step'),'昨天沒做完');for(const q of live())p((get(q,'logs')||[])[0]?.next,get(q,'name')||'專案');if(d>=J)for(const g of[1,2])p(get(m,`g${g}_w${j}`),'月目標');return o.slice(0,4)};
+const STEP=(d,l)=>{const id='day-'+iso(d),g=get(id,'step')?[]:sug(d);return T(id,'step',l,{p:'為目標做的一件小事'})+(g.length?`<div class="sug">${g.map(([t,f])=>`<button data-fill="${id}" data-v="${esc(t)}">${esc(t)}<small>${esc(f)}</small></button>`).join('')}</div>`:'')};
+const PH=id=>`<div class="ph" id="ph">${(get(id,'photos')||[]).map(p=>`<div><img src="/_blob/${encodeURIComponent(p)}" alt="當天的照片"><button data-delph="${id}|${esc(p)}">移除</button></div>`).join('')}</div><label class="ck up" id="addph" ${AS?'':'hidden'}><input type="file" id="file" accept="image/*" multiple data-id="${id}">加照片</label>`;
+const parts=id=>[['時間',/[a-z]/.test(get(id,'time'))],['名詞',get(id,'plain')],['收穫',get(id,'gain')],['日記',get(id,'diary')||get(id,'mood')],['明天',get('day-'+iso(add(pd(id.slice(4)),1)),'step')]];
+const ART=(n,l)=>`<img class="art" src="art/${n}.svg" alt="${l}">`;const MA=['一碗橘子和熱茶','三盞燈籠','鬱金香和蝸牛','雨傘和雨靴','草莓和果醬','粽子和扇子','冰棒和西瓜','鯨魚','柚子、月餅和月亮','蘑菇','毛線球和貓','聖誕樹和禮物'];const FT=t=>`<div class="foot" aria-hidden="true">${`<span>${t}</span>`.repeat(16)}</div>`;
+const T=(d,k,l,o={})=>`<label class="f ${o.s?'s':''}"><span>${l}</span><textarea id="${d}_${k}" data-d="${d}" data-k="${k}" rows="${o.r||1}" style="min-height:${(o.r||1)*28+18}px" placeholder="${esc(o.p||'')}">${esc(get(d,k))}</textarea></label>`;
+const CK=(d,k,l)=>`<label class="ck"><input type="checkbox" id="${d}_${k}" data-d="${d}" data-k="${k}" ${get(d,k)?'checked':''}>${l}</label>`;
+const OP=(d,k,a)=>`<div class="ops">${a.map(x=>`<button data-op="${d}|${k}|${x}" aria-pressed="${get(d,k)===x}">${x}</button>`).join('')}</div>`;
+const DOT=(d,k,l)=>`<div class="mood row" role="group" aria-label="${l}">${[1,2,3,4,5].map(n=>`<button data-dot="${d}|${k}|${n}" aria-label="${l} ${n} 分" ${get(d,k)>=n?'data-on':''}><i></i></button>`).join('')}</div>`;
+const cnt=ds=>{const o={};for(const d of ds)for(const c of get('day-'+iso(d),'time')||'')if(c!=='.')o[c]=(o[c]||0)+1;return o};
+const bar=(ds,lg)=>{const o=cnt(ds),n=C.reduce((a,[k])=>a+(o[k]||0),0);return`<div class="bar">${C.map(([k])=>o[k]?`<i data-c="${k}" style="width:${o[k]/n*100}%"></i>`:'').join('')}</div>`+(lg?n?`<div class="lg">${C.filter(([k])=>o[k]).map(([k,l])=>`<span><i data-c="${k}"></i>${l} ${o[k]/2} 小時</span>`).join('')}</div>`:'<p class="mut">在每日頁塗時間格，這裡就會自動加總。</p>':'')};
+const top=(h,x='')=>`<div class="top"><div class="in">${h}${x}</div></div>`;
+const tabs=(a,on)=>`<div class="tabs">${a.map(([h,l])=>`<a href="#${h}" class="${h===on?'on':''}">${l}</a>`).join('')}</div>`;
+const V={
+write(s){const m=/^(\d{4}-\d\d-\d\d)-(\d)$/.exec(s||''),d=m?pd(m[1]):cur(),n=m?+m[2]:1,id='day-'+iso(d),t=add(d,1),nx='day-'+iso(t),L=['今天的時間去了哪裡？','今天的名詞','今天的收穫是什麼？','今天過得怎麼樣？','明天要做哪一小步？'];
+ if(n>5)return top(`<h1>今天寫完了</h1><p>${parts(id).filter(x=>x[1]).length}／5 題，剩下的不寫也可以。</p>${ART(d.getMonth()+1,'鋼筆畫：'+MA[d.getMonth()])}<div class="ops"><a class="btn pri" href="#day-${iso(d)}">看今天這一頁</a></div>`)+`<div class="in">${FT('今天也寫了')}</div>`;
+ const B=[()=>GRID(id),()=>TERM(id,d),()=>T(id,'gain','學到什麼',{r:4})+T(id,'gainuse','可以用在哪裡'),()=>`<p class="f">心情</p>${DOT(id,'mood','心情')}${T(id,'diary','想到什麼寫什麼',{r:6})}${PH(id)}`,()=>(get(id,'step')?`<p class="note">今天的一小步：${esc(get(id,'step'))}<br>${CK(id,'stepok','做完了')}</p>`:'')+(t<=Z?STEP(t,md(t)+' 的一小步'):'<p>今年的最後一天，辛苦了。</p>')][n-1]();
+ return top(`<div class="row sp"><a href="#day-${iso(d)}">${md(d)}　離開</a><span class="mut">${n}／5</span></div><div class="seg">${L.map((_,i)=>`<i class="${i<n?'f1':''}"></i>`).join('')}</div><h1 style="font-size:34px;margin-top:18px">${L[n-1]}</h1>`)+`<div class="in"><div style="padding-top:8px">${B}</div><div class="step2">${n>1?`<a class="btn" href="#write-${iso(d)}-${n-1}">上一題</a>`:'<span></span>'}<a class="btn pri" href="#write-${iso(d)}-${n+1}">${n<5?'下一題':'完成'}</a></div></div>`},
+day(s){let d=pd(s||'');if(isNaN(d)||d<A||d>Z)d=cur();const id='day-'+iso(d),h=hol(d);
+ return top(`<div class="hero"><div><div class="row sp"><div class="date"><b>${d.getDate()}</b>${d.getMonth()+1}月<small>　週${ZH[wd(d)]}</small></div><div class="row" style="flex-wrap:nowrap;gap:6px">${d>A?`<a class="ar" href="#day-${iso(add(d,-1))}" aria-label="前一天">‹</a>`:''}${d<Z?`<a class="ar" href="#day-${iso(add(d,1))}" aria-label="後一天">›</a>`:''}</div></div>${h?`<p style="color:var(--red)">${h}</p>`:''}
+ ${+d!==+cur()?`<p style="margin-top:10px"><a href="#day-${iso(cur())}">回到今天</a></p>`:''}
+ ${now()<J&&+d===+cur()&&has('day-2027-01-01')?`<p class="note">1 月 1 日已經有內容。如果那是今天的，可以搬過來。<button data-move="${id}">搬到今天</button></p>`:''}
+ <a class="btn pri go" href="#write-${iso(d)}-1">${parts(id).some(x=>x[1])?'接著寫':'一題一題寫'}</a>
+ <div class="prog">${parts(id).map(([l,ok],i)=>`<a href="#write-${iso(d)}-${i+1}" class="${ok?'ok':''}" aria-label="${l}${ok?'，寫了':'，還沒寫'}">${l}</a>`).join('')}</div></div>${ART(d.getMonth()+1,'鋼筆畫：'+MA[d.getMonth()])}</div>
+ ${GRID(id)}`)+
+ `<div class="in"><div class="two"><div><div class="sec">${STEP(d,'今天的一小步')}${get(id,'step')?CK(id,'stepok','做完了'):''}</div>
+ <div class="sec">${TERM(id,d)}</div></div>
+ <div><div class="gain"><h2>今天的收穫</h2>${T(id,'gain','學到什麼',{r:3})}${T(id,'gainuse','可以用在哪裡')}</div>
+ <div class="sec"><div class="row sp"><h2>日記</h2><div class="row" style="flex-wrap:nowrap;gap:4px"><span class="mut">心情</span>${DOT(id,'mood','心情')}</div></div>${T(id,'diary','今天過得怎麼樣',{r:6})}
+ ${PH(id)}</div></div></div>
+ ${[7,30,90].map(n=>[n,'day-'+iso(add(d,-n))]).filter(([,k])=>get(k,'gain')).slice(0,1).map(([n,k])=>`<div class="sec"><h2>${n} 天前你寫過</h2><p><a href="#${k}">${esc(get(k,'gain'))}</a></p></div>`).join('')}<p class="sec row sp"><a href="#week-${wk(d)}">${wk(d)?`第 ${wk(d)} 週`:"這週"}進度</a><a href="#month-${mo(d)}">${mo(d)} 月目標與反思</a></p>${has(id)?FT('今天也寫了'):FT('慢慢來')}</div>`},
+week(n){n=n===''||isNaN(n)?wk(cur()):Math.min(53,Math.max(0,+n));const id='week-'+String(n).padStart(2,'0'),pv='week-'+String(n-1).padStart(2,'0'),[a,b]=wr(n),ds=days.filter(d=>d>=a&&d<=b);
+ const pr=i=>{const t=Math.min(20,Math.max(0,+get(id,`p${i}_total`)||0)),x=+get(id,`p${i}_done`)||0;return`<div class="sec">${T(id,`p${i}_name`,`進度 ${i}`,{p:['例如：做完一個小專案','例如：讀完一本書','例如：運動'][i-1]})}<div class="row sp" style="margin-top:8px"><label class="row" style="flex-wrap:nowrap">共 <input type="number" min="0" max="20" id="${id}_t${i}" data-d="${id}" data-k="p${i}_total" data-re="1" value="${esc(get(id,`p${i}_total`))}" style="width:64px" placeholder="0"> 步或次</label><div class="row" style="flex-wrap:nowrap"><button data-step="${id}|p${i}_done|-1" aria-label="減一">−</button><b>${x}／${t}</b><button data-step="${id}|p${i}_done|1" aria-label="加一">＋</button></div></div><div class="seg">${Array.from({length:t},(_,j)=>`<i class="${j<x?'f1':''}"></i>`).join('')}</div></div>`};
+ return top(`<div class="row sp"><div><h1>${n?`第 ${n} 週`:'開始前的一週'}</h1><p class="num" style="font-size:22px">${md(a)} – ${md(b)}</p></div><div class="row" style="gap:6px">${n>0?`<a class="ar" href="#week-${n-1}" aria-label="上一週">‹</a>`:''}${n<53?`<a class="ar" href="#week-${n+1}" aria-label="下一週">›</a>`:''}</div></div>`)+
+ `<div class="in"><div class="sec"><h2>這週的時間</h2>${bar(ds,1)}<div class="ops">${ASK('week|'+n,get(id,'look')?'重新看一次':'請 Claude 幫我看這週')}</div>${get(id,'look')?`<div class="say"><p>${esc(get(id,'look'))}</p></div>`:''}</div>${n>0&&!get(id,'p1_name')&&get(pv,'p1_name')?`<p style="padding-top:18px"><button data-carry="${pv}|${id}">帶入上週的進度</button></p>`:''}<div class="two"><div>${[1,2,3].map(pr).join('')}</div><div><div class="sec">${T(id,'stuck','卡在哪裡',{r:3})}</div><div class="sec"><h2>下週怎麼做</h2>${[...ZH].map((z,i)=>T(id,'n'+i,'週'+z,{s:1,p:i?'':'幾點，做哪一步'})).join('')}</div></div></div>
+ <div class="sec"><h2>這週的收穫</h2>${ds.map(d=>{const g=get('day-'+iso(d),'gain');return g?`<p style="margin-top:8px"><a href="#day-${iso(d)}">${md(d)}</a>　${esc(g)}</p>`:''}).join('')||'<p class="mut">每天寫下的收穫會集中在這裡。</p>'}</div></div>`},
+month(m){m=Math.min(12,Math.max(1,+m||mo(cur())));const id='month-'+String(m).padStart(2,'0'),ds=days.filter(d=>d>=J&&d.getMonth()===m-1),miss=get(id,'miss')||'';
+ return top(`<div class="hero"><h1 style="font-size:72px">${m} 月</h1>${ART(m,'鋼筆畫：'+MA[m-1])}</div>`,tabs(Array.from({length:12},(_,i)=>['month-'+(i+1),i+1+' 月']),'month-'+m))+
+ `<div class="in"><div class="sec"><div class="cal">${[...ZH].map(z=>`<div class="h">${z}</div>`).join('')}${'<div></div>'.repeat(wd(ds[0]))}${ds.map(d=>{const k='day-'+iso(d),h=HOL[m+'-'+d.getDate()];return`<a href="#${k}" class="${h||wd(d)>4?'off':''} ${+d===+now()?'now':''}"><b>${d.getDate()}</b>${get(k,'mood')?`<img src="art/m-${['drop','drop','ray','ray','spiral'][get(k,'mood')-1]}.svg" alt="心情 ${+get(k,'mood')} 分">`:''}${get(k,'time')?bar([d]):''}<span>${esc(get(k,'gain')||h||'')}</span></a>`}).join('')}${'<div></div>'.repeat(6-wd(ds.at(-1)))}</div>
+ <p class="row" style="margin-top:12px;gap:4px 18px">${[...new Set(ds.map(wk))].map(w=>`<a href="#week-${w}" style="padding:8px 0">第 ${w} 週</a>`).join('')}</p></div>
+ <div class="sec"><h2>${m} 月目標</h2><p class="mut">從季目標拆下來。這個月的名詞：${TH[m-1][0]}、${TH[m-1][1]}</p><div class="two">${[1,2].map(g=>`${T(id,`g${g}_goal`,`目標 ${g}：這個月完成`)}${T(id,`g${g}_fin`,'做到什麼算完成')}${DT('mw'+g,[1,2,3,4,5].some(j=>get(id,`g${g}_w${j}`)),'拆成每週一步',`<div class="ops">${ASK(`month|${id}|${g}`,'請 Claude 幫我拆')}</div>`+[1,2,3,4,5].map(j=>T(id,`g${g}_w${j}`,`第 ${j} 週`,{s:1})).join(''))}`).map((h,i)=>i?DT('mg2',get(id,'g2_goal'),'加第二個目標',h):h).map(h=>`<div>${h}</div>`).join('')}</div></div>
+ <div class="sec"><h2>${m} 月反思</h2><div class="two"><div><p class="f">月目標做到了嗎？</p>${OP(id,'status',['做到了','一部分','還沒有'])}${T(id,'evid','證據',{r:2})}${T(id,'energy','哪件事讓我有精神？',{r:3})}</div><div><p class="f">時間花在哪裡？</p>${bar(ds,1)}${T(id,'time','和我想要的一樣嗎？',{r:2})}</div></div>
+ <p class="f">哪一塊願景被我忽略了？</p><div class="ops">${VN.map(v=>`<button data-miss="${id}|${v}" aria-pressed="${miss.split('、').includes(v)}">${v}</button>`).join('')}</div><div class="two">${T(id,'more','下個月多做',{r:2})}${T(id,'less','下個月少做',{r:2})}</div></div></div>`},
+vision(){const id='vision',on='vision';return top(`<input type="text" id="vt" aria-label="願景的一句話" data-d="vision" data-k="title" value="${esc(get(id,'title'))}" placeholder="用一句話寫下你的願景" style="font:400 32px/1.3 var(--n);color:var(--red);background:none;padding:0">`,GT(on))+
+ `<div class="in">${ART('vision','鋼筆畫：檯燈、扶手椅和一疊書')}<div class="sec">${T(id,'say','我想成為',{r:2})}${T(id,'wed','一年後的普通星期三，我怎麼過？',{r:4})}</div><div style="padding:26px 4px 0"><h2>年度目標</h2><p class="mut">不用五塊都追，勾出最想先做的一兩塊。</p></div>${VN.map((v,i)=>`<div class="sec"><div class="row sp"><h3>${v}</h3>${CK(id,'star'+i,'今年主攻')}</div><p>${esc(get(id,'v'+i))}</p>${DT('v'+i,get(id,'star'+i)||get(id,'see'+i),'寫今年要看到什麼',`<div class="two"><div>${T(id,'see'+i,'今年要看到')}${T(id,'first'+i,'第一步')}<p class="mut" style="margin-top:8px">每天可以做：${VS[i]}</p></div><div>${T(id,'v'+i,'對我來說是什麼樣子',{r:2})}</div></div>`)}</div>`).join('')}</div>`},
+season(q){q=Math.min(4,Math.max(1,+q||1));const id='season-'+q,f=q*3-2;return top(`<h1>第${ZH[q-1]}季</h1><p>${f} 月到 ${f+2} 月</p>`,GT('season-'+q))+
+ `<div class="in"><div class="sec"><h2>本季目標</h2><p class="mut">寫做完看得到的結果，最多兩個。</p><div class="two">${[1,2].map(g=>`${T(id,`g${g}_goal`,`目標 ${g}：我要完成`)}${T(id,`g${g}_why`,'為什麼是現在')}${T(id,`g${g}_fin`,'做到什麼算完成')}${DT('sm'+g,[1,2,3].some(j=>get(id,`g${g}_m${j}`)),'拆成每個月一塊',`<div class="ops">${ASK(`season|${id}|${g}`,'請 Claude 幫我拆')}</div>`+[1,2,3].map(j=>T(id,`g${g}_m${j}`,`${f+j-1} 月`,{s:1})).join(''))}`).map((h,i)=>i?DT('sg2',get(id,'g2_goal'),'加第二個目標',h):h).map(h=>`<div>${h}</div>`).join('')}</div></div>
+ <div class="sec"><h2>季末總結</h2>${bar(days.filter(d=>d>=J&&Math.floor(d.getMonth()/3)===q-1),1)}<div class="two"><div>${T(id,'r_goal','兩個目標做到哪裡？證據是什麼？',{r:3})}${T(id,'r_proj','Side project 哪些繼續、哪些暫停、哪些結束？',{r:2})}</div><div>${T(id,'r_idea','點子庫裡，還心動的是哪幾個？',{r:2})}${T(id,'r_gain','這一季最重要的一個收穫',{r:2})}${T(id,'r_next',q<4?'下一季主攻什麼？':'明年主攻什麼？',{r:2})}</div></div></div></div>`},
+projects(){const a=ids('proj-').sort();return top(`<div class="row sp"><div><h1>Side project</h1><p>${a.length}／12 個</p></div><button class="pri" id="newp">新增專案</button></div>`)+`<div class="in">${ART('works','鋼筆畫：蛋是啟動，裂開的蛋是執行中，小鳥是完成')}${a.map(d=>{const g=(get(d,'logs')||[])[0];return`<div class="item"><a href="#${d}"><div class="row sp"><h2>${esc(get(d,'name')||'還沒取名')}</h2><span>${esc(get(d,'dec')==='結束'?'結束':get(d,'stage')||'啟動')}</span></div><p class="mut">${esc(g?.next?'下一步：'+g.next:get(d,'who')||'點進去寫給誰、解決什麼')}</p></a></div>`}).join('')||'<p class="sec">還沒有專案。先開一個小的，一個月內做得到、能給別人用一次的大小。</p>'}<p class="sec"><a href="#ideas">到點子庫找靈感</a></p></div>`},
+proj(x){const id='proj-'+x,L=get(id,'logs')||[];if(!S[id]&&!P[id])return top('<h1>Side project</h1>')+`<div class="in"><p class="sec">${ready?'找不到這個專案。':'正在讀取。'}<a href="#projects">回到專案清單</a></p></div>`;
+ return top(`<p><a href="#projects">Side project</a></p><input type="text" id="pn" aria-label="專案名稱" data-d="${id}" data-k="name" value="${esc(get(id,'name'))}" placeholder="專案名稱" style="font:400 32px/1.3 var(--n);color:var(--red);background:none;padding:0">`,OP(id,'stage',['啟動','執行中','完成','暫停']))+
+ `<div class="in"><div class="two sec">${T(id,'who','給誰，解決什麼',{r:2})}${T(id,'fin','做到什麼算完成',{r:2,p:'例如：3 個朋友不用我解釋就會用'})}</div><div class="sec"><div class="row sp"><h2>進度</h2><button class="pri" data-addlog="${id}">記一筆</button></div>${L.map((g,i)=>`<div class="log"><div class="row sp"><b>${esc(g.date)}</b><button data-dellog="${id}|${esc(g.id)}">刪除</button></div><div class="two">${[['did','做了什麼'],['found','發現什麼'],['next','下一步']].map(([k,l])=>`<label class="f"><span>${l}</span><textarea id="lg_${esc(g.id)}_${k}" rows="1" data-log="${id}|${esc(g.id)}|${k}">${esc(g[k])}</textarea></label>`).join('')}</div></div>`).join('')||'<p class="mut" style="margin-top:10px">每次做完記三件事：做了什麼、發現什麼、下一步。</p>'}</div>
+ <div class="sec"><h2>月底決定</h2>${OP(id,'dec',['繼續','暫停','結束'])}${T(id,'why','因為')}</div><p class="sec"><button data-drop="${id}">刪除這個專案</button></p></div>`},
+ideas(){const a=ids('idea-').sort().reverse();return top('<h1>點子庫</h1><p>想到就寫，不用負責做完。</p>',ST('ideas')+`<form id="ni" class="row" style="flex-wrap:nowrap;margin-top:12px"><input type="text" id="nit" placeholder="新的點子" aria-label="新的點子" autocomplete="off"><button class="pri" style="flex:none">加入</button></form>`)+`<div class="in">${ART('ideas','鋼筆畫：燈泡')}${a.map(d=>`<div class="item"><div class="row sp"><span class="mut">${esc(get(d,'date'))}</span>${DOT(d,'heart','心動')}</div><div class="two">${T(d,'name','點子')}${T(d,'why','為什麼想做')}</div><div class="row sp">${OP(d,'dec',['做','留','放掉'])}<div class="ops"><button data-up="${d}">升級成專案</button><button data-drop="${d}">刪除</button></div></div></div>`).join('')||'<p class="sec">還沒有點子。在上面寫下第一個。</p>'}</div>`},
+books(){const a=ids('book-').sort().reverse();return top('<div class="row sp"><div><h1>閱讀紀錄</h1><p>想看才看，看完再寫。</p></div><button class="pri" id="newb">新增一本</button></div>',ST('books'))+`<div class="in">${ART('books','鋼筆畫：一疊書')}${a.map(d=>`<div class="item"><a href="#${d}"><h2>${esc(get(d,'name')||'還沒寫名稱')}</h2><p class="mut">${esc([get(d,'type')||'書',get(d,'date'),get(d,'one')].filter(Boolean).join('　'))}</p></a></div>`).join('')||'<p class="sec">還沒有紀錄。書、電影、展覽、Podcast 都可以寫。</p>'}</div>`},
+book(x){const id='book-'+x;if(!S[id]&&!P[id])return top('<h1>閱讀紀錄</h1>')+`<div class="in"><p class="sec">${ready?'找不到這一篇。':'正在讀取。'}<a href="#books">回到清單</a></p></div>`;return top(`<p><a href="#books">閱讀紀錄</a></p><input type="text" id="bn" aria-label="名稱" data-d="${id}" data-k="name" value="${esc(get(id,'name'))}" placeholder="書名" style="font:400 32px/1.3 var(--n);color:var(--red);background:none;padding:0">`,OP(id,'type',['書','電影','展覽','Podcast']))+`<div class="in"><div class="sec">${T(id,'date','看完的日期')}${T(id,'one','一句話：在說什麼')}</div><div class="two"><div class="sec"><h2>喜歡的句子</h2>${[1,2,3].map(i=>T(id,'q'+i,'第 '+i+' 句',{p:'句子和頁碼'})).join('')}</div><div class="sec">${T(id,'gain','收穫：它教了我什麼',{r:3})}${T(id,'spark','啟發：我因此改變了什麼想法',{r:3})}${T(id,'tryit','想試的一件事')}</div></div><p class="sec"><button data-drop="${id}">刪除這一篇</button></p></div>`},
+terms(){return top('<h1>名詞</h1>',ST('terms')+`<input type="search" id="tq" placeholder="找名詞" aria-label="找名詞" value="${esc(tq)}"><div class="ops">${['全部','金融','科技','寫過','還不太懂'].map(x=>`<button data-tf="${x}" aria-pressed="${tf===x}">${x}</button>`).join('')}</div><button data-quiz="1" class="pri" style="margin-top:12px">考我一個</button>${quiz?`<div class="say"><h2>${esc(get(quiz.k,'term')||term(pd(quiz.k.slice(4))).t)}</h2>${quiz.show?`<p>${esc(get(quiz.k,'plain'))}</p><div class="ops"><button data-know="1">記得</button><button data-know="0">忘了</button></div>`:'<p>先在心裡說一遍。</p><button data-show="1">看我寫的</button>'}</div>`:''}`)+`<div class="in"><div class="tm sec" id="tl">${tlist()}</div></div>`},
+search(){return top('<h1>搜尋</h1>',ST('search')+`<input type="search" id="sq" placeholder="找你寫過的內容" aria-label="找你寫過的內容" value="${esc(sq)}">`)+`<div class="in"><div id="sl">${slist()}</div><div class="sec" id="bk" ${DL?'':'hidden'}><h2>備份</h2><p>把寫過的文字存成一個檔案，照片不包含在內。</p><button id="exp" style="margin-top:12px">下載備份</button><h2 style="margin-top:28px">搬家</h2><p>${LOCAL?'這裡的內容只存在這台裝置。':''}搬家檔可以把文字和時間格帶到另一個手帳網址，不含照片。</p><div class="ops"><button id="mvout">下載搬家檔</button><label class="ck up"><input type="file" id="mvin" accept=".json,application/json">放入搬家檔</label></div></div></div>`}};
+const GT=on=>tabs([['vision','願景與年度'],...[1,2,3,4].map(q=>['season-'+q,`第${ZH[q-1]}季`])],on),ST=on=>tabs([['ideas','點子庫'],['books','閱讀'],['terms','名詞'],['search','搜尋與備份']],on);
+let tq='',tf='全部',sq='';
+function tlist(){const r=days.map(d=>{const t=term(d),k='day-'+iso(d);return{k,w:get(k,'term')||t.t,f:t.f,y:!!get(k,'plain'),q:!!get(k,'dunno'),d}}).filter(x=>x.w.toLowerCase().includes(tq.toLowerCase())&&(tf==='全部'||tf==='金融'&&x.f||tf==='科技'&&!x.f||tf==='寫過'&&x.y||tf==='還不太懂'&&x.q));return r.map(x=>`<a href="#${x.k}"><span>${esc(x.w)}</span><span class="mut ${x.y?'y':''}">${x.q?'還不太懂　':x.y?'寫過　':''}${md(x.d)}</span></a>`).join('')||'<p>沒有符合的名詞。</p>'}
+const kind=d=>d.startsWith('season')?'q':d.split('-')[0],href=d=>d.startsWith('idea')?'ideas':d.startsWith('week')||d.startsWith('month')?d.replace('-0','-'):d;
+const nm=d=>{const k=kind(d),n=+d.split('-')[1];return k==='day'?md(pd(d.slice(4))):k==='week'?`第 ${n} 週`:k==='month'?`${n} 月`:k==='q'?`第${ZH[n-1]}季`:k==='vision'?'願景':({proj:'專案',idea:'點子',book:'閱讀'}[k]||'')+'：'+(get(d,'name')||'')};
+const txt=d=>{const o=[];for(const[k,l]of Object.entries(LB[kind(d)]||{})){const v=get(d,k);if(v!=='')o.push([l,String(v)])}for(const g of get(d,'logs')||[])o.push(['進度 '+g.date,[g.did,g.found,g.next].filter(Boolean).join('；')]);return o};
+function slist(){if(!sq.trim())return'<p class="sec">輸入一個詞，就能找到日記、收穫、專案和點子。</p>';const q=sq.trim().toLowerCase(),r=[];for(const d of ids('').sort())for(const[l,v]of txt(d)){const i=v.toLowerCase().indexOf(q);if(i>=0)r.push(`<div class="item"><a href="#${esc(href(d))}"><p class="mut">${esc(nm(d))}　${l}</p><p>${esc(v.slice(Math.max(0,i-20),i))}<mark>${esc(v.slice(i,i+q.length))}</mark>${esc(v.slice(i+q.length,i+80))}</p></a></div>`)}return r.slice(0,100).join('')||'<p class="sec">找不到。</p>'}
+/* routing and drawing */
+let view='',arg='';
+function route(){const h=location.hash.slice(1),i=h.indexOf('-');view=i<0?h:h.slice(0,i);arg=i<0?'':h.slice(i+1);if(!Object.hasOwn(V,view))view='day',arg='';draw();scrollTo(0,0)}
+const grow=()=>{if(!CSS.supports('field-sizing','content'))M.querySelectorAll('textarea').forEach(e=>{e.style.height='auto';e.style.height=e.scrollHeight+'px'})};
+function draw(){const a=document.activeElement,fid=M.contains(a)?a.id:'',p=fid&&'selectionStart'in a?[a.selectionStart,a.selectionEnd]:0;const hk=view+arg,ol=draw.k===hk?[...M.querySelectorAll('details')].map(x=>[x.dataset.n,x.open]):[];draw.k=hk;document.body.dataset.v=view;M.innerHTML=V[view](arg);for(const[n,o]of ol){const e=M.querySelector(`details[data-n="${n}"]`);if(e)e.open=o||e.open}
+ const on={write:0,day:0,week:0,month:1,vision:2,season:2,projects:3,proj:3}[view]??4;$('#nav').innerHTML=[['day-'+iso(cur()),'每日'],['month-'+mo(cur()),'月曆'],['vision','目標'],['projects','專案'],['ideas','收藏']].map(([h,l],i)=>`<a href="#${h}" class="${i===on?'on':''}" ${i===on?'aria-current="page"':''}>${l}</a>`).join('');grow();
+ if(fid){const e=document.getElementById(fid);if(e){e.focus({preventScroll:true});try{if(p)e.setSelectionRange(...p)}catch{}}}}
+addEventListener('hashchange',route);
+let comp=false,late=false;M.addEventListener('compositionstart',()=>comp=true);M.addEventListener('compositionend',()=>{comp=false;if(late){late=false;fresh()}});
+function fresh(){const a=document.activeElement;if(comp||drag){late=true;return}if(M.contains(a)&&/TEXTAREA|INPUT/.test(a.tagName)&&a.type!=='checkbox'){M.querySelectorAll('[data-k]').forEach(e=>{if(e===a)return;const v=get(e.dataset.d,e.dataset.k);if(e.type==='checkbox')e.checked=!!v;else if(e.value!==String(v))e.value=v});grow()}else draw()}
+/* input */
+M.addEventListener('input',e=>{const t=e.target,s=t.dataset;if(s.log){const[d,g,k]=s.log.split('|');save(d,'logs',(get(d,'logs')||[]).map(x=>x.id===g?{...x,[k]:t.value}:x))}
+ else if(s.k)save(s.d,s.k,t.type==='checkbox'?t.checked:t.type==='number'?(t.value===''?'':Math.min(20,Math.max(0,+t.value))):t.value);
+ else if(t.id==='tq'){tq=t.value;$('#tl').innerHTML=tlist()}else if(t.id==='sq'){sq=t.value;$('#sl').innerHTML=slist()}
+ if(t.tagName==='TEXTAREA')grow()});
+M.addEventListener('change',async e=>{const t=e.target;if(t.dataset.re)draw();if(t.id!=='file')return;const id=t.dataset.id;stat('照片上傳中');
+ try{for(const f of[...t.files]){const b=await createImageBitmap(f),k=Math.min(1,1400/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);const r=await AS.upload(await new Promise(q=>c.toBlob(q,'image/jpeg',.82)));save(id,'photos',[...(get(id,'photos')||[]),r.id])}draw()}catch(x){toast('這張照片傳不上去，請換一張 JPG 或 PNG');status()}});
+const today=()=>{const t=new Date();return`${t.getMonth()+1}/${t.getDate()}`},nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const newp=(o={})=>{if(ids('proj-').length>=12){toast('一年 12 個位置已經用完');return}const d='proj-'+nid();save(d,'name',o.name||'');save(d,'stage','啟動');if(o.why)save(d,'who',o.why);location.hash=d};
+M.addEventListener('submit',e=>{e.preventDefault();const v=$('#nit').value.trim();if(!v)return;const d='idea-'+nid();save(d,'name',v);save(d,'date',today());$('#nit').value='';draw();$('#nit').focus()});
+M.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+ if(s.i!=null){if(e.detail===0)paint(+s.i,+s.i,true);return}
+ if(s.brush){brush=s.brush;M.querySelectorAll('[data-brush]').forEach(x=>x.setAttribute('aria-pressed',x===b));if($('#bn'))$('#bn').textContent=bn();return}
+ if(s.ask){ask(s.ask);return}
+ if(s.now){const x=[...(get(s.now,'time')||'').padEnd(48,'.')],z=Math.max(1,slot());let a=z-1;while(a>=0&&x[a]==='.')a--;a=a<0?z-1:Math.max(a+1,z-6);if(a>=z){toast('到現在都塗好了');return}setT(s.now,x.fill(brush,a,z).join(''));toast(`${bn()} ${(z-a)/2} 小時`)}
+ else if(s.same)setT(s.same,get('day-'+iso(add(pd(s.same.slice(4)),-1)),'time'));
+ else if(s.fill){save(s.fill,'step',s.v);draw()}
+ else if(s.use){save(s.use,'plain',AI['term|'+s.use].text.split(/\n?例子：/)[0].trim());draw()}
+ else if(s.move){const J1='day-2027-01-01',o=all(J1),t=s.move,b=all(t);for(const k in o)if(!get(t,k))save(t,k,o[k]);await drop(J1);toast('搬到今天了',()=>{for(const k in o){save(J1,k,o[k]);save(t,k,b[k]??'')}draw()})}
+ else if(s.quiz){const a=ids('day-').filter(k=>get(k,'plain')&&k!==quiz?.k),h=a.filter(k=>get(k,'dunno')),q=h.length&&Math.random()<.7?h:a;if(!q.length){toast('先寫幾個名詞的白話，再來考');return}quiz={k:q[Math.floor(Math.random()*q.length)]};draw()}
+ else if(s.show){quiz.show=1;draw()}
+ else if(s.know){save(quiz.k,'dunno',s.know==='0');quiz=null;draw()}
+ else if(s.op){const[d,k,v]=s.op.split('|');save(d,k,get(d,k)===v?'':v);draw()}
+ else if(s.dot){const[d,k,v]=s.dot.split('|');save(d,k,get(d,k)===+v?0:+v);draw()}
+ else if(s.step){const[d,k,v]=s.step.split('|');save(d,k,Math.min(+get(d,k.replace('done','total'))||0,Math.max(0,(+get(d,k)||0)+ +v)));draw()}
+ else if(s.miss){const[d,v]=s.miss.split('|'),a=(get(d,'miss')||'').split('、').filter(Boolean);save(d,'miss',(a.includes(v)?a.filter(x=>x!==v):[...a,v]).join('、'));draw()}
+ else if(s.carry){const[a,c]=s.carry.split('|');for(const i of[1,2,3])for(const k of['name','done','total'])save(c,`p${i}_${k}`,get(a,`p${i}_${k}`));draw()}
+ else if(s.addlog){const g=nid();save(s.addlog,'logs',[{id:g,date:today(),did:'',found:'',next:''},...(get(s.addlog,'logs')||[])]);draw();document.getElementById(`lg_${g}_did`)?.focus()}
+ else if(s.dellog){const[d,g]=s.dellog.split('|'),o=get(d,'logs');save(d,'logs',o.filter(x=>x.id!==g));draw();toast('已刪除',()=>{save(d,'logs',o);draw()})}
+ else if(s.delph){const[d,p]=s.delph.split('|'),o=get(d,'photos');save(d,'photos',o.filter(x=>x!==p));draw();toast('已從這一天移除',()=>{save(d,'photos',o);draw()})}
+ else if(s.drop){const d=s.drop;if(!d.startsWith('idea'))location.hash=d.startsWith('proj')?'projects':'books';drop(d)}
+ else if(s.up){save(s.up,'dec','做');newp({name:get(s.up,'name'),why:get(s.up,'why')})}
+ else if(s.tf){tf=s.tf;draw()}
+ else if(b.id==='newp')newp();
+ else if(b.id==='newb'){const d='book-'+nid();save(d,'type','書');save(d,'date',today());location.hash=d}
+ else if(b.id==='tu'){save(timeUndo.id,'time',timeUndo.v);timeUndo=null;draw()}
+ else if(b.id==='mvout'){const docs={};for(const d of ids('')){const{photos,...o}=all(d);docs[d]=o}try{await DL.save({filename:'planner2027.json',data:JSON.stringify({app:'planner27',docs})})}catch{toast('沒有下載')}}
+ else if(b.id==='exp'){const t='我的手帳 2027\n\n'+ids('').sort().map(d=>{const o=txt(d),w=d.startsWith('day')?bartxt(d):'';if(!o.length&&!w)return'';return`## ${nm(d)}\n${w}${o.map(([l,v])=>`${l}：${v}`).join('\n')}\n`}).filter(Boolean).join('\n');try{await DL.save({filename:'我的手帳2027備份.txt',data:t})}catch{toast('沒有下載')}}});
+const bartxt=d=>{const o=cnt([pd(d.slice(4))]),a=C.filter(([k])=>o[k]).map(([k,l])=>`${l} ${o[k]/2} 小時`);return a.length?'時間：'+a.join('、')+'\n':''};
+const setT=(id,v)=>{timeUndo={id,v:get(id,'time')||''};save(id,'time',v);draw()};
+/* asking Claude: only on a tap, and only what the question needs */
+let SM=null;
+const tell=e=>toast({not_granted:'沒有允許使用 Claude，其他功能都能照常用',sampling_disabled:'這個帳號不能在這裡用 Claude',rate_limited:'用得太頻繁了，晚點再試',session_expired:'請重新登入 Claude',cancelled:''}[e?.code]||'Claude 這次沒有回答，請再按一次');
+async function ask(a){if(!SM||AI[a]?.busy)return;const[k,id,g]=a.split('|'),W='用繁體中文、台灣用語，語氣自然，不要用 markdown。';let q,js=false;
+ if(k==='term'){const d=pd(id.slice(4)),t=term(d);q=`${W}向沒有背景的大學生解釋「${get(id,'term')||t.t}」這個${t.f?'金融':'科技'}名詞。先用一到兩句白話講清楚，再換行寫「例子：」和一個生活或工作上的例子。全部 90 字以內，只回答內容。`}
+ else if(k==='week'){const[x,y]=wr(+id),ds=days.filter(d=>d>=x&&d<=y),w='week-'+id.padStart(2,'0'),o=cnt(ds),D1=ds.map(d=>{const i='day-'+iso(d);return[get(i,'step')&&`一小步：${get(i,'step')}${get(i,'stepok')?'（做完）':''}`,get(i,'gain')&&'收穫：'+get(i,'gain')].filter(Boolean).join('；')}).map((v,i)=>v&&md(ds[i])+' '+v).filter(Boolean).join('\n');
+  if(!Object.keys(o).length&&!D1){toast('這週還沒有紀錄，寫幾天再來看');return}
+  q=`${W}以下是我這週的手帳。請寫三小段，每段一到兩句：看到的時間分配、一件值得留下的事、下週只要調整的一件小事。只根據資料，不要猜原因，不要說教。\n時間（小時）：${C.map(([c,l])=>l+' '+(o[c]||0)/2).join('、')}\n${D1}\n進度：${[1,2,3].map(i=>get(w,`p${i}_name`)&&`${get(w,`p${i}_name`)} ${get(w,`p${i}_done`)||0}/${get(w,`p${i}_total`)||0}`).filter(Boolean).join('、')||'沒寫'}\n卡住：${get(w,'stuck')||'沒寫'}`}
+ else{const n=k==='month'?5:3,goal=get(id,`g${g}_goal`);if(!goal){toast('先寫這個目標要完成什麼');return}js=true;q=`${W}把這個目標拆成${n===5?'五週，每週一步':'三個月，每月一塊'}，由小到大，每一項都是做完看得到的結果，12 到 20 個字。目標：${goal}。做到什麼算完成：${get(id,`g${g}_fin`)||'沒寫'}。只回覆 JSON 字串陣列，剛好 ${n} 項，例如 ["第一項","第二項"]。`}
+ AI[a]={busy:1};draw();
+ try{if(js){const v=await SM.json(q),p=k==='month'?'w':'m',n=k==='month'?5:3;if(!Array.isArray(v))throw{};const f=[];v.slice(0,n).forEach((t,i)=>{const key=`g${g}_${p}${i+1}`;if(!get(id,key)){save(id,key,String(t).trim());f.push(key)}});AI[a]={};toast(f.length?'拆好了，可以直接改':'每一格都寫過了，沒有更動',f.length?()=>{f.forEach(x=>save(id,x,''));draw()}:null)}
+  else{const{text}=await SM(q);AI[a]={text:text.trim()};if(k==='week')save('week-'+id.padStart(2,'0'),'look',text.trim())}}
+ catch(e){AI[a]={};tell(e)}fresh2()}
+const fresh2=()=>{const a=document.activeElement;if(comp||(M.contains(a)&&/TEXTAREA|INPUT/.test(a.tagName)))a.blur();draw()};
+/* the quick note, from any page */
+const Q=$('#q'),qd=()=>[['idea','點子'],['gain','今天的收穫'],['diary','日記'],...live().slice(0,4).map(p=>[p,(get(p,'name')||'專案')+'的進度'])];let qt='idea';
+const qdraw=()=>{$('#qc').innerHTML=qd().map(([k,l])=>`<button type="button" data-q="${esc(k)}" aria-pressed="${k===qt}">${esc(l)}</button>`).join('')};
+$('#fab').onclick=()=>{if(!qd().some(x=>x[0]===qt))qt='idea';qdraw();Q.showModal();$('#qi').focus()};
+$('#qc').onclick=e=>{const b=e.target.closest('button');if(b){qt=b.dataset.q;qdraw();$('#qi').focus()}};
+$('#qx').onclick=()=>Q.close();
+$('#qf').onsubmit=e=>{e.preventDefault();const v=$('#qi').value.trim();if(!v)return;const t='day-'+iso(cur());
+ if(qt==='idea'){const d='idea-'+nid();save(d,'name',v);save(d,'date',today())}else if(qt==='gain'||qt==='diary')save(t,qt,[get(t,qt),v].filter(Boolean).join('\n'));else save(qt,'logs',[{id:nid(),date:today(),did:v,found:'',next:''},...(get(qt,'logs')||[])]);
+ $('#qi').value='';Q.close();draw();toast('記好了，放在'+qd().find(x=>x[0]===qt)[1])};
+/* painting the half hours */
+let drag=null;
+function paint(a,z,done){const g=$('#g'),id=g.dataset.id,o=drag?.o??(get(id,'time')||'').padEnd(48,'.'),er=o[a]===brush,x=[...o];for(let i=Math.min(a,z);i<=Math.max(a,z);i++)x[i]=er?'.':brush;[...g.children].forEach((e,i)=>x[i]==='.'?e.removeAttribute('data-c'):e.dataset.c=x[i]);if(done){timeUndo={id,v:o};save(id,'time',x.join(''));$('#tu').hidden=false;[...g.children].forEach((e,i)=>e.setAttribute('aria-label',e.getAttribute('aria-label').split(' ')[0]+' '+(C.find(c=>c[0]===x[i])?.[1]||'沒塗')))}}
+M.addEventListener('pointerdown',e=>{const c=e.target.closest('#g button');if(!c||e.button)return;const id=$('#g').dataset.id;drag={a:+c.dataset.i,z:+c.dataset.i,o:(get(id,'time')||'').padEnd(48,'.')};try{c.releasePointerCapture(e.pointerId)}catch{}paint(drag.a,drag.z)});
+addEventListener('pointermove',e=>{if(!drag)return;const c=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('#g button');if(c&&+c.dataset.i!==drag.z){drag.z=+c.dataset.i;paint(drag.a,drag.z)}});
+const end=ok=>{if(!drag)return;if(ok){const{a,z}=drag;paint(a,z,true)}else[...$('#g').children].forEach((x,i)=>drag.o[i]==='.'?x.removeAttribute('data-c'):x.dataset.c=drag.o[i]);drag=null;if(late){late=false;fresh()}};
+addEventListener('pointerup',()=>end(true));addEventListener('pointercancel',()=>end(false));
+addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+/* outside Claude there is no account: everything stays in this browser */
+const LOCAL=!window.claude,LK='planner27-local';
+const localCol=()=>{let f;const read=()=>JSON.parse(localStorage.getItem(LK)||'{}'),write=o=>{try{localStorage.setItem(LK,JSON.stringify(o))}catch{throw{code:'quota_exceeded'}}},fire=()=>{const o=read();f?.({docs:Object.keys(o).map(id=>({id,data:()=>o[id]})),metadata:{fromCache:false}})};
+ addEventListener('storage',e=>{if(e.key===LK)fire()});
+ return{onSnapshot:g=>{f=g;fire()},doc:id=>({get:async()=>({exists:id in read(),metadata:{fromCache:false}}),set:async v=>{const o=read();o[id]=v;write(o)},update:async v=>{const o=read();if(!o[id])throw{code:'invalid_argument'};Object.assign(o[id],v);write(o)},delete:async()=>{const o=read();delete o[id];write(o)}})}};
+const localSave=async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
+M.addEventListener('change',async e=>{if(e.target.id!=='mvin')return;const f=e.target.files[0];if(!f)return;let o;try{o=JSON.parse(await f.text());if(o.app!=='planner27'||!o.docs||typeof o.docs!=='object')throw 0}catch{toast('這不是手帳的搬家檔');return}
+ let n=0;for(const d in o.docs){if(!/^(day-\d{4}-\d\d-\d\d|(week|month)-\d\d|season-[1-4]|vision|(proj|idea|book)-[a-z0-9]+)$/.test(d))continue;for(const[k,v]of Object.entries(o.docs[d]||{})){if(k==='photos'||!/^\w+$/.test(k)||!v||get(d,k))continue;save(d,k,v);n++}}
+ draw();toast(n?`搬進來 ${n} 格，原本寫過的沒有動`:'沒有新的內容要搬')});
+/* boot */
+route();
+(async()=>{if(LOCAL){DL={save:localSave};col=localCol();navigator.storage?.persist?.().catch(()=>{})}
+ const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+ use('sample').then(x=>{SM=x;document.body.classList.toggle('ai',!!x)});use('assets').then(x=>{AS=x;if(x&&$('#addph'))$('#addph').hidden=false});use('downloads').then(x=>{DL=x||DL;if(DL&&$('#bk'))$('#bk').hidden=false});
+ const slow=setTimeout(()=>{if(!ready){dead='還連不上雲端，內容先留在這台裝置';status()}},10000);
+ if(!LOCAL){const[db,us]=await Promise.all([use('db'),use('user')]),me=await us?.id?.();
+ if(!db||!me){clearTimeout(slow);dead='這裡不能存到雲端，請登入 Claude 再開';status();return}
+ if(uid&&uid!==me){P={}}uid=me;keep();col=db.collection('data/users/'+me)}
+ col.onSnapshot(q=>{const n={};for(const d of q.docs)n[d.id]=d.data();const same=JSON.stringify(n)===JSON.stringify(S);if(q.metadata.fromCache&&ready)return;S=n;if(!q.metadata.fromCache&&!ready){ready=true;clearTimeout(slow);dead='';flush()}status();if(!same)fresh()},e=>{clearTimeout(slow);ready=false;dead='和雲端的連線中斷了，請重新打開頁面';status()})})();
+}
+</script></body></html>
