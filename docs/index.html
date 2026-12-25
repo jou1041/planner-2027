@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="我的手帳">
+<script>window.PLANNER_DB={url:"https://ezhvybaggwhgjytrunbl.supabase.co",key:"sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o"}</script>
+<script src="vendor/supabase.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=swap">
 <style>
@@ -15,7 +17,7 @@ h1,h2,h3,p{margin:0;font-weight:400}h1{font-size:40px;line-height:1.2;color:var(
 a{color:var(--red);text-underline-offset:4px}button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:#fff;border:1.4px solid var(--ink);border-radius:3px 6px 2px 7px/6px 3px 7px 3px;min-height:44px;padding:5px 16px}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
-textarea,input[type=text],input[type=number],input[type=search]{width:100%;border:0;background:#fff url(art/line.svg) bottom/100% 5px no-repeat;padding:7px 2px 9px;min-height:44px;font-size:19px;line-height:1.5;border-radius:0}
+textarea,input[type=text],input[type=email],input[type=password],input[type=number],input[type=search]{width:100%;border:0;background:#fff url(art/line.svg) bottom/100% 5px no-repeat;padding:7px 2px 9px;min-height:44px;font-size:19px;line-height:1.5;border-radius:0}
 textarea:focus,input:focus{outline:0;background-image:url(art/rule.svg)}
 textarea{display:block;resize:none;field-sizing:content;overflow:hidden}textarea::placeholder,input::placeholder{color:#7d7676;opacity:1}
 .in{max-width:1000px;margin:auto;padding:0 max(22px,4vw)}
@@ -68,9 +70,11 @@ details summary{cursor:pointer;color:var(--red);font-size:17px;padding:12px 0;mi
 .sug{display:grid;gap:8px;margin-top:10px}.sug button{text-align:left;line-height:1.4;padding:8px 14px}.sug small{display:block;color:var(--red);font-size:14px}
 .step2{display:flex;justify-content:space-between;gap:12px;margin:26px 0 10px}.step2>*{min-width:120px;min-height:50px}
 #fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:4;width:56px;height:56px;padding:0;font-size:30px;line-height:1;background:var(--red);color:#fff;border-color:var(--red);border-radius:50% 46% 52% 48%}
-#q{border:1.6px solid var(--ink);border-radius:4px 8px 3px 9px/8px 4px 9px 4px;padding:20px;width:min(460px,calc(100% - 28px));color:var(--ink);background:#fff}#q::backdrop{background:#1c1a1a80}@media(max-width:759px){#q{margin:14px auto auto}body:has(main textarea:focus,main input[type=text]:focus) nav,body:has(main textarea:focus,main input[type=text]:focus) #fab{display:none}}
+#q{border:1.6px solid var(--ink);border-radius:4px 8px 3px 9px/8px 4px 9px 4px;padding:20px;width:min(460px,calc(100% - 28px));color:var(--ink);background:#fff}#q::backdrop{background:#1c1a1a80}@media(max-width:759px){#q{margin:14px auto auto}body:has(main textarea:focus,main input[type=text]:focus) nav,body:has(main textarea:focus,main input[type=text]:focus) #fab{visibility:hidden;transition:none}}
+nav,#fab{transition:visibility 0s .35s}
 .ops .up{margin-top:0}
 body[data-v=write] #fab{display:none}@media(max-width:759px){[data-v=day] .hero .art{height:150px;object-fit:contain;margin:0 auto}.prog{gap:0 10px}.prog a::before{width:16px;height:16px}}
+#login{max-width:440px}
 body:not(.ai) [data-ask]{display:none}mark{background:none;color:var(--red);text-decoration:underline}
 </style>
 <main id="m"><div class="top"><div class="in"><h1>我的手帳 2027</h1><p class="mut" style="padding:20px 0 60px">正在打開你的手帳</p></div></div></main>
@@ -117,7 +121,7 @@ async function flush(){
  for(const d of Object.keys(P)){const v={...P[d]};const r=col.doc(d);
   try{try{if(!S[d])throw{code:'invalid_argument'};await r.update(v)}catch(e){if(e.code!=='invalid_argument')throw e;const s=await r.get();if(s.exists)await r.update(v);else{if(s.metadata.fromCache)throw{code:'unavailable'};await r.set(v)}}
    S[d]={...S[d],...v};for(const k in v)if(P[d]&&P[d][k]===v[k])delete P[d][k];if(P[d]&&!Object.keys(P[d]).length)delete P[d];keep();dead=''}
-  catch(e){bad=true;dead=e.code==='quota_exceeded'?'空間滿了，存不進去':e.code==='invalid_argument'?'這個帳號不能在這裡儲存':'還沒存到雲端，會再試一次';break}}
+  catch(e){bad=true;dead=e.code==='no_table'?'資料庫還沒設定好，先存在這台裝置':e.code==='quota_exceeded'?'空間滿了，存不進去':e.code==='invalid_argument'?'這個帳號不能在這裡儲存':'還沒存到雲端，會再試一次';break}}
  busy=false;status();if(Object.keys(P).length)tmr=setTimeout(flush,bad?15000:300)}
 async function drop(d){const old=all(d);delete P[d];delete S[d];keep();draw();const back=()=>{for(const k in old)save(d,k,old[k]);draw()};toast('已刪除',back);try{await col?.doc(d).delete()}catch{back();toast('刪除失敗，已放回來')}}
 let und;function toast(t,f){const e=$('#toast');e.firstChild.textContent=t;$('#undo').hidden=!f;und=f;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),f?7000:3000)}
@@ -140,7 +144,7 @@ const live=()=>ids('proj-').filter(p=>!/完成|暫停/.test(get(p,'stage'))&&!/�
 const sug=d=>{const o=[],p=(t,f)=>{t=String(t||'').trim();if(t&&!o.some(x=>x[0]===t))o.push([t,f])},y='day-'+iso(add(d,-1)),f=new Date(d.getFullYear(),d.getMonth(),1),j=Math.floor((d.getDate()-1+wd(f))/7)+1,m='month-'+String(mo(d)).padStart(2,'0');
  p(get('week-'+String(wk(d)-1).padStart(2,'0'),'n'+wd(d)),'週計畫');if(get(y,'step')&&!get(y,'stepok'))p(get(y,'step'),'昨天沒做完');for(const q of live())p((get(q,'logs')||[])[0]?.next,get(q,'name')||'專案');if(d>=J)for(const g of[1,2])p(get(m,`g${g}_w${j}`),'月目標');return o.slice(0,4)};
 const STEP=(d,l)=>{const id='day-'+iso(d),g=get(id,'step')?[]:sug(d);return T(id,'step',l,{p:'為目標做的一件小事'})+(g.length?`<div class="sug">${g.map(([t,f])=>`<button data-fill="${id}" data-v="${esc(t)}">${esc(t)}<small>${esc(f)}</small></button>`).join('')}</div>`:'')};
-const PH=id=>`<div class="ph" id="ph">${(get(id,'photos')||[]).map(p=>`<div><img src="/_blob/${encodeURIComponent(p)}" alt="當天的照片"><button data-delph="${id}|${esc(p)}">移除</button></div>`).join('')}</div><label class="ck up" id="addph" ${AS?'':'hidden'}><input type="file" id="file" accept="image/*" multiple data-id="${id}">加照片</label>`;
+const PH=id=>`<div class="ph" id="ph">${(get(id,'photos')||[]).map(p=>`<div><img ${LOCAL?`data-pic="${esc(p)}"`:`src="/_blob/${encodeURIComponent(p)}"`} alt="當天的照片"><button data-delph="${id}|${esc(p)}">移除</button></div>`).join('')}</div><label class="ck up" id="addph" ${AS?'':'hidden'}><input type="file" id="file" accept="image/*" multiple data-id="${id}">加照片</label>`;
 const parts=id=>[['時間',/[a-z]/.test(get(id,'time'))],['名詞',get(id,'plain')],['收穫',get(id,'gain')],['日記',get(id,'diary')||get(id,'mood')],['明天',get('day-'+iso(add(pd(id.slice(4)),1)),'step')]];
 const ART=(n,l)=>`<img class="art" src="art/${n}.svg" alt="${l}">`;const MA=['一碗橘子和熱茶','三盞燈籠','鬱金香和蝸牛','雨傘和雨靴','草莓和果醬','粽子和扇子','冰棒和西瓜','鯨魚','柚子、月餅和月亮','蘑菇','毛線球和貓','聖誕樹和禮物'];const FT=t=>`<div class="foot" aria-hidden="true">${`<span>${t}</span>`.repeat(16)}</div>`;
 const T=(d,k,l,o={})=>`<label class="f ${o.s?'s':''}"><span>${l}</span><textarea id="${d}_${k}" data-d="${d}" data-k="${k}" rows="${o.r||1}" style="min-height:${(o.r||1)*28+18}px" placeholder="${esc(o.p||'')}">${esc(get(d,k))}</textarea></label>`;
@@ -160,6 +164,7 @@ day(s){let d=pd(s||'');if(isNaN(d)||d<A||d>Z)d=cur();const id='day-'+iso(d),h=ho
  return top(`<div class="hero"><div><div class="row sp"><div class="date"><b>${d.getDate()}</b>${d.getMonth()+1}月<small>　週${ZH[wd(d)]}</small></div><div class="row" style="flex-wrap:nowrap;gap:6px">${d>A?`<a class="ar" href="#day-${iso(add(d,-1))}" aria-label="前一天">‹</a>`:''}${d<Z?`<a class="ar" href="#day-${iso(add(d,1))}" aria-label="後一天">›</a>`:''}</div></div>${h?`<p style="color:var(--red)">${h}</p>`:''}
  ${+d!==+cur()?`<p style="margin-top:10px"><a href="#day-${iso(cur())}">回到今天</a></p>`:''}
  ${now()<J&&+d===+cur()&&has('day-2027-01-01')?`<p class="note">1 月 1 日已經有內容。如果那是今天的，可以搬過來。<button data-move="${id}">搬到今天</button></p>`:''}
+ ${LOCAL&&SB&&!ME?'<p class="note">還沒登入，內容只存在這台裝置。<a href="#search">登入後同步</a></p>':''}
  <a class="btn pri go" href="#write-${iso(d)}-1">${parts(id).some(x=>x[1])?'接著寫':'一題一題寫'}</a>
  <div class="prog">${parts(id).map(([l,ok],i)=>`<a href="#write-${iso(d)}-${i+1}" class="${ok?'ok':''}" aria-label="${l}${ok?'，寫了':'，還沒寫'}">${l}</a>`).join('')}</div></div>${ART(d.getMonth()+1,'鋼筆畫：'+MA[d.getMonth()])}</div>
  ${GRID(id)}`)+
@@ -195,7 +200,7 @@ ideas(){const a=ids('idea-').sort().reverse();return top('<h1>點子庫</h1><p>�
 books(){const a=ids('book-').sort().reverse();return top('<div class="row sp"><div><h1>閱讀紀錄</h1><p>想看才看，看完再寫。</p></div><button class="pri" id="newb">新增一本</button></div>',ST('books'))+`<div class="in">${ART('books','鋼筆畫：一疊書')}${a.map(d=>`<div class="item"><a href="#${d}"><h2>${esc(get(d,'name')||'還沒寫名稱')}</h2><p class="mut">${esc([get(d,'type')||'書',get(d,'date'),get(d,'one')].filter(Boolean).join('　'))}</p></a></div>`).join('')||'<p class="sec">還沒有紀錄。書、電影、展覽、Podcast 都可以寫。</p>'}</div>`},
 book(x){const id='book-'+x;if(!S[id]&&!P[id])return top('<h1>閱讀紀錄</h1>')+`<div class="in"><p class="sec">${ready?'找不到這一篇。':'正在讀取。'}<a href="#books">回到清單</a></p></div>`;return top(`<p><a href="#books">閱讀紀錄</a></p><input type="text" id="bn" aria-label="名稱" data-d="${id}" data-k="name" value="${esc(get(id,'name'))}" placeholder="書名" style="font:400 32px/1.3 var(--n);color:var(--red);background:none;padding:0">`,OP(id,'type',['書','電影','展覽','Podcast']))+`<div class="in"><div class="sec">${T(id,'date','看完的日期')}${T(id,'one','一句話：在說什麼')}</div><div class="two"><div class="sec"><h2>喜歡的句子</h2>${[1,2,3].map(i=>T(id,'q'+i,'第 '+i+' 句',{p:'句子和頁碼'})).join('')}</div><div class="sec">${T(id,'gain','收穫：它教了我什麼',{r:3})}${T(id,'spark','啟發：我因此改變了什麼想法',{r:3})}${T(id,'tryit','想試的一件事')}</div></div><p class="sec"><button data-drop="${id}">刪除這一篇</button></p></div>`},
 terms(){return top('<h1>名詞</h1>',ST('terms')+`<input type="search" id="tq" placeholder="找名詞" aria-label="找名詞" value="${esc(tq)}"><div class="ops">${['全部','金融','科技','寫過','還不太懂'].map(x=>`<button data-tf="${x}" aria-pressed="${tf===x}">${x}</button>`).join('')}</div><button data-quiz="1" class="pri" style="margin-top:12px">考我一個</button>${quiz?`<div class="say"><h2>${esc(get(quiz.k,'term')||term(pd(quiz.k.slice(4))).t)}</h2>${quiz.show?`<p>${esc(get(quiz.k,'plain'))}</p><div class="ops"><button data-know="1">記得</button><button data-know="0">忘了</button></div>`:'<p>先在心裡說一遍。</p><button data-show="1">看我寫的</button>'}</div>`:''}`)+`<div class="in"><div class="tm sec" id="tl">${tlist()}</div></div>`},
-search(){return top('<h1>搜尋</h1>',ST('search')+`<input type="search" id="sq" placeholder="找你寫過的內容" aria-label="找你寫過的內容" value="${esc(sq)}">`)+`<div class="in"><div id="sl">${slist()}</div><div class="sec" id="bk" ${DL?'':'hidden'}><h2>備份</h2><p>把寫過的文字存成一個檔案，照片不包含在內。</p><button id="exp" style="margin-top:12px">下載備份</button><h2 style="margin-top:28px">搬家</h2><p>${LOCAL?'這裡的內容只存在這台裝置。':''}搬家檔可以把文字和時間格帶到另一個手帳網址，不含照片。</p><div class="ops"><button id="mvout">下載搬家檔</button><label class="ck up"><input type="file" id="mvin" accept=".json,application/json">放入搬家檔</label></div></div></div>`}};
+search(){return top('<h1>搜尋</h1>',ST('search')+`<input type="search" id="sq" placeholder="找你寫過的內容" aria-label="找你寫過的內容" value="${esc(sq)}">`)+`<div class="in"><div id="sl">${slist()}</div>${ACC()}<div class="sec" id="bk" ${DL?'':'hidden'}><h2>備份</h2><p>把寫過的文字存成一個檔案，照片不包含在內。</p><button id="exp" style="margin-top:12px">下載備份</button><h2 style="margin-top:28px">搬家</h2><p>${LOCAL&&!ME?'還沒登入，內容只存在這台裝置。':''}搬家檔可以把文字和時間格帶到另一個手帳網址，不含照片。</p><div class="ops"><button id="mvout">下載搬家檔</button><label class="ck up"><input type="file" id="mvin" accept=".json,application/json">放入搬家檔</label></div></div></div>`}};
 const GT=on=>tabs([['vision','願景與年度'],...[1,2,3,4].map(q=>['season-'+q,`第${ZH[q-1]}季`])],on),ST=on=>tabs([['ideas','點子庫'],['books','閱讀'],['terms','名詞'],['search','搜尋與備份']],on);
 let tq='',tf='全部',sq='';
 function tlist(){const r=days.map(d=>{const t=term(d),k='day-'+iso(d);return{k,w:get(k,'term')||t.t,f:t.f,y:!!get(k,'plain'),q:!!get(k,'dunno'),d}}).filter(x=>x.w.toLowerCase().includes(tq.toLowerCase())&&(tf==='全部'||tf==='金融'&&x.f||tf==='科技'&&!x.f||tf==='寫過'&&x.y||tf==='還不太懂'&&x.q));return r.map(x=>`<a href="#${x.k}"><span>${esc(x.w)}</span><span class="mut ${x.y?'y':''}">${x.q?'還不太懂　':x.y?'寫過　':''}${md(x.d)}</span></a>`).join('')||'<p>沒有符合的名詞。</p>'}
@@ -208,7 +213,7 @@ let view='',arg='';
 function route(){const h=location.hash.slice(1),i=h.indexOf('-');view=i<0?h:h.slice(0,i);arg=i<0?'':h.slice(i+1);if(!Object.hasOwn(V,view))view='day',arg='';draw();scrollTo(0,0)}
 const grow=()=>{if(!CSS.supports('field-sizing','content'))M.querySelectorAll('textarea').forEach(e=>{e.style.height='auto';e.style.height=e.scrollHeight+'px'})};
 function draw(){const a=document.activeElement,fid=M.contains(a)?a.id:'',p=fid&&'selectionStart'in a?[a.selectionStart,a.selectionEnd]:0;const hk=view+arg,ol=draw.k===hk?[...M.querySelectorAll('details')].map(x=>[x.dataset.n,x.open]):[];draw.k=hk;document.body.dataset.v=view;M.innerHTML=V[view](arg);for(const[n,o]of ol){const e=M.querySelector(`details[data-n="${n}"]`);if(e)e.open=o||e.open}
- const on={write:0,day:0,week:0,month:1,vision:2,season:2,projects:3,proj:3}[view]??4;$('#nav').innerHTML=[['day-'+iso(cur()),'每日'],['month-'+mo(cur()),'月曆'],['vision','目標'],['projects','專案'],['ideas','收藏']].map(([h,l],i)=>`<a href="#${h}" class="${i===on?'on':''}" ${i===on?'aria-current="page"':''}>${l}</a>`).join('');grow();
+ const on={write:0,day:0,week:0,month:1,vision:2,season:2,projects:3,proj:3}[view]??4;$('#nav').innerHTML=[['day-'+iso(cur()),'每日'],['month-'+mo(cur()),'月曆'],['vision','目標'],['projects','專案'],['ideas','收藏']].map(([h,l],i)=>`<a href="#${h}" class="${i===on?'on':''}" ${i===on?'aria-current="page"':''}>${l}</a>`).join('');grow();showPics();
  if(fid){const e=document.getElementById(fid);if(e){e.focus({preventScroll:true});try{if(p)e.setSelectionRange(...p)}catch{}}}}
 addEventListener('hashchange',route);
 let comp=false,late=false;M.addEventListener('compositionstart',()=>comp=true);M.addEventListener('compositionend',()=>{comp=false;if(late){late=false;fresh()}});
@@ -222,7 +227,9 @@ M.addEventListener('change',async e=>{const t=e.target;if(t.dataset.re)draw();if
  try{for(const f of[...t.files]){const b=await createImageBitmap(f),k=Math.min(1,1400/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);const r=await AS.upload(await new Promise(q=>c.toBlob(q,'image/jpeg',.82)));save(id,'photos',[...(get(id,'photos')||[]),r.id])}draw()}catch(x){toast('這張照片傳不上去，請換一張 JPG 或 PNG');status()}});
 const today=()=>{const t=new Date();return`${t.getMonth()+1}/${t.getDate()}`},nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const newp=(o={})=>{if(ids('proj-').length>=12){toast('一年 12 個位置已經用完');return}const d='proj-'+nid();save(d,'name',o.name||'');save(d,'stage','啟動');if(o.why)save(d,'who',o.why);location.hash=d};
-M.addEventListener('submit',e=>{e.preventDefault();const v=$('#nit').value.trim();if(!v)return;const d='idea-'+nid();save(d,'name',v);save(d,'date',today());$('#nit').value='';draw();$('#nit').focus()});
+M.addEventListener('submit',async e=>{e.preventDefault();
+ if(e.target.id==='login'){const m=$('#lmsg');m.textContent='登入中';const{error}=await SB.auth.signInWithPassword({email:$('#lem').value.trim(),password:$('#lpw').value}).catch(()=>({error:{}}));if(!error){location.hash='day-'+iso(cur());location.reload();return}m.textContent=error.code==='invalid_credentials'?'Email 或密碼不對，請再試一次':error.code==='email_not_confirmed'?'這個帳號還沒確認，請先點確認信裡的連結':'現在連不上，請稍後再試';return}
+const v=$('#nit').value.trim();if(!v)return;const d='idea-'+nid();save(d,'name',v);save(d,'date',today());$('#nit').value='';draw();$('#nit').focus()});
 M.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
  if(s.i!=null){if(e.detail===0)paint(+s.i,+s.i,true);return}
  if(s.brush){brush=s.brush;M.querySelectorAll('[data-brush]').forEach(x=>x.setAttribute('aria-pressed',x===b));if($('#bn'))$('#bn').textContent=bn();return}
@@ -249,6 +256,7 @@ M.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)re
  else if(b.id==='newp')newp();
  else if(b.id==='newb'){const d='book-'+nid();save(d,'type','書');save(d,'date',today());location.hash=d}
  else if(b.id==='tu'){save(timeUndo.id,'time',timeUndo.v);timeUndo=null;draw()}
+ else if(b.id==='out'){await flush();if(Object.keys(P).length){toast('還有內容沒存到雲端，連上網路後再登出');return}localStorage.removeItem('planner27-c-'+ME.id);uid=null;keep();await SB.auth.signOut({scope:'local'}).catch(()=>{});location.reload()}
  else if(b.id==='mvout'){const docs={};for(const d of ids('')){const{photos,...o}=all(d);docs[d]=o}try{await DL.save({filename:'planner2027.json',data:JSON.stringify({app:'planner27',docs})})}catch{toast('沒有下載')}}
  else if(b.id==='exp'){const t='我的手帳 2027\n\n'+ids('').sort().map(d=>{const o=txt(d),w=d.startsWith('day')?bartxt(d):'';if(!o.length&&!w)return'';return`## ${nm(d)}\n${w}${o.map(([l,v])=>`${l}：${v}`).join('\n')}\n`}).filter(Boolean).join('\n');try{await DL.save({filename:'我的手帳2027備份.txt',data:t})}catch{toast('沒有下載')}}});
 const bartxt=d=>{const o=cnt([pd(d.slice(4))]),a=C.filter(([k])=>o[k]).map(([k,l])=>`${l} ${o[k]/2} 小時`);return a.length?'時間：'+a.join('、')+'\n':''};
@@ -289,19 +297,38 @@ const LOCAL=!window.claude,LK='planner27-local';
 const localCol=()=>{let f;const read=()=>JSON.parse(localStorage.getItem(LK)||'{}'),write=o=>{try{localStorage.setItem(LK,JSON.stringify(o))}catch{throw{code:'quota_exceeded'}}},fire=()=>{const o=read();f?.({docs:Object.keys(o).map(id=>({id,data:()=>o[id]})),metadata:{fromCache:false}})};
  addEventListener('storage',e=>{if(e.key===LK)fire()});
  return{onSnapshot:g=>{f=g;fire()},doc:id=>({get:async()=>({exists:id in read(),metadata:{fromCache:false}}),set:async v=>{const o=read();o[id]=v;write(o)},update:async v=>{const o=read();if(!o[id])throw{code:'invalid_argument'};Object.assign(o[id],v);write(o)},delete:async()=>{const o=read();delete o[id];write(o)}})}};
+/* Supabase: same project and account as 荒謬樂園. A copy stays on the device, so opening is quick and works on a bad connection */
+let SB=null,ME=null;
+const cloudCol=()=>{const K='planner27-c-'+ME.id;let f,C={},last='',run=null;try{const x=JSON.parse(localStorage.getItem(K)||'{}');C=x.C||{};last=x.last||''}catch{}
+ const keepC=()=>{try{localStorage.setItem(K,JSON.stringify({C,last}))}catch{}},fire=c=>f?.({docs:Object.keys(C).map(id=>({id,data:()=>C[id]})),metadata:{fromCache:c}});
+ const fail=e=>({code:e?.code==='PGRST205'||e?.code==='42P01'||e?.code==='PGRST202'?'no_table':'unavailable'});
+ const pull=()=>run??=(async()=>{try{const since=last?new Date(Date.parse(last)-10000).toISOString():'1970-01-01T00:00:00Z';let n=0,top=last;
+   for(;;){const{data,error}=await SB.from('planner_docs').select('id,data,gone,updated_at').gt('updated_at',since).order('updated_at').order('id').range(n,n+499);if(error)throw error;
+    for(const x of data){if(x.gone)delete C[x.id];else C[x.id]=x.data;top=x.updated_at}n+=data.length;if(data.length<500)break}
+   last=top;keepC();fire(false)}catch(e){if(fail(e).code==='no_table'){dead='資料庫還沒設定好，先存在這台裝置';status()}else if(!ready){dead='還連不上雲端，內容先留在這台裝置';status()}}finally{run=null}})();
+ const patch=async(id,v,rm)=>{const{error}=await SB.rpc('planner_save',{doc:id,patch:v,remove:!!rm});if(error)throw fail(error);if(rm)delete C[id];else C[id]={...C[id],...v};keepC()};
+ setInterval(()=>{if(!document.hidden)pull()},60000);addEventListener('online',pull);addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+ return{onSnapshot:g=>{f=g;if(last)fire(true);pull()},doc:id=>({get:async()=>({exists:id in C,metadata:{fromCache:false}}),set:v=>patch(id,v),update:v=>patch(id,v),delete:()=>patch(id,{},true)})}};
+const pics={};
+const cloudPics={upload:async b=>{const id=`${ME.id}/${nid()}.jpg`,{error}=await SB.storage.from('planner-photos').upload(id,b,{contentType:'image/jpeg'});if(error)throw error;pics[id]=URL.createObjectURL(b);return{id}}};
+const showPics=()=>{if(SB&&ME)M.querySelectorAll('img[data-pic]').forEach(async e=>{const p=e.dataset.pic;if(!p.startsWith(ME.id+'/'))return;if(!pics[p]){const{data}=await SB.storage.from('planner-photos').download(p).catch(()=>({}));if(!data)return;pics[p]??=URL.createObjectURL(data)}if(e.getAttribute('src')!==pics[p])e.src=pics[p]})};
+const ACC=()=>!LOCAL||!SB?'':ME?`<div class="sec"><h2>帳號</h2><p>已登入 ${esc(ME.email||'')}。這個帳號的手機和電腦會同步。</p><button id="out" style="margin-top:12px">登出</button><p class="mut" style="margin-top:8px">登出後，這台裝置上的荒謬樂園也會一起登出。</p></div>`:`<div class="sec"><h2>登入後同步</h2><p>用荒謬樂園的帳號登入。這台裝置寫過的內容會一起帶進去。</p><form id="login"><label class="f"><span>Email</span><input type="email" id="lem" autocomplete="username" required></label><label class="f"><span>密碼</span><input type="password" id="lpw" autocomplete="current-password" required></label><div class="ops"><button class="pri">登入</button></div><p id="lmsg" role="alert" style="color:var(--red)"></p></form></div>`;
+const fill=docs=>{let n=0;for(const d in docs){if(!/^(day-\d{4}-\d\d-\d\d|(week|month)-\d\d|season-[1-4]|vision|(proj|idea|book)-[a-z0-9]+)$/.test(d))continue;for(const[k,v]of Object.entries(docs[d]||{})){if(k==='photos'||!/^\w+$/.test(k)||!v||get(d,k))continue;save(d,k,v);n++}}return n};
 const localSave=async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
 M.addEventListener('change',async e=>{if(e.target.id!=='mvin')return;const f=e.target.files[0];if(!f)return;let o;try{o=JSON.parse(await f.text());if(o.app!=='planner27'||!o.docs||typeof o.docs!=='object')throw 0}catch{toast('這不是手帳的搬家檔');return}
- let n=0;for(const d in o.docs){if(!/^(day-\d{4}-\d\d-\d\d|(week|month)-\d\d|season-[1-4]|vision|(proj|idea|book)-[a-z0-9]+)$/.test(d))continue;for(const[k,v]of Object.entries(o.docs[d]||{})){if(k==='photos'||!/^\w+$/.test(k)||!v||get(d,k))continue;save(d,k,v);n++}}
+ const n=fill(o.docs);
  draw();toast(n?`搬進來 ${n} 格，原本寫過的沒有動`:'沒有新的內容要搬')});
 /* boot */
 route();
-(async()=>{if(LOCAL){DL={save:localSave};col=localCol();navigator.storage?.persist?.().catch(()=>{})}
+(async()=>{if(LOCAL){DL={save:localSave};navigator.storage?.persist?.().catch(()=>{});const c=window.PLANNER_DB;
+  if(c){if(document.readyState!=='complete')await new Promise(q=>addEventListener('load',q,{once:true}));if(window.supabase){SB=window.supabase.createClient(c.url,c.key);ME=(await SB.auth.getSession().catch(()=>null))?.data?.session?.user||null}}
+  if(ME){if(uid&&uid!==ME.id)P={};uid=ME.id;keep();AS=cloudPics;col=cloudCol()}else col=localCol();draw()}
  const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
- use('sample').then(x=>{SM=x;document.body.classList.toggle('ai',!!x)});use('assets').then(x=>{AS=x;if(x&&$('#addph'))$('#addph').hidden=false});use('downloads').then(x=>{DL=x||DL;if(DL&&$('#bk'))$('#bk').hidden=false});
+ use('sample').then(x=>{SM=x;document.body.classList.toggle('ai',!!x)});use('assets').then(x=>{AS=x||AS;if(AS&&$('#addph'))$('#addph').hidden=false});use('downloads').then(x=>{DL=x||DL;if(DL&&$('#bk'))$('#bk').hidden=false});
  const slow=setTimeout(()=>{if(!ready){dead='還連不上雲端，內容先留在這台裝置';status()}},10000);
  if(!LOCAL){const[db,us]=await Promise.all([use('db'),use('user')]),me=await us?.id?.();
  if(!db||!me){clearTimeout(slow);dead='這裡不能存到雲端，請登入 Claude 再開';status();return}
  if(uid&&uid!==me){P={}}uid=me;keep();col=db.collection('data/users/'+me)}
- col.onSnapshot(q=>{const n={};for(const d of q.docs)n[d.id]=d.data();const same=JSON.stringify(n)===JSON.stringify(S);if(q.metadata.fromCache&&ready)return;S=n;if(!q.metadata.fromCache&&!ready){ready=true;clearTimeout(slow);dead='';flush()}status();if(!same)fresh()},e=>{clearTimeout(slow);ready=false;dead='和雲端的連線中斷了，請重新打開頁面';status()})})();
+ col.onSnapshot(q=>{const n={};for(const d of q.docs)n[d.id]=d.data();const same=JSON.stringify(n)===JSON.stringify(S);if(q.metadata.fromCache&&ready)return;S=n;if(!q.metadata.fromCache&&!ready){ready=true;clearTimeout(slow);dead='';if(ME){try{const o=JSON.parse(localStorage.getItem(LK)||'null');if(o){fill(o);localStorage.removeItem(LK);setTimeout(fresh)}}catch{}}flush()}status();if(!same)fresh()},e=>{clearTimeout(slow);ready=false;dead='和雲端的連線中斷了，請重新打開頁面';status()})})();
 }
 </script></body></html>

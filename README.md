@@ -32,4 +32,8 @@ python3 tests/test_site.py
 
 這個 repo 只有程式碼。日記、目標和照片不在這裡。
 
-在 GitHub Pages 上，內容只存在那台裝置的瀏覽器裡，不會同步，也沒有照片和「請 Claude 幫忙」。用「搜尋與備份」裡的搬家檔，可以把文字帶到另一個網址或裝置。
+在 GitHub Pages 上，用荒謬樂園的帳號登入後，文字和照片存在同一個 Supabase 專案，手機和電腦會同步。沒登入時，內容只存在那台裝置的瀏覽器裡。這個版本沒有「請 Claude 幫忙」。
+
+第一次使用前，要在 Supabase 的 SQL Editor 執行一次 `sql/planner.sql`。每個帳號只讀得到自己的手帳。
+
+`docs/vendor/supabase.js` 是 supabase-js 2.121.0（MIT 授權）。
