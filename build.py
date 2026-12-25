@@ -13,7 +13,7 @@ for k, v in data.items():
 (R / 'artifact/index.html').write_text(s, 'utf-8')
 # 手帳自己的 Supabase 專案，例如 {'url': 'https://xxxx.supabase.co', 'key': 'sb_publishable_...'}
 # None：網站上沒有登入，內容只存在裝置裡。只能放 publishable key，不要放 secret key。
-DB = None
+DB = {'url': 'https://apvbacwmuqajijjklioo.supabase.co', 'key': 'sb_publishable_On_NWBrTEmAz2BESKE5Qhg_7BN3of5E'}
 HEAD = '''<meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="我的手帳">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">

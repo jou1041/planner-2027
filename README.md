@@ -32,7 +32,7 @@ python3 tests/test_site.py
 
 這個 repo 只有程式碼。日記、目標和照片不在這裡。
 
-在 GitHub Pages 上，內容先存在那台裝置的瀏覽器裡。在 `build.py` 的 `DB` 填好手帳自己的 Supabase 專案後，就能註冊、登入，手機和電腦會同步。這個版本沒有「請 Claude 幫忙」。
+在 GitHub Pages 上，內容先存在那台裝置的瀏覽器裡。註冊、登入後，會存到手帳自己的 Supabase 專案（設定在 `build.py` 的 `DB`），手機和電腦會同步。這個版本沒有「請 Claude 幫忙」。
 
 第一次使用前，要在 Supabase 的 SQL Editor 執行一次 `sql/planner.sql`。每個帳號只讀得到自己的手帳。
 
