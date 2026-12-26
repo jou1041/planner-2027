@@ -42,10 +42,12 @@ async def main():
     await g.locator('#vision_v2').press_sequentially('說得'); assert await g.inner_text('#nx') == '下一個' and await g.locator('.dots .did').count() == 2 and await g.evaluate("document.activeElement.id") == 'vision_v2'
     await g.fill('#vision_v2', '  '); assert await g.inner_text('#nx') == '先跳過'; await g.fill('#vision_v2', '說得出電影好在哪裡'); await shot(g, 'h3d'); await nxt(g)
     assert await g.locator('.card h2').inner_text() == '說話溫和' and not await g.locator('#enough').is_visible(); await g.fill('#vision_v3', '不急著回嘴'); assert '3 個' in await g.inner_text('#enough'); await g.click('[data-ti="1"]'); assert '夠用了' in await g.inner_text('.card'); await g.click('[data-ti="4"]'); await shot(g, 'h3c')
-    await nxt(g); await g.wait_for_timeout(100); await g.fill('#vision_wed', '睡飽、吃完早餐去上班，做喜歡的工作，回家有寵物，練唱歌'); await g.wait_for_timeout(50); await g.click('[data-tr=做喜歡的工作]'); assert await g.locator('[data-rmd]').count() == 1; await g.click('[data-tr=練唱歌]'); await shot(g, 'h4')
+    await nxt(g); await g.wait_for_timeout(100); await g.fill('#vision_wed', '睡飽、吃完早餐去上班，做喜歡的工作，回家有寵物，練唱歌'); await g.wait_for_timeout(50); assert await g.locator('.in button').count() == 0 and await g.locator('.in textarea, .in input').count() == 1; await shot(g, 'h4')
+    # 想練的事，在「挑今年」那頁自己加
+    await go(g, 'start-6'); await g.wait_for_timeout(100); await g.fill('#adl', '做喜歡的工作'); await g.click('.addf button'); await g.fill('#adl', '練唱歌'); await g.keyboard.press('Enter'); assert await g.locator('[data-sta]').count() == 7; await shot(g, 'h6a'); await go(g, 'start-4'); await g.wait_for_timeout(100)
     v = (await db(g))['vision']; assert not v.get('later') and v['n6'] == '練唱歌' and v['at'] == 4, v
     # 停下來，下次從停下的地方繼續
-    await g.click('text=今天先到這裡'); await g.wait_for_timeout(100); assert '接著想你的願景' in await g.inner_text('.nx'); await g.click('.nx a'); await g.wait_for_timeout(100); assert '做喜歡的工作' in await g.inner_text('main')
+    await g.click('text=今天先到這裡'); await g.wait_for_timeout(100); assert '接著想你的願景' in await g.inner_text('.nx'); await g.click('.nx a'); await g.wait_for_timeout(100); assert '做喜歡的工作' in await g.input_value('#vision_wed')
     # 全貌：合併、復原、以後再說、拿回來
     await nxt(g); await g.wait_for_timeout(100); assert '你有 7 個' in await g.inner_text('h1'); await g.click('[data-lt="6"]'); assert '你有 6 個' in await g.inner_text('h1'); await shot(g, 'h5')
     i3 = await g.evaluate("[...document.querySelectorAll('.vl input')].findIndex(e=>e.value==='說話溫和')"); await g.click(f'[data-mg="{i3}"]'); await shot(g, 'h5b'); await g.click('[data-mw="1"]'); assert '你有 5 個' in await g.inner_text('h1') and await g.input_value('#ov1') == '有表達力、說話溫和'
@@ -71,6 +73,7 @@ async def main():
     await db(g); st = await g.evaluate("localStorage['planner27-local']"); g = await new('2027-01-04T10:00:00+08:00'); await g.evaluate("s=>localStorage['planner27-local']=s", st); await g.goto('about:blank'); await g.goto(PAGE); await g.wait_for_timeout(400)
     assert '寫這個月' in await g.inner_text('.nx'); await g.click('.nx a'); await g.fill('#month-01_g1_goal', '主持 1 次'); await go(g, 'day'); await g.wait_for_timeout(100); assert '寫這週' in await g.inner_text('.nx'); await g.click('.nx a'); await g.wait_for_timeout(100); assert '這個月：主持 1 次' in await g.inner_text('main')
     # 特質那一句可以直接變成平常會做
+    g = await new(); await go(g, 'start-6'); await g.wait_for_timeout(80); await shot(g, 'e6'); await g.fill('#adl', '養寵物'); await g.keyboard.press('Enter'); await g.click('[data-sta]'); assert await g.locator('[data-sta][aria-pressed=true]').count() == 1
     g = await new(); await go(g, 'start-2'); await g.wait_for_timeout(80); await g.click('[data-tr=有品味]'); await go(g, 'start-3'); await g.wait_for_timeout(80); await g.click('[data-own]'); await g.fill('#vision_v0', '說得出好在哪裡'); await go(g, 'start-8'); await g.wait_for_timeout(80); await shot(g, 'h8'); await g.click('[data-usev]'); assert await g.input_value('#vision_act0') == '說得出好在哪裡'
     # 選項固定在原位：選了、取消、放到以後再說，都不會不見，拿回來時寫過的還在
     g = await new(); await go(g, 'start-2'); await g.wait_for_timeout(80); W = lambda: g.locator('.chips >> nth=0').locator('button').all_inner_texts(); w0 = await W(); assert len(w0) == 16
