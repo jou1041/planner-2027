@@ -31,9 +31,24 @@ async def main():
     # 寫滿 3 天提醒一次，按掉就不再問
     for d in (26, 27, 28): await go(g, f'day-2026-12-{d}'); await g.wait_for_timeout(80); await g.fill('textarea[data-k=gain]', 'x')
     await go(g, 'day-2026-12-26'); await g.wait_for_timeout(100); assert '寫了三天' in await g.inner_text('.nx'); await shot(g, 'g9'); await g.click('[data-mute]'); assert not await g.locator('.nx').count()
-    # 一路寫
-    g = await new(); await g.click('text=開始'); await g.fill('#vision_say', '說話清楚的人'); await shot(g, 'g2'); await nxt(g); await g.fill('#sn0', '有智慧'); await g.click('[data-more]'); await g.fill('#sn1', '有表達力'); await g.check('#vision_star1'); await shot(g, 'g3')
-    await nxt(g); await g.wait_for_timeout(100); assert '太大' in await g.inner_text('main'); await shot(g, 'g4'); await nxt(g); await g.wait_for_timeout(100); assert '有表達力' in await g.inner_text('.up1')
+    # 看清楚：點特質、自己加、欣賞的人、超過六個
+    g = await new(); await g.click('text=開始'); await g.wait_for_timeout(100)
+    for x in ('有智慧', '有表達力', '有品味'): await g.click(f'[data-tr={x}]')
+    await g.click('[data-rmd] >> nth=0'); assert await g.locator('[data-rmd]').count() == 2; await g.click('[data-tr=有智慧]')
+    await g.fill('#adp', '說話溫和'); await g.keyboard.press('Enter'); await g.click('summary:has-text("選不出來")'); await g.fill('#ada', '很冷靜'); await g.click('[data-addf]:has(#ada) button'); await shot(g, 'h2'); assert await g.locator('[data-rmd]').count() == 5
+    await nxt(g); await g.wait_for_timeout(100); assert await g.locator('main textarea').count() == 5; await g.fill('#vision_v2', '說得出電影好在哪裡'); await shot(g, 'h3')
+    await nxt(g); await g.wait_for_timeout(100); await g.fill('#vision_wed', '睡飽、吃完早餐去上班，做喜歡的工作，回家有寵物，練唱歌'); await g.wait_for_timeout(50); await g.click('[data-tr=做喜歡的工作]'); assert await g.locator('[data-rmd]').count() == 1; await g.click('[data-tr=練唱歌]'); await shot(g, 'h4')
+    v = (await db(g))['vision']; assert [x['n'] for x in v['later']] == ['練唱歌'] and v['at'] == 4, v
+    # 停下來，下次從停下的地方繼續
+    await g.click('text=今天先到這裡'); await g.wait_for_timeout(100); assert '接著想你的願景' in await g.inner_text('.nx'); await g.click('.nx a'); await g.wait_for_timeout(100); assert '做喜歡的工作' in await g.inner_text('main')
+    # 全貌：合併、復原、以後再說、拿回來
+    await nxt(g); await g.wait_for_timeout(100); assert '你有 6 個' in await g.inner_text('h1'); assert not await g.locator('[data-bk]').count(); await shot(g, 'h5')
+    i3 = await g.evaluate("[...document.querySelectorAll('.vl input')].findIndex(e=>e.value==='說話溫和')"); await g.click(f'[data-mg="{i3}"]'); await shot(g, 'h5b'); await g.click('[data-mw="1"]'); assert '你有 5 個' in await g.inner_text('h1') and await g.input_value('#ov1') == '有表達力、說話溫和'
+    await g.click('#undo'); assert '你有 6 個' in await g.inner_text('h1'); await g.click(f'[data-mg="{i3}"]'); await g.click('[data-mw="1"]'); await g.fill('#ov1', '有表達力')
+    await g.click('[data-bk]'); assert '你有 6 個' in await g.inner_text('h1'); await g.click('[data-lt="4"]'); assert '你有 5 個' in await g.inner_text('h1'); await g.fill('#vision_say', '說話清楚的人')
+    # 選一個
+    await nxt(g); await g.wait_for_timeout(100); await g.click('[data-sta="0"]'); await g.click('[data-sta="1"]'); await g.click('[data-sta="2"]'); assert await g.locator('[data-sta][aria-pressed=true]').count() == 2; await g.click('[data-sta="0"]'); await shot(g, 'h6')
+    await nxt(g); await g.wait_for_timeout(100); assert '太大' in await g.inner_text('main') and '今年先走：有表達力' in await g.inner_text('main'); await shot(g, 'g4'); await nxt(g); await g.wait_for_timeout(100); assert '有表達力' in await g.inner_text('.up1')
     await g.fill('#vision_act1', '自己寫的'); await g.click('summary:has-text("找你的 AI")'); await g.click('[data-cp]'); t = await g.evaluate('navigator.clipboard.readText()'); assert '說話清楚的人' in t and '有表達力' in t and '1–3 月' in t; print(t)
     await g.click('[data-pb]'); await g.fill('[data-raw]', '亂七八糟'); await g.clock.run_for(1600); assert '分不出' in await g.inner_text('.aic'); await g.fill('[data-raw]', REPLY); await g.clock.run_for(200)
     assert await g.input_value('#pvgoal') == '主持 3 次會議，每次都有議程', await g.input_value('#pvgoal'); await shot(g, 'g5'); await g.fill('#pvsee', '主持 10 次會議'); await g.click('[data-take]')
@@ -46,13 +61,15 @@ async def main():
     # 改願景、改方向：直接改就存
     await go(g, 'vision'); await g.wait_for_timeout(100); await g.fill('#vision_say', '說話清楚的人，可以主持會議、控管時程'); assert (await db(g))['vision']['say'].endswith('控管時程'); await g.wait_for_timeout(50); assert await g.inner_text('#st') in ('已儲存', ''); await shot(g, 'g11')
     # 主攻最多兩個
-    await g.fill('#dn2', 'C'); await g.check('#vision_star0'); await g.click('#vision_star2'); assert not await g.is_checked('#vision_star2'); await g.uncheck('#vision_star0')
+    await g.check('#vision_star0'); await g.click('#vision_star2'); assert not await g.is_checked('#vision_star2'); await g.uncheck('#vision_star0')
     # 一月：提醒月、週
     await db(g); st = await g.evaluate("localStorage['planner27-local']"); g = await new('2027-01-04T10:00:00+08:00'); await g.evaluate("s=>localStorage['planner27-local']=s", st); await g.goto('about:blank'); await g.goto(PAGE); await g.wait_for_timeout(400)
     assert '寫這個月' in await g.inner_text('.nx'); await g.click('.nx a'); await g.fill('#month-01_g1_goal', '主持 1 次'); await go(g, 'day'); await g.wait_for_timeout(100); assert '寫這週' in await g.inner_text('.nx'); await g.click('.nx a'); await g.wait_for_timeout(100); assert '這個月：主持 1 次' in await g.inner_text('main')
+    # 特質那一句可以直接變成平常會做
+    g = await new(); await go(g, 'start-2'); await g.wait_for_timeout(80); await g.click('[data-tr=有品味]'); await go(g, 'start-3'); await g.wait_for_timeout(80); await g.fill('#vision_v0', '說得出好在哪裡'); await go(g, 'start-8'); await g.wait_for_timeout(80); await shot(g, 'h8'); await g.click('[data-usev]'); assert await g.input_value('#vision_act0') == '說得出好在哪裡'
     # 什麼都沒寫，一路按下一步也不會壞
     for w in (390, 320, 1100):
       g = await new(w=w)
-      for i in range(1, 9): await go(g, f'start-{i}'); await g.wait_for_timeout(80); await shot(g, f'w{w}-{i}')
+      for i in range(1, 12): await go(g, f'start-{i}'); await g.wait_for_timeout(80); await shot(g, f'w{w}-{i}')
     assert not er, er; print('OK')
 asyncio.run(main())
