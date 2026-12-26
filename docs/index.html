@@ -93,7 +93,7 @@ select,input[type=time]{border:0;background:#fff url(art/line.svg) bottom/100% 5
 [data-v=start] h1{word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap}@media(max-width:759px){[data-v=start] .art{height:150px;object-fit:contain;margin:6px auto 0}}@media(max-width:360px){[data-v=start] h1{font-size:29px!important}}
 .pk.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dots{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:2px calc(-1*max(22px,4vw)) 0;padding:2px max(22px,4vw) 6px}.dots button{flex:none;min-height:40px;padding:2px 13px;font-size:16px;border-color:#b9b3b3;color:var(--mut)}.dots .did{color:var(--red);border-color:var(--red)}.dots [aria-current]{border:2px solid var(--ink);color:var(--ink)}
-.card{text-align:center;max-width:560px;margin:14px auto 0}.card img{display:block;height:140px;width:auto;margin:0 auto}.card h2{font-size:44px;line-height:1.2;margin-top:6px}.card h2::before{display:none}.card>p{margin-top:4px;font-size:18px}
+.card{text-align:center;max-width:560px;margin:14px auto 0}.card img{display:block;height:140px;width:auto;margin:0 auto}.card h2{font-size:44px;line-height:1.2;margin-top:6px}.card h2.lo{font-size:29px;line-height:1.35;text-wrap:balance}.card h2::before{display:none}.dots button{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.card>p{margin-top:4px;font-size:18px}
 .mo{display:grid;gap:10px;margin-top:18px;text-align:left}.mo button{padding:11px 16px;font-size:18px;line-height:1.4;min-height:54px;text-align:left}.mo [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.card .f{text-align:left}
 .pt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px;font-size:15px;color:var(--mut);line-height:1.4}.pt .on{color:var(--red)}.pt div div{display:flex;gap:3px;margin-top:4px}.pt i{flex:1;height:9px;border:1.2px solid var(--ink)}.pt i.f1{background:var(--red)}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.chips button{padding:5px 15px;font-size:18px}.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
@@ -288,7 +288,7 @@ start(n){n=Math.min(11,Math.max(1,+n||1));const id='vision',i=mainD(),q='season-
  3:()=>{if(!mine.length)return'<p>還沒選特質。可以<a href="#start-2">回上一步</a>點幾個，也可以先往下，從想過的生活開始。</p>';
   const c=mine[tc],nm=dn(c),e=BANK.findIndex(x=>x[0]===nm),b=e>=0?e:BANK.findIndex(x=>nm.includes(x[0])),a=seen(c),did=mine.filter(j=>seen(j).length).length,own=a.length||ti?.own===c;
   return`${mine.length>1?`<div class="dots">${mine.map((j,x)=>`<button data-ti="${x}" class="${seen(j).length?'did':''}" ${x===tc?'aria-current="true"':''}>${esc(dn(j))}</button>`).join('')}</div>`:''}
-  <div class="card"><img src="art/t-${b<0?16:b}.svg" alt="" width="240" height="140"><h2>${esc(nm)}</h2><p>${b<0?'哪一刻，你會覺得自己做到了？':'哪一刻最像你想要的？點一個，或兩個。'}</p>
+  <div class="card"><img src="art/t-${b<0?16:b}.svg" alt="" width="240" height="140"><h2${nm.length>6?' class="lo"':''}>${esc(nm)}</h2><p>${b<0?'哪一刻，你會覺得自己做到了？':'哪一刻最像你想要的？點一個，或兩個。'}</p>
   ${b<0?'':`<div class="mo">${BANK[b][1].map((t,x)=>`<button data-mo="${c}|${b}|${x}" aria-pressed="${a.includes(t)}">${t}</button>`).join('')}</div>`}
   ${own||b<0?T(id,'v'+c,b<0?'寫一個畫面就好':'你的版本，可以直接改',{r:1,p:'例如：那天我⋯⋯'}):`<p style="margin-top:14px"><button data-own="${c}">都不像，我自己說</button></p>`}
   ${did>=3&&tc<mine.length-1?`<p class="mut" style="margin-top:16px">已經有 ${did} 個了，夠用了。<a href="#start-4">先往下走</a></p>`:''}</div>`},
