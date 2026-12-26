@@ -67,6 +67,11 @@ async def main():
     assert '寫這個月' in await g.inner_text('.nx'); await g.click('.nx a'); await g.fill('#month-01_g1_goal', '主持 1 次'); await go(g, 'day'); await g.wait_for_timeout(100); assert '寫這週' in await g.inner_text('.nx'); await g.click('.nx a'); await g.wait_for_timeout(100); assert '這個月：主持 1 次' in await g.inner_text('main')
     # 特質那一句可以直接變成平常會做
     g = await new(); await go(g, 'start-2'); await g.wait_for_timeout(80); await g.click('[data-tr=有品味]'); await go(g, 'start-3'); await g.wait_for_timeout(80); await g.fill('#vision_v0', '說得出好在哪裡'); await go(g, 'start-8'); await g.wait_for_timeout(80); await shot(g, 'h8'); await g.click('[data-usev]'); assert await g.input_value('#vision_act0') == '說得出好在哪裡'
+    # 選項固定在原位：選了、取消、放到以後再說，都不會不見，拿回來時寫過的還在
+    g = await new(); await go(g, 'start-2'); await g.wait_for_timeout(80); W = lambda: g.locator('.chips >> nth=0').locator('button').all_inner_texts(); w0 = await W(); assert len(w0) == 16
+    await g.click('text="自在"'); await g.fill('#adp', '很冷靜'); await g.keyboard.press('Enter'); assert await W() == w0 + ['很冷靜']
+    await go(g, 'start-3'); await g.wait_for_timeout(80); await g.locator('main textarea').first.fill('不怕別人怎麼看'); await go(g, 'start-2'); await g.wait_for_timeout(80); await g.click('text="自在"'); assert await W() == w0 + ['很冷靜'] and await g.locator('[data-rmd]').count() == 1
+    await shot(g, 'k2'); await g.click('text="自在"'); assert any(v == '不怕別人怎麼看' for v in (await db(g))['vision'].values()) and await g.locator('[data-rmd]').count() == 2
     # 沒有上限：16 個全選，再自己加；目標頁可以一直加
     g = await new(); await go(g, 'start-2'); await g.wait_for_timeout(80)
     for _ in range(16): await g.click('[data-tr] >> nth=0')
