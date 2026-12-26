@@ -21,8 +21,8 @@ async def main():
     go = lambda g, c: g.click(f'[data-go={c}]')
 
     g = await new('2026-12-26T12:05:00+08:00'); await shot(g, 't0')
-    await go(g, 'd'); await g.click('[data-why=去哪裡]'); await later(g, 12)
-    assert '猶豫・去哪裡' in await g.inner_text('#tb p') and '12 分' in await g.inner_text('#tb p'); await shot(g, 't1', True)
+    await go(g, 'd'); await g.wait_for_timeout(80); assert '正在計時：猶豫' in await g.inner_text('.run'); await g.clock.run_for(7000); k = [await g.inner_text('[data-clk]'), await g.inner_text('#tb b')]; assert set(k) <= {'0:06', '0:07', '0:08'}, k; await shot(g, 't1a'); await g.click('[data-why=去哪裡]'); await g.clock.run_for(716000)
+    assert '猶豫・去哪裡' in await g.inner_text('#tb p') and '12:0' in await g.inner_text('#tb p'); await shot(g, 't1', True)
     await go(g, 'r'); assert await g.inner_text('#undo') == '寫下決定'; await g.click('#undo'); await g.fill('#sn', '去台北車站'); await shot(g, 't2'); await g.click('#sok')
     await later(g, 35); await go(g, 't'); await later(g, 20); await g.click('#tstop')
     d = await doc(g, 'day-2026-12-26')
@@ -46,7 +46,7 @@ async def main():
     assert not (await doc(g, 'day-2026-12-26')).get('time'); await g.click('summary:has-text("補畫")'); await g.click('[data-brush=w]'); await g.click('[data-i="12"]')
     st = await g.evaluate("[...document.querySelector('[data-i=\"12\"] u').querySelectorAll('i')].map(e=>e.dataset.c).join('')"); assert st == 'wdr', st
     await g.evaluate("location.hash='week-0'"); await g.wait_for_timeout(150); t = await g.inner_text('main'); await shot(g, 't4')
-    assert '工作與專題 5 分' in t and '吃什麼' in t and '平均 33 分' in t, t
+    assert '工作 5 分' in t and '吃什麼' in t and '平均 33 分' in t, t
     await g.evaluate("location.hash='month-1'"); await g.wait_for_timeout(150)
 
     # 忘記結束，關掉再打開
@@ -54,7 +54,7 @@ async def main():
     assert '5 小時' in await g.inner_text('#sh'); await shot(g, 't5'); await g.fill('#sb', '20:00'); await g.click('#sok'); assert '還沒到' in await g.inner_text('#se')
     await g.fill('#sb', '14:25'); await g.click('#sok'); assert ses(await doc(g, 'day-2026-12-26')) == [['d', '穿什麼', hm(14), hm(14, 25), '']]; assert await g.is_hidden('#tb')
     # 還在進行：先不問
-    await go(g, 'w'); await later(g, 150); await g.click('#tstop'); await g.click('#sx'); assert '2 小時 30 分' in await g.inner_text('#tb p'); await g.click('#tstop'); await g.click('#undo')
+    await go(g, 'w'); await later(g, 150); await g.click('#tstop'); await g.click('#sx'); assert '2:30:' in await g.inner_text('#tb p'); await g.click('#tstop'); await g.click('#undo')
 
     # 睡過早上 6 點，分成兩天；12 小時內不會問
     g = await new('2026-12-27T01:10:00+08:00'); await go(g, 'z'); await g.clock.run_for(1200); await later(g, 440); await g.reload(); await g.wait_for_timeout(500); assert not await g.evaluate("document.querySelector('#sd').open")

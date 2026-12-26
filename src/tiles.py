@@ -42,7 +42,7 @@ def main():
     r = random.Random(27)
     grid = lambda dx, dy: [(x + (dx / 2 if (y // dy) % 2 else 0) + dx / 4, y + dy / 2) for y in range(0, H, dy) for x in range(0, W, dx)]
     flecks = lambda n: [line(r, x, y, x + r.uniform(4, 9), y - r.uniform(1, 3), .7) for x, y in [(r.uniform(4, W - 14), r.uniform(5, H - 4)) for _ in range(n)]]
-    tile('w', INK, [], INK, flecks(7))                                                             # 工作與專題：塗滿的墨
+    tile('w', INK, [], INK, flecks(7))                                                             # 工作：塗滿的墨
     tile('i', RED, [], RED, flecks(7))                                                             # 興趣：塗滿的深紅
     tile('l', '#fff', [wave(r, y, 1.5, 2.4, 4) for y in (5, 15, 25, 35)], INK)                     # 學習：波浪
     tile('s', '#fff', [line(r, x, 40, x + 20, 0, 1.9) for x in range(0, 60, 10)], RED)             # Side project：紅斜線

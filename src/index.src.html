@@ -77,6 +77,9 @@ body.timing #fab{bottom:calc(138px + env(safe-area-inset-bottom,0px))}body.timin
 select,input[type=time]{border:0;background:#fff url(art/line.svg) bottom/100% 5px no-repeat;min-height:44px;padding:5px 2px 9px;font-size:19px;border-radius:0;min-width:118px}select{width:100%}
 #sf .step2{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}#sf .step2>*{min-width:0;padding:5px 4px}
 .pal button::before,.lg i,#tb>i,.info i{background-size:36px 24px}@media(max-width:430px){.pal button{font-size:13.5px;gap:3px}.pal button::before{width:18px}}@media(max-width:360px){.pal button{font-size:12.5px}.pal button::before{width:15px}}
+.run{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;min-height:78px;border:1.4px solid #b9b3b3;border-radius:3px 6px 2px 7px/6px 3px 7px 3px;color:var(--mut)}.run img{width:30px;height:30px;flex:none;filter:grayscale(1);opacity:.45}.run>div{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.4}.run b{font-weight:400;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}.run button{flex:none}
+.run.on{border:2px solid var(--red);color:var(--ink)}.run.on b{color:var(--red)}.run.on img{filter:none;opacity:1;animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+#now .pal [aria-pressed=true]{background:var(--red);color:#fff}#tb b{font-variant-numeric:tabular-nums;font-size:21px}@media(max-width:430px){.run{gap:9px;padding:10px}.run b{font-size:25px}.run button{padding:5px 12px}}
 .hes{margin-top:18px}.hes li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.hes ul{list-style:none;margin:0;padding:0;max-width:440px}
 .ops .up{margin-top:0}
 body[data-v=write] #fab{display:none}@media(max-width:759px){[data-v=day] .hero .art{height:120px;object-fit:contain;margin:0 auto}.prog{gap:0 10px}.prog a::before{width:16px;height:16px}}
@@ -94,7 +97,7 @@ body:not(.ai) [data-ask]{display:none}mark{background:none;color:var(--red);text
 <script>
 {
 const FIN=/*FIN*/,TEC=/*TEC*/,TH=/*TH*/,HOL=/*HOL*/;
-const C=[['w','工作與專題'],['l','學習'],['s','Side project'],['i','興趣'],['h','耍廢'],['p','滑手機'],['d','猶豫'],['r','準備'],['t','通勤'],['e','吃飯'],['b','洗澡'],['z','睡眠']];
+const C=[['w','工作'],['l','學習'],['s','Side project'],['i','興趣'],['h','耍廢'],['p','滑手機'],['d','猶豫'],['r','準備'],['t','通勤'],['e','吃飯'],['b','洗澡'],['z','睡眠']];
 const CN=Object.fromEntries(C),SHORT={...CN,w:'工作',s:'Side',p:'手機'},RS=['要不要出門','穿什麼','去哪裡','吃什麼','其他'];
 const ZH='一二三四五六日';
 const $=s=>document.querySelector(s),M=$('#m'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -159,7 +162,8 @@ const tracks=(id,ov)=>{const g=segs(id,ov);return Array.from({length:48},(_,i)=>
 let pick=null;
 const INFO=id=>{if(pick?.id!==id)return'';const x=pick.i*30,h=segs(id).filter(q=>q.a<x+30&&q.b>x);return`<div class="note info" aria-live="polite">${h.map(q=>`<div class="row sp"><div class="row"><i data-c="${q.s.c}"></i><p style="white-space:pre-line">${esc(say(q))}</p></div>${q.s.k?`<button data-se="${id}|${q.s.k}" style="margin:0">修改</button>`:''}</div>`).join('')||`<p>${hm(x)}–${hm(x+30)} 沒有紀錄。</p>`}<button data-sn="${id}|${x}">補一段時間</button></div>`};
 const PAL=(at,on)=>`<div class="pal" role="group">${C.map(([k,l])=>`<button data-c="${k}" ${at}="${k}" aria-pressed="${on===k}">${l}</button>`).join('')}</div>`;
-const NOW=()=>{const x=run();return`<div id="now" style="padding-top:18px"><h2>我現在在做</h2>${PAL('data-go',x?.c)}${x?.c==='d'?`<p class="f">在猶豫什麼？</p><div class="ops" style="margin-top:4px">${RS.map(t=>`<button data-why="${t}" aria-pressed="${x.r===t}">${t}</button>`).join('')}</div>`:''}<p class="mut" style="margin-top:8px">${x?'換做別的事就按另一個，上一件會自動結束。':'按下去就開始計時，關掉網頁也會繼續算。'}</p></div>`};
+const clk=x=>{const t=Math.max(0,Math.floor((Date.now()-x.t)/1e3)),h=Math.floor(t/3600),m=Math.floor(t/60)%60,z=n=>String(n).padStart(2,'0');return(h?h+':'+z(m):m)+':'+z(t%60)},since=x=>{const d=new Date(x.t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
+const NOW=()=>{const x=run();return`<div id="now" style="padding-top:18px"><h2>我現在在做</h2><div class="run ${x?'on':''}"><img src="art/m-spiral.svg" alt=""><div><p>${x?`正在計時：${CN[x.c]}${x.r?'・'+esc(x.r):''}`:'還沒開始計時'}</p><p class="mut">${x?`${since(x)} 開始`:'選一個，馬上開始'}</p></div><b data-clk>${x?clk(x):'0:00'}</b>${x?'<button class="pri" data-stop="1">結束</button>':''}</div>${PAL('data-go',x?.c)}${x?.c==='d'?`<p class="f">在猶豫什麼？</p><div class="ops" style="margin-top:4px">${RS.map(t=>`<button data-why="${t}" aria-pressed="${x.r===t}">${t}</button>`).join('')}</div>`:''}<p class="mut" style="margin-top:8px">${x?'換做別的事就按另一個，上一件會自動結束。關掉網頁也會繼續算。':'關掉網頁也會繼續算。'}</p></div>`};
 const GRID=id=>{const d=pd(id.slice(4)),w=view==='write',tm=(get(id,'time')||'').replaceAll('.',''),y='day-'+iso(add(d,-1)),to=+d===+now();return`${to&&!w?NOW():''}<div class="g" id="g" data-id="${id}">${tracks(id).map((c,i)=>`<button data-i="${i}" class="${pick?.id===id&&pick.i===i?'on':''}" aria-label="${hm(i*30)} ${c.l}">${i%2?'':`<span>${Math.floor(i/2+6)%24}</span>`}<u>${c.t}</u></button>`).join('')}</div>
  <p class="mut" style="margin-top:8px">點一下格子，看確切的時間。</p>${INFO(id)}
  ${DT('paint',w,'補畫過去的時間',`${PAL('data-brush',brush)}<div class="ops">${to?`<button data-now="${id}">剛剛到現在：<span id="bn">${bn()}</span></button>`:''}${!tm&&get(y,'time')?`<button data-same="${id}">照昨天塗</button>`:''}<button id="tu" ${timeUndo?.id===id?'':'hidden'}>復原</button></div><p class="mut" style="margin-top:8px">先選類別，再點格子或橫著滑；再塗一次就擦掉。計時的部分不會被蓋掉。</p>`)}`};
@@ -265,6 +269,7 @@ const v=$('#nit').value.trim();if(!v)return;const d='idea-'+nid();save(d,'name',
 M.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
  if(s.i!=null){if(pm()){if(e.detail===0)paint(+s.i,+s.i,true);return}const id=$('#g').dataset.id;pick=pick?.id===id&&pick.i===+s.i?null:{id,i:+s.i};draw();return}
  if(s.go){go(s.go);return}
+ if(s.stop){halt();return}
  if(s.why){const x=run();if(x){save('timer','run',{...x,r:x.r===s.why?'':s.why});draw()}return}
  if(s.se){const[d,k]=s.se.split('|');edit(d,k);return}
  if(s.sn){const[d,a]=s.sn.split('|');edit(d,'',+a);return}
@@ -342,9 +347,9 @@ function stop(t1,sw){const x=run();if(!x)return;save('timer','run','');snz=0;con
  if(x.c==='d'&&o.length){if(sw)toast(`${n} ${m}`,()=>edit(...o.at(-1)),'寫下決定');else edit(...o.at(-1),null,`猶豫了 ${m}`)}else toast(`${n} ${m}`,back)}
 function go(c){const x=run();if(x&&over(x)){ended(x.c===c?'':c);return}if(x?.c===c){stop(Date.now());draw();return}
  if(x)stop(Date.now(),1);save('timer','run',{c,r:'',t:Date.now()});draw()}
-$('#tstop').onclick=()=>{const x=run();if(!x)return;if(over(x))ended('');else{stop(Date.now());draw()}};
-function tbar(){const x=run(),e=$('#tb');document.body.classList.toggle('timing',!!x);e.hidden=!x;if(!x)return;e.children[0].dataset.c=x.c;e.children[1].innerHTML=`${CN[x.c]}${x.r?'・'+esc(x.r):''}　<b>${dur(Math.max(0,Math.floor((Date.now()-x.t)/6e4)))}</b>`}
-let mn=0;function tick(){if(!run())return;tbar();const m=Math.floor(Date.now()/6e4);if(m!==mn&&!drag&&$('#g')){mn=m;show($('#g').dataset.id)}}setInterval(tick,5000);
+const halt=()=>{const x=run();if(!x)return;if(over(x))ended('');else{stop(Date.now());draw()}};$('#tstop').onclick=halt;
+function tbar(){const x=run(),e=$('#tb');document.body.classList.toggle('timing',!!x);e.hidden=!x;if(!x)return;e.children[0].dataset.c=x.c;e.children[1].innerHTML=`${CN[x.c]}${x.r?'・'+esc(x.r):''}　<b>${clk(x)}</b>`}
+let mn=0;function tick(){const x=run();if(!x)return;$('#tb b').textContent=clk(x);const k=M.querySelector('[data-clk]');if(k)k.textContent=clk(x);const m=Math.floor(Date.now()/6e4);if(m!==mn&&!drag&&$('#g')){mn=m;show($('#g').dataset.id)}}setInterval(tick,250);
 /* one small form: change a stretch, add one, or say when a forgotten one ended */
 const SD=$('#sd'),t24=n=>hm(n%1440).padStart(5,'0'),f24=v=>{const[h,m]=v.split(':').map(Number);return(h*60+m-360+1440)%1440};let E=null;$('#sc').innerHTML=C.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
 const sform=()=>{const d=$('#sc').value==='d';$('#s2').hidden=!d||E.end;$('#sr').innerHTML=RS.map(t=>`<button type="button" data-r="${t}" aria-pressed="${E.r===t}">${t}</button>`).join('');$('#s4').hidden=!!E.end&&!d;$('#s4 span').textContent=d?'最後決定（可以不寫）':'備註（可以不寫）'};
