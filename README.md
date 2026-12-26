@@ -11,7 +11,7 @@
 - `artifact/`：Claude 用的版本
 - `build.py`：把名詞和假日填進網站
 - `src/tiles.py`：畫 12 個時間類別的手繪花紋
-- `tests/`：用模擬資料測試的腳本，`test_timer.py` 測計時
+- `tests/`：用模擬資料測試的腳本，`test_timer.py` 測計時，`test_guide.py` 測前導
 
 ## 產生網站
 
@@ -27,6 +27,7 @@ playwright install chromium
 python3 tests/test_site.py
 python3 tests/test_pages.py
 python3 tests/test_timer.py
+python3 tests/test_guide.py
 ```
 
 如果要用已經安裝的 Chrome，設定環境變數 `CHROME` 為它的路徑。

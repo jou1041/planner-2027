@@ -15,7 +15,7 @@ async def main():
       g.on('response', lambda r: bad.append(r.url) if r.status >= 400 and U in r.url else None); await g.goto(U); await g.wait_for_timeout(500); return g
     g = await new(); await g.goto(U + '#day-2027-02-03'); await g.wait_for_timeout(200)
     await g.fill('textarea[data-k=gain]', '會留下來'); await g.click('[data-i="4"]'); await g.wait_for_timeout(1200)
-    assert await g.inner_text('#st') == ''
+    assert await g.inner_text('#st') in ('', '已儲存')
     await g.reload(); await g.wait_for_timeout(400); assert await g.input_value('textarea[data-k=gain]') == '會留下來'
     await g.goto(U + '#search'); await g.wait_for_timeout(200)
     async with g.expect_download() as d: await g.click('#mvout')

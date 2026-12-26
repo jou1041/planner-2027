@@ -1,0 +1,58 @@
+"""前導：第一次打開、跳過、一路寫到這一季、AI 回覆分格、提醒、每一層看得到上一層。"""
+import asyncio, datetime, json, os, pathlib
+from playwright.async_api import async_playwright
+PAGE = (pathlib.Path(__file__).resolve().parent.parent / 'docs' / 'index.html').as_uri(); SHOT = os.environ.get('SHOT')
+REPLY = '''好的，根據我們聊的內容：
+
+**平常會做**：開會前先寫好議程
+今年: 主持 12 次會議
+- **這一季**（1–3 月）：
+主持 3 次會議，每次都有議程
+4. 怎麼算完成：三份議程都留著
+
+加油！'''
+async def main():
+  async with async_playwright() as p:
+    b = await p.chromium.launch(executable_path=os.environ.get('CHROME') or None); er = []
+    async def new(dt='2026-12-26T14:00:00+08:00', w=390, ai=False):
+      c = await b.new_context(viewport={'width': w, 'height': 800}, timezone_id='Asia/Taipei', has_touch=w < 700, permissions=['clipboard-read', 'clipboard-write'])
+      await c.add_init_script("Object.defineProperty(window,'PLANNER_DB',{set(){},get(){return null}})")
+      g = await c.new_page(); g.set_default_timeout(5000); g.on('pageerror', lambda e: er.append(str(e)))
+      await g.clock.install(time=datetime.datetime.fromisoformat(dt)); await g.goto(PAGE); await g.wait_for_timeout(500); return g
+    async def db(g): await g.clock.run_for(1200); return json.loads(await g.evaluate("localStorage['planner27-local']||'{}'"))
+    async def shot(g, n):
+      assert await g.evaluate('document.documentElement.scrollWidth<=innerWidth'), n
+      if SHOT: await g.screenshot(path=f'{SHOT}/{n}.png', full_page=True)
+    go = lambda g, h: g.evaluate(f"location.hash='{h}'")
+    nxt = lambda g: g.click('.step2 .pri')
+    # 跳過：直接到今天，之後不再出現
+    g = await new(); assert await g.evaluate('location.hash') == '#start-1'; await shot(g, 'g1'); await g.click('text=先跳過，直接寫今天'); await g.wait_for_timeout(150); assert '我現在在做' in await g.inner_text('main')
+    assert (await db(g))['vision']['intro'] == 'seen'; await g.goto('about:blank'); await g.goto(PAGE); await g.wait_for_timeout(400); assert '我現在在做' in await g.inner_text('main')
+    # 寫滿 3 天提醒一次，按掉就不再問
+    for d in (26, 27, 28): await go(g, f'day-2026-12-{d}'); await g.wait_for_timeout(80); await g.fill('textarea[data-k=gain]', 'x')
+    await go(g, 'day-2026-12-26'); await g.wait_for_timeout(100); assert '寫了三天' in await g.inner_text('.nx'); await shot(g, 'g9'); await g.click('[data-mute]'); assert not await g.locator('.nx').count()
+    # 一路寫
+    g = await new(); await g.click('text=開始'); await g.fill('#vision_say', '說話清楚的人'); await shot(g, 'g2'); await nxt(g); await g.fill('#sn0', '有智慧'); await g.click('[data-more]'); await g.fill('#sn1', '有表達力'); await g.check('#vision_star1'); await shot(g, 'g3')
+    await nxt(g); await g.wait_for_timeout(100); assert '太大' in await g.inner_text('main'); await shot(g, 'g4'); await nxt(g); await g.wait_for_timeout(100); assert '有表達力' in await g.inner_text('.up1')
+    await g.fill('#vision_act1', '自己寫的'); await g.click('summary:has-text("找你的 AI")'); await g.click('[data-cp]'); t = await g.evaluate('navigator.clipboard.readText()'); assert '說話清楚的人' in t and '有表達力' in t and '1–3 月' in t; print(t)
+    await g.click('[data-pb]'); await g.fill('[data-raw]', '亂七八糟'); await g.clock.run_for(1600); assert '分不出' in await g.inner_text('.aic'); await g.fill('[data-raw]', REPLY); await g.clock.run_for(200)
+    assert await g.input_value('#pvgoal') == '主持 3 次會議，每次都有議程', await g.input_value('#pvgoal'); await shot(g, 'g5'); await g.fill('#pvsee', '主持 10 次會議'); await g.click('[data-take]')
+    d = await db(g); assert d['vision']['act1'] == '自己寫的' and d['vision']['see1'] == '主持 10 次會議' and d['season-1']['g1_goal'].startswith('主持 3 次') and d['season-1']['g1_fin'] == '三份議程都留著', d
+    await g.click('#undo'); d = await db(g); assert not d['vision']['see1']; 
+    await g.click('summary:has-text("找你的 AI")'); await g.click('[data-pb]'); await g.fill('[data-raw]', REPLY); await g.clock.run_for(200); await g.check('[data-sw=act]'); await g.click('[data-take]'); assert (await db(g))['vision']['act1'] == '開會前先寫好議程'
+    await nxt(g); await g.wait_for_timeout(100); await shot(g, 'g6'); await nxt(g); await g.wait_for_timeout(100); await shot(g, 'g7'); await nxt(g); await g.wait_for_timeout(100); await shot(g, 'g8'); assert '主持 12 次會議' in await g.inner_text('main')
+    await nxt(g); await g.wait_for_timeout(100); assert '今年的方向：有表達力' in await g.inner_text('main') and not await g.locator('.nx').count()
+    await go(g, 'season-1'); await g.wait_for_timeout(100); assert '今年：主持 12 次會議' in await g.inner_text('main'); await go(g, 'month-1'); await g.wait_for_timeout(100); assert '這一季：主持 3 次' in await g.inner_text('main'); await shot(g, 'g10')
+    # 改願景、改方向：直接改就存
+    await go(g, 'vision'); await g.wait_for_timeout(100); await g.fill('#vision_say', '說話清楚的人，可以主持會議、控管時程'); assert (await db(g))['vision']['say'].endswith('控管時程'); await g.wait_for_timeout(50); assert await g.inner_text('#st') in ('已儲存', ''); await shot(g, 'g11')
+    # 主攻最多兩個
+    await g.fill('#dn2', 'C'); await g.check('#vision_star0'); await g.click('#vision_star2'); assert not await g.is_checked('#vision_star2'); await g.uncheck('#vision_star0')
+    # 一月：提醒月、週
+    await db(g); st = await g.evaluate("localStorage['planner27-local']"); g = await new('2027-01-04T10:00:00+08:00'); await g.evaluate("s=>localStorage['planner27-local']=s", st); await g.goto('about:blank'); await g.goto(PAGE); await g.wait_for_timeout(400)
+    assert '寫這個月' in await g.inner_text('.nx'); await g.click('.nx a'); await g.fill('#month-01_g1_goal', '主持 1 次'); await go(g, 'day'); await g.wait_for_timeout(100); assert '寫這週' in await g.inner_text('.nx'); await g.click('.nx a'); await g.wait_for_timeout(100); assert '這個月：主持 1 次' in await g.inner_text('main')
+    # 什麼都沒寫，一路按下一步也不會壞
+    for w in (390, 320, 1100):
+      g = await new(w=w)
+      for i in range(1, 9): await go(g, f'start-{i}'); await g.wait_for_timeout(80); await shot(g, f'w{w}-{i}')
+    assert not er, er; print('OK')
+asyncio.run(main())

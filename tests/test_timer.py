@@ -10,7 +10,7 @@ async def main():
       c = await b.new_context(viewport={'width': w, 'height': h}, timezone_id='Asia/Taipei', has_touch=w < 700)
       await c.add_init_script("delete window.PLANNER_DB;Object.defineProperty(window,'PLANNER_DB',{set(){},get(){return null}})")
       g = await c.new_page(); g.set_default_timeout(5000); g.on('pageerror', lambda e: er.append(str(e)))
-      await g.clock.install(time=datetime.datetime.fromisoformat(dt)); await g.goto(PAGE); await g.wait_for_timeout(500); return g
+      await g.clock.install(time=datetime.datetime.fromisoformat(dt)); await g.goto(PAGE + '#day'); await g.wait_for_timeout(500); return g
     async def later(g, m): await g.clock.fast_forward(m * 60000); await g.wait_for_timeout(120)
     async def shot(g, n, full=False):
       if SHOT: await g.screenshot(path=f'{SHOT}/{n}.png', full_page=full)
