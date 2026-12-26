@@ -18,7 +18,7 @@ async def main():
     print('date',(await g.inner_text('.date')).replace('\n',' ')); await g.screenshot(path='/tmp/u1.png',full_page=True)
     await g.click('[data-move]'); await g.wait_for_timeout(1500); print('moved',await g.evaluate('JSON.stringify(__db)'))
     await g.click('#undo'); await g.wait_for_timeout(1500); print('undone',await g.evaluate('JSON.stringify(__db)')); await g.click('[data-move]'); await g.wait_for_timeout(300)
-    await g.click('[data-brush=l]'); await g.click('[data-now]'); await g.wait_for_timeout(300); print('now',await g.evaluate("[...document.querySelectorAll('#g button')].map(x=>x.dataset.c||'.').join('')"), await g.inner_text('#toast'))
+    await g.click('summary:has-text("補畫")'); await g.click('[data-brush=l]'); await g.click('[data-now]'); await g.wait_for_timeout(300); print('now',await g.evaluate("[...document.querySelectorAll('#g button')].map(x=>x.querySelector('i')?.dataset.c||'.').join('')"), await g.inner_text('#toast'))
     await g.click('.go'); await g.wait_for_timeout(200); await g.screenshot(path='/tmp/u2.png')
     await g.click('text=下一題'); await g.wait_for_timeout(200); await g.click('[data-ask]'); await g.wait_for_timeout(300); await g.screenshot(path='/tmp/u3.png'); await g.click('[data-use]'); print('plain',await g.input_value('textarea[data-k=plain]'))
     await g.click('text=下一題'); await g.wait_for_timeout(200); await g.fill('textarea[data-k=gain]','先問要做什麼決定'); await g.click('text=下一題'); await g.wait_for_timeout(200); await g.fill('textarea[data-k=diary]','好'); await g.screenshot(path='/tmp/u4.png'); await g.click('text=下一題'); await g.wait_for_timeout(200)
