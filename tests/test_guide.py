@@ -79,7 +79,11 @@ async def main():
     await go(g, 'search'); await g.wait_for_timeout(80); await g.fill('#sq', '第二個'); assert '我期待的' in await g.inner_text('#sl')
     await go(g, 'vision'); await g.wait_for_timeout(100); await g.fill('#vision_say', '說話清楚的人，可以主持會議、控管時程'); assert (await db(g))['vision']['say'].endswith('控管時程'); await g.wait_for_timeout(50); assert await g.inner_text('#st') in ('已儲存', ''); await shot(g, 'g11')
     # 主攻最多兩個
-    await g.check('#vision_star0'); await g.click('#vision_star2'); assert not await g.is_checked('#vision_star2'); await g.uncheck('#vision_star0')
+    assert await g.locator('.goal').count() == 1 and await g.locator('.goal').first.is_visible() and (await g.locator('.goal textarea').first.bounding_box())['y'] < 560
+    chip = lambda i: g.locator(f'.chips [data-vo="{i}"]'); await chip(0).click(); await g.click('#vision_star0'); assert await g.locator('.goal').count() == 2 and not await chip(0).count() and not await g.locator('.vo').count()
+    await chip(2).click(); await g.click('#vision_star2'); assert not await g.is_checked('#vision_star2') and await g.locator('.goal').count() == 2; await chip(2).click(); assert not await g.locator('.vo').count()
+    await g.click('.goal >> nth=0 >> summary:has-text("更多")'); await g.click('#vision_star0'); assert await g.locator('.goal').count() == 1 and await g.input_value('.vo .dir') == '有智慧'
+    await g.click('[data-newd]'); await g.click('.vo .ck input'); assert '先寫下名字' in await g.inner_text('#toast') and await g.locator('.goal').count() == 1; await g.click('text=收起來')
     # 一月：提醒月、週
     await db(g); st = await g.evaluate("localStorage['planner27-local']"); g = await new('2027-01-04T10:00:00+08:00'); await g.evaluate("s=>localStorage['planner27-local']=s", st); await g.goto('about:blank'); await g.goto(PAGE); await g.wait_for_timeout(400)
     assert '寫這個月' in await g.inner_text('.nx'); await g.click('.nx a'); await g.fill('#month-01_g1_goal', '主持 1 次'); await go(g, 'day'); await g.wait_for_timeout(100); assert '寫這週' in await g.inner_text('.nx'); await g.click('.nx a'); await g.wait_for_timeout(100); assert '這個月：主持 1 次' in await g.inner_text('main')
@@ -95,7 +99,7 @@ async def main():
     g = await new(); await go(g, 'start-2'); await g.wait_for_timeout(80)
     for _ in range(16): await g.click('[data-tr] >> nth=0')
     await g.fill('#adp', '第十七個'); await g.keyboard.press('Enter'); await go(g, 'start-3'); await g.wait_for_timeout(80); assert await g.locator('.dots button').count() == 17; await g.click('[data-ti="16"]'); await g.fill('#vision_v16', '寫得到'); await shot(g, 'n3'); await go(g, 'start-5'); await g.wait_for_timeout(80); assert '你有 17 個' in await g.inner_text('h1'); await go(g, 'start-6'); await g.wait_for_timeout(80); await g.click('[data-sta="16"]'); await shot(g, 'n6')
-    await go(g, 'vision'); await g.wait_for_timeout(80); assert await g.is_checked('#vision_star16'); await g.fill('#dn17', '第十八個'); await g.click('[data-newd]'); await g.fill('#dn18', '第十九個'); await shot(g, 'nv'); assert (await db(g))['vision']['n18'] == '第十九個'
+    await go(g, 'vision'); await g.wait_for_timeout(80); assert await g.input_value('.goal .dir') == '第十七個'; await g.click('[data-newd]'); await g.fill('#dn17', '第十八個'); await g.click('[data-newd]'); await g.fill('#dn18', '第十九個'); await shot(g, 'nv'); assert (await db(g))['vision']['n18'] == '第十九個'
     # 什麼都沒寫，一路按下一步也不會壞
     for w in (390, 320, 1100):
       g = await new(w=w)
