@@ -10,7 +10,7 @@
 - `docs/`：GitHub Pages 用的網站、插畫和圖示
 - `artifact/`：Claude 用的版本
 - `build.py`：把名詞和假日填進網站
-- `src/tiles.py`：畫 12 個時間類別的手繪花紋
+- `src/tiles.py`：畫 13 個時間類別的手繪花紋
 - `tests/`：用模擬資料測試的腳本，`test_timer.py` 測計時，`test_guide.py` 測前導
 
 ## 產生網站

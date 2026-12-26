@@ -56,6 +56,8 @@ async def main():
     # 還在進行：先不問
     await go(g, 'w'); await later(g, 150); await g.click('#tstop'); await g.click('#sx'); assert '2:30:' in await g.inner_text('#tb p'); await g.click('#tstop'); await g.click('#undo')
 
+    # 閱讀：按一下開始，結束後記成一段
+    g = await new('2026-12-26T20:00:00+08:00'); await go(g, 'k'); assert '正在計時：閱讀' in await g.inner_text('#now'); await g.clock.run_for(1200); await later(g, 25); await g.click('#tstop'); assert ses(await doc(g, 'day-2026-12-26')) == [['k', '', hm(20), hm(20, 25), '']], ses(await doc(g, 'day-2026-12-26'))
     # 睡過早上 6 點，分成兩天；12 小時內不會問
     g = await new('2026-12-27T01:10:00+08:00'); await go(g, 'z'); await g.clock.run_for(1200); await later(g, 440); await g.reload(); await g.wait_for_timeout(500); assert not await g.evaluate("document.querySelector('#sd').open")
     await g.click('#tstop'); assert ses(await doc(g, 'day-2026-12-26')) == [['z', '', hm(1, 10), 1440, '']]; assert ses(await doc(g, 'day-2026-12-27')) == [['z', '', 0, hm(8, 30), '']], ses(await doc(g, 'day-2026-12-27'))

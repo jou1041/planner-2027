@@ -1,4 +1,4 @@
-"""畫 12 個時間類別的手繪花紋，輸出到 docs/art/c-*.svg（可以上下左右無縫拼接）。"""
+"""畫 13 個時間類別的手繪花紋，輸出到 docs/art/c-*.svg（可以上下左右無縫拼接）。"""
 import math, random
 from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / 'docs/art'
@@ -54,6 +54,9 @@ def main():
     tile('t', '#fff', [line(r, x, y, x + 13, y, 2) for y, o in ((7, 0), (20, 10), (33, 0)) for x in range(o, 60 + o, 20)], INK)  # 通勤：路面虛線
     tile('e', '#fff', [blob(r, x, y, 2.9) for x, y in grid(15, 10)], RED)                          # 吃飯：紅圓點
     tile('b', GREY, [line(r, x + 1, y - 4, x - 1, y + 4, 1.7) for x, y in grid(12, 20)], INK)      # 洗澡：灰底水滴
+    book = lambda x, y: [line(r, x, y + 3, x - 8, y, 1.9, .3), line(r, x, y + 3, x + 8, y, 1.9, .3), line(r, x, y - 3, x - 8, y - 6, 1.5, .3), line(r, x, y - 3, x + 8, y - 6, 1.5, .3),
+                         line(r, x, y - 3.4, x, y + 3.6, 1.7, .2), line(r, x - 8, y - 6.4, x - 8, y + .5, 1.5, .2), line(r, x + 8, y - 6.4, x + 8, y + .5, 1.5, .2)]
+    tile('k', PINK, sum((book(x, y) for x, y in ((12, 12), (42, 12), (27, 32), (57, 32))), []), INK)  # 閱讀：淡紅上翻開的書
 
 
 main()
