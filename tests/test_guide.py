@@ -66,6 +66,11 @@ async def main():
     await nxt(g); await g.wait_for_timeout(100); assert '今年的方向：有表達力' in await g.inner_text('main') and not await g.locator('.nx').count()
     await go(g, 'season-1'); await g.wait_for_timeout(100); assert '今年：主持 12 次會議' in await g.inner_text('main'); await go(g, 'month-1'); await g.wait_for_timeout(100); assert '這一季：主持 3 次' in await g.inner_text('main'); await shot(g, 'g10')
     # 改願景、改方向：直接改就存
+    # 整句的願景：寫、再寫一個、清掉就不見、不會混進年度目標、搜尋找得到
+    await go(g, 'vision'); await g.wait_for_timeout(100); d0 = await g.locator('.dir').count(); L = '想要一個家，窗邊有一張大桌子。\n朋友隨時可以來吃飯，也可以什麼都不說，一起待著。'
+    await g.fill('#vision_hope0', L); await g.click('[data-newh]'); assert await g.evaluate('document.activeElement.id') == 'vision_hope1'; await g.fill('#vision_hope1', '第二個'); await shot(g, 'hope'); assert await g.locator('.dir').count() == d0
+    await g.fill('#vision_hope0', ''); await go(g, 'today'); await g.wait_for_timeout(80); await go(g, 'vision'); await g.wait_for_timeout(80); assert not await g.locator('#vision_hope0').count() and await g.input_value('#vision_hope1') == '第二個' and (await db(g))['vision']['hope1'] == '第二個'
+    await go(g, 'search'); await g.wait_for_timeout(80); await g.fill('#sq', '第二個'); assert '我期待的' in await g.inner_text('#sl')
     await go(g, 'vision'); await g.wait_for_timeout(100); await g.fill('#vision_say', '說話清楚的人，可以主持會議、控管時程'); assert (await db(g))['vision']['say'].endswith('控管時程'); await g.wait_for_timeout(50); assert await g.inner_text('#st') in ('已儲存', ''); await shot(g, 'g11')
     # 主攻最多兩個
     await g.check('#vision_star0'); await g.click('#vision_star2'); assert not await g.is_checked('#vision_star2'); await g.uncheck('#vision_star0')
