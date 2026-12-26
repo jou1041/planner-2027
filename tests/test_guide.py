@@ -45,9 +45,15 @@ async def main():
     await nxt(g); await g.wait_for_timeout(100); await g.fill('#vision_wed', '睡飽、吃完早餐去上班，做喜歡的工作，回家有寵物，練唱歌'); await g.wait_for_timeout(50); assert await g.locator('.in button').count() == 0 and await g.locator('.in textarea, .in input').count() == 1; await shot(g, 'h4')
     # 想練的事，在「挑今年」那頁自己加
     await go(g, 'start-6'); await g.wait_for_timeout(100); await g.fill('#adl', '做喜歡的工作'); await g.click('.addf button'); await g.fill('#adl', '練唱歌'); await g.keyboard.press('Enter'); assert await g.locator('[data-sta]').count() == 7; await shot(g, 'h6a'); await go(g, 'start-4'); await g.wait_for_timeout(100)
-    v = (await db(g))['vision']; assert not v.get('later') and v['n6'] == '練唱歌' and v['at'] == 4, v
+    v = (await db(g))['vision']; assert not v.get('later') and v['n6'] == '練唱歌' and v['at'] == 6, v
     # 停下來，下次從停下的地方繼續
-    await g.click('text=今天先到這裡'); await g.wait_for_timeout(100); assert '接著想你的願景' in await g.inner_text('.nx'); await g.click('.nx a'); await g.wait_for_timeout(100); assert '做喜歡的工作' in await g.input_value('#vision_wed')
+    await g.click('text=今天先到這裡'); await g.wait_for_timeout(100); assert '接著想你的願景' in await g.inner_text('.nx'); await g.click('.nx a'); await g.wait_for_timeout(100); assert await g.evaluate('location.hash') == '#start-6'
+    # 看清楚寫完：從目標頁點進來，直接到還沒寫的「今年先往哪裡走」；點上面的「看清楚」可以回頭改，不會洗掉進度
+    await go(g, 'vision'); await g.wait_for_timeout(80); assert await g.locator('a:has-text("接著寫：今年先往哪裡走")').count() == 1; await shot(g, 'r1'); await g.click('a:has-text("接著寫")'); await g.wait_for_timeout(80); assert '今年先往哪裡走' in await g.inner_text('h1'); await shot(g, 'r2')
+    await g.click('.pt a >> nth=0'); await g.wait_for_timeout(80); assert '你想成為怎樣的人' in await g.inner_text('h1'); await go(g, 'start-1'); await g.wait_for_timeout(80); assert '接著寫：今年先往哪裡走' in await g.inner_text('main'); await shot(g, 'r3')
+    # 停在前面的頁重新打開，也會到還沒寫的那一頁，而且進度不會被改小
+    await go(g, 'start-2'); await g.clock.run_for(1500); await g.reload(); await g.wait_for_timeout(500); assert await g.evaluate('location.hash') == '#start-6' and (await db(g))['vision']['at'] == 6
+    await go(g, 'start-4'); await g.wait_for_timeout(100); assert '做喜歡的工作' in await g.input_value('#vision_wed')
     # 全貌：合併、復原、以後再說、拿回來
     await nxt(g); await g.wait_for_timeout(100); assert '你有 7 個' in await g.inner_text('h1'); await g.click('[data-lt="6"]'); assert '你有 6 個' in await g.inner_text('h1'); await shot(g, 'h5')
     i3 = await g.evaluate("[...document.querySelectorAll('.vl input')].findIndex(e=>e.value==='說話溫和')"); await g.click(f'[data-mg="{i3}"]'); await shot(g, 'h5b'); await g.click('[data-mw="1"]'); assert '你有 5 個' in await g.inner_text('h1') and await g.input_value('#ov1') == '有表達力、說話溫和'
