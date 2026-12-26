@@ -87,6 +87,9 @@ select,input[type=time]{border:0;background:#fff url(art/line.svg) bottom/100% 5
 .nx{display:flex;align-items:center;gap:8px;margin-top:14px;padding:6px 6px 6px 14px;border-left:3px solid var(--red)}.nx a{flex:1;min-width:0}.nx button{border:0;padding:5px 10px;color:var(--mut)}
 [data-v=start] h1{word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap}@media(max-width:759px){[data-v=start] .art{height:150px;object-fit:contain;margin:6px auto 0}}@media(max-width:360px){[data-v=start] h1{font-size:29px!important}}
 .pk.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dots{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:2px calc(-1*max(22px,4vw)) 0;padding:2px max(22px,4vw) 6px}.dots button{flex:none;min-height:40px;padding:2px 13px;font-size:16px;border-color:#b9b3b3;color:var(--mut)}.dots .did{color:var(--red);border-color:var(--red)}.dots [aria-current]{border:2px solid var(--ink);color:var(--ink)}
+.card{text-align:center;max-width:560px;margin:14px auto 0}.card img{display:block;height:140px;width:auto;margin:0 auto}.card h2{font-size:44px;line-height:1.2;margin-top:6px}.card h2::before{display:none}.card>p{margin-top:4px;font-size:18px}
+.mo{display:grid;gap:10px;margin-top:18px;text-align:left}.mo button{padding:11px 16px;font-size:18px;line-height:1.4;min-height:54px;text-align:left}.mo [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.card .f{text-align:left}
 .pt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px;font-size:15px;color:var(--mut);line-height:1.4}.pt .on{color:var(--red)}.pt div div{display:flex;gap:3px;margin-top:4px}.pt i{flex:1;height:9px;border:1.2px solid var(--ink)}.pt i.f1{background:var(--red)}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.chips button{padding:5px 15px;font-size:18px}.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .addf{display:flex;gap:10px;align-items:flex-end;margin-top:14px;max-width:520px}.addf label{flex:1;min-width:0}.addf button{flex:none}
@@ -94,7 +97,7 @@ select,input[type=time]{border:0;background:#fff url(art/line.svg) bottom/100% 5
 .pk{display:grid;gap:10px;margin-top:16px}.pk button{text-align:left;padding:12px 16px;line-height:1.4}.pk button b{font-weight:400;font-size:21px;display:block}.pk button span{font-size:15px;color:var(--mut);overflow-wrap:anywhere}.pk [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.pk [aria-pressed=true] span{color:#fff}
 .hes{margin-top:18px}.hes li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.hes ul{list-style:none;margin:0;padding:0;max-width:440px}
 .ops .up{margin-top:0}
-body[data-v=write] #fab,body[data-v=start] #fab{display:none}@media(max-width:759px){[data-v=day] .hero .art{height:120px;object-fit:contain;margin:0 auto}.prog{gap:0 10px}.prog a::before{width:16px;height:16px}}
+body[data-v=write] #fab,body[data-v=start] #fab{display:none}body[data-v=start] #st{left:50%;transform:translateX(-50%);bottom:auto;top:calc(10px + env(safe-area-inset-top,0px))}@media(max-width:759px){[data-v=day] .hero .art{height:120px;object-fit:contain;margin:0 auto}.prog{gap:0 10px}.prog a::before{width:16px;height:16px}}
 #login{max-width:440px}input.dir{font-size:21px;flex:1}.dir+.ck{flex:none}
 body:not(.ai) [data-ask]{display:none}mark{background:none;color:var(--red);text-decoration:underline}
 </style>
@@ -241,7 +244,24 @@ const NEXT=d=>{const l=(h,t,d,k)=>`<p class="nx"><a href="#${h}">${t}</a><button
  if(!get(w,'p1_name')&&!get(w,'mute'))return l('week-'+wk(d),'接下來：寫這週往前哪一步',w,'mute');return''};
 const AIM=()=>{const a=stars().slice(0,2).map(dn),b=a.length?a:DR().map(dn).filter(Boolean).slice(0,1);return b.length?`<p class="mut">今年的方向：<a href="#vision">${b.map(esc).join('、')}</a></p>`:''};
 /* what someone wants to become: up to six directions; anything over that waits in `later` with everything written about it */
-const BANK=[['有智慧','遇到事情有自己的看法，也願意改變想法'],['有表達力','說完話，大家都知道重點是什麼'],['有品味','看完一部電影，說得出它好在哪裡'],['溫柔','朋友難過時，能先聽完再說話'],['勇敢','會緊張，還是舉手問了問題'],['自律','說好要運動，下雨也有去'],['獨立','一個人也能把一天過得很好'],['有創意','同一件事，能想出另一種做法'],['幽默','尷尬的時候，能讓大家笑出來'],['可靠','答應的事，都準時做完'],['自在','不用一直想別人怎麼看我'],['健康','爬樓梯不喘，睡醒有精神'],['好奇','聽到不懂的，當天就去查'],['果斷','點餐不用想十分鐘'],['財務自主','想休息一個月，不用擔心錢'],['有影響力','我說的事，真的有人去做']];
+const BANK=[['有智慧',['別人慌的時候，我看得出重點','說得出自己的看法，也說得出為什麼','發現自己想錯了，大方改過來','把書裡學到的，用在真的問題上']],
+['有表達力',['說完，大家馬上知道重點','開會時，帶大家做出決定','用英文聊天，不用先在心裡翻譯','把心裡的感覺，剛好說出來']],
+['有品味',['看完電影，說得出好在哪裡','穿得簡單，卻很像自己','房間裡每樣東西，都是真的喜歡','我推薦的，朋友也會愛上']],
+['溫柔',['朋友難過時，先聽完再說話','生氣的時候，也不說傷人的話','記得別人說過的小事','對犯錯的自己，也好好說話']],
+['勇敢',['會緊張，還是舉手了','說得出「我不要」','沒把握的事，先做再說','一個人去了沒去過的地方']],
+['自律',['說好要運動，下雨也去了','時間到就放下手機','沒有人催，也把事情做完','前一天就準備好明天的東西']],
+['獨立',['一個人，也能把日子過得很好','大事自己決定，也自己負責','遇到問題，先自己找答案','很愛一個人，也沒有忘記自己']],
+['有創意',['同一件事，想得出別的做法','把兩個不相關的東西放在一起','做出一個以前沒有的東西','有人說「你怎麼想得到」']],
+['幽默',['尷尬的時候，讓大家笑出來','能拿自己的糗事開玩笑','朋友心情不好，會想找我','很累的日子，也找得到好笑的事']],
+['可靠',['答應的事，準時做完','大家放心把重要的事交給我','做不到的，一開始就說清楚','出事的時候，第一個想到我']],
+['自在',['不用一直想別人怎麼看我','安靜不說話，也不尷尬','穿得舒服出門，心情很好','拒絕別人，不用想很久']],
+['健康',['睡醒很有精神','爬樓梯不喘','每週都有動一動','累了，知道要休息']],
+['好奇',['聽到不懂的，當天就去查','跟不同的人聊天，聽得入迷','走一條沒走過的路','一直問為什麼，問到懂']],
+['果斷',['點餐不用想十分鐘','要不要出門，一分鐘決定','選了就往前，不回頭後悔','資訊不夠，也敢先選一個']],
+['財務自主',['想休息一個月，不用擔心錢','知道錢花去哪裡','買喜歡的東西，不會有罪惡感','工作是因為喜歡，不是不得不']],
+['有影響力',['我說的事，真的有人去做','做的東西，幫到不認識的人','有人因為我，開始改變','把大家聚在一起，做成一件事']]];
+/* one trait at a time, answered by tapping; `ti` is the card being shown */
+let ti=null;const seen=j=>String(get('vision','v'+j)||'').split('；').map(x=>x.trim()).filter(Boolean);
 const DF=['n','v','act','see','first','d','star','k'],later=()=>{const a=get('vision','later');return Array.isArray(a)?a.filter(x=>x&&x.n):[]},life=i=>get('vision','k'+i)==='l',names=()=>[...DR().map(dn),...later().map(x=>x.n)].filter(Boolean);
 const grab=i=>Object.fromEntries(DF.map(f=>[f,get('vision',f+i)])),putD=(i,o)=>DF.forEach(f=>{const v=o[f]??'';if(get('vision',f+i)!==v)save('vision',f+i,v)});
 const undoV=()=>{const o=structuredClone(all('vision'));return()=>{const c=all('vision');for(const k of new Set([...Object.keys(o),...Object.keys(c)]))if(JSON.stringify(o[k])!==JSON.stringify(c[k]))save('vision',k,o[k]??'');draw()}};
@@ -254,13 +274,19 @@ let mg=null;
 const top=(h,x='')=>`<div class="top"><div class="in">${h}${x}</div></div>`;
 const tabs=(a,on)=>`<div class="tabs">${a.map(([h,l])=>`<a href="#${h}" class="${h===on?'on':''}">${l}</a>`).join('')}</div>`;
 const V={
-start(n){n=Math.min(11,Math.max(1,+n||1));const id='vision',i=mainD(),q='season-'+SQ(),nm0=dn(i),me=DR().filter(dn),day='#day-'+iso(cur());
+start(n){n=Math.min(11,Math.max(1,+n||1));const id='vision',i=mainD(),q='season-'+SQ(),nm0=dn(i),me=DR().filter(dn),mine0=me.filter(j=>!life(j)).length,day='#day-'+iso(cur());
  if(n===1)return top(`<h1 style="margin-top:10px">從想成為的樣子，<br>走到今天的一小步</h1>${ART('vision','鋼筆畫：檯燈、扶手椅和一疊書')}<ul class="lay" style="margin-top:8px">${[['看清楚','想成為怎樣的人，想過怎樣的生活'],['選一個','今年先往哪裡走'],['變成做得到','今年和這一季，先做到哪裡']].map(([a,b])=>`<li style="grid-template-columns:112px minmax(0,1fr)"><b>${a}</b><p>${b}</p></li>`).join('')}</ul><p style="margin-top:14px">不用一次寫完，隨時可以停，下次從停下的地方繼續。</p><a class="btn pri go" href="#start-2">開始</a><p style="padding:16px 0 4px"><a href="${day}">先跳過，直接寫今天</a></p>${LOCAL&&SB&&!ME?'<p class="mut" style="padding-top:8px">已經有帳號了？<a href="#search">登入</a></p>':''}`);
- const H=['你想成為怎樣的人？','對你來說，那是什麼樣子？','你想過怎樣的生活？',me.length?`你有 ${me.length} 個想成為的樣子`:'把想成為的樣子放在一起','今年先往哪裡走？','接下來會寫這些','這樣的人，平常會做什麼？','今年要做到什麼？','這一季先做到哪裡？','寫好了'][n-2];
- const mine=me.filter(j=>!life(j)),BN=BANK.map(x=>x[0]),wait=later().map(x=>x.n),chip=(j,t)=>`<button data-rmd="${j}" aria-pressed="true">${esc(t)}</button>`;
+ const H=['你想成為怎樣的人？',mine0?'':'對你來說，那是什麼樣子？','你想過怎樣的生活？',me.length?`你有 ${me.length} 個想成為的樣子`:'把想成為的樣子放在一起','今年先往哪裡走？','接下來會寫這些','這樣的人，平常會做什麼？','今年要做到什麼？','這一季先做到哪裡？','寫好了'][n-2];
+ const mine=me.filter(j=>!life(j)),BN=BANK.map(x=>x[0]),wait=later().map(x=>x.n),tc=Math.min(Math.max(0,mine.length-1),ti?.x??Math.max(0,mine.findIndex(j=>!seen(j).length))),chip=(j,t)=>`<button data-rmd="${j}" aria-pressed="true">${esc(t)}</button>`;
  const B={2:()=>`<p>點有感覺的，不用想太久。之後都能改。</p><div class="chips">${BN.map(x=>{const j=me.find(k=>dn(k)===x),w=wait.indexOf(x);return j!=null?chip(j,x):`<button ${w>=0?`data-bk="${w}"`:`data-tr="${x}" data-kd="p"`} aria-pressed="false">${x}</button>`}).join('')}${mine.filter(j=>!BN.includes(dn(j))).map(j=>chip(j,dn(j))).join('')}${wait.map((x,w)=>BN.includes(x)||later()[w].k==='l'?'':`<button data-bk="${w}" aria-pressed="false">${esc(x)}</button>`).join('')}</div><p class="mut" style="margin-top:8px">紅色是選好的，再點一次就取消。</p>${ADDF('p','上面沒有的，自己加','例如：說話溫和但有主見','adp')}
   ${DT('adm',false,'選不出來？','<p>想一個你很欣賞的人，可以是認識的人、名人，或故事裡的角色。你最想要他身上的哪一點？</p>'+ADDF('p','那一點是','例如：遇到事情很冷靜','ada'))}`,
- 3:()=>mine.length?`<p>同樣一個詞，每個人想的都不一樣。${mine.length>3?'不用每個都寫，先寫最有感覺的三個，其他之後再補。':'每個寫一句就好，不知道的先空著。'}</p>${mine.map(j=>T(id,'v'+j,`什麼時候，你會覺得自己「${esc(dn(j))}」？`,{p:'例如：'+(BANK.find(x=>x[0]===dn(j))?.[1]||'做了哪件事的時候'),r:mine.length>3?1:2})).join('')}`:'<p>還沒選特質。可以<a href="#start-2">回上一步</a>點幾個，也可以先往下，從想過的生活開始。</p>',
+ 3:()=>{if(!mine.length)return'<p>還沒選特質。可以<a href="#start-2">回上一步</a>點幾個，也可以先往下，從想過的生活開始。</p>';
+  const c=mine[tc],nm=dn(c),e=BANK.findIndex(x=>x[0]===nm),b=e>=0?e:BANK.findIndex(x=>nm.includes(x[0])),a=seen(c),did=mine.filter(j=>seen(j).length).length,own=a.length||ti?.own===c;
+  return`${mine.length>1?`<div class="dots">${mine.map((j,x)=>`<button data-ti="${x}" class="${seen(j).length?'did':''}" ${x===tc?'aria-current="true"':''}>${esc(dn(j))}</button>`).join('')}</div>`:''}
+  <div class="card"><img src="art/t-${b<0?16:b}.svg" alt="" width="240" height="140"><h2>${esc(nm)}</h2><p>${b<0?'哪一刻，你會覺得自己做到了？':'哪一刻最像你想要的？點一個，或兩個。'}</p>
+  ${b<0?'':`<div class="mo">${BANK[b][1].map((t,x)=>`<button data-mo="${c}|${b}|${x}" aria-pressed="${a.includes(t)}">${t}</button>`).join('')}</div>`}
+  ${own||b<0?T(id,'v'+c,b<0?'寫一個畫面就好':'你的版本，可以直接改',{r:1,p:'例如：那天我⋯⋯'}):`<p style="margin-top:14px"><button data-own="${c}">都不像，我自己說</button></p>`}
+  ${did>=3&&tc<mine.length-1?`<p class="mut" style="margin-top:16px">已經有 ${did} 個了，夠用了。<a href="#start-4">先往下走</a></p>`:''}</div>`},
  4:()=>`${UP('想成為的人',[mine.map(dn).join('、')],'這樣的你，普通的一天怎麼過？')}${T(id,'wed','想像一年後的普通星期三：幾點起床、做什麼、跟誰在一起？',{r:4})}<div id="wc">${CUTS()}</div>${ADDF('l','漏掉的，自己加','例如：和家人好好吃飯','adl')}<p class="mut" style="margin-top:8px">工作、學習、金錢、健康、關係、興趣，都想過了嗎？</p>`,
  5:()=>me.length?`<p>${mg!=null&&dn(mg)?`「${esc(dn(mg))}」要跟哪一個合在一起？`:'很像的可以合在一起，還不急的放到「以後再說」。'}</p><ul class="vl">${me.map(j=>`<li><input type="text" class="dir" id="ov${j}" aria-label="想成為的樣子" data-d="vision" data-k="n${j}" value="${esc(get(id,'n'+j))}">${get(id,'v'+j)?`<p class="mut">${esc(get(id,'v'+j))}</p>`:''}<div class="ops">${mg!=null&&dn(mg)?(mg===j?'<button data-mg="">不合了</button>':`<button class="pri" data-mw="${j}">跟這個合</button>`):`${me.length>1?`<button data-mg="${j}">合併</button>`:''}<button data-lt="${j}">以後再說</button>`}</div></li>`).join('')}</ul>${LATER()}${T(id,'say','想用一句話說的話，我想成為（可以不寫）',{r:2})}`:`<p>還沒有東西。<a href="#start-2">回去點幾個</a>，或寫下想過的生活。</p>${LATER()}`,
  6:()=>me.length?`<p>哪一個先做到，其他的也會跟著變好？選一個，最多兩個。沒選的都還在，之後可以換。</p><div class="pk ${me.length>6?'c2':''}">${me.map(j=>`<button data-sta="${j}" aria-pressed="${!!get(id,'star'+j)}"><b>${esc(dn(j))}</b>${get(id,'v'+j)?`<span>${esc(get(id,'v'+j))}</span>`:''}</button>`).join('')}</div>`:'<p>先<a href="#start-2">寫下想成為的樣子</a>，才有得選。</p>',
@@ -270,7 +296,7 @@ start(n){n=Math.min(11,Math.max(1,+n||1));const id='vision',i=mainD(),q='season-
  10:()=>`${UP('今年',[get(id,'see'+i)],'三個月內，先做到哪裡？')}<p style="margin-top:12px">這一季是 ${qm(SQ())}。先切一小塊，做得到比較重要。</p>${ex(LAY[3][2],'多練習主持')}${T(q,'g1_goal','這一季，我要完成',{r:2})}${T(q,'g1_fin','怎麼算完成',{p:'例如：三份議程都留著'})}${AIC(i)}`,
  11:()=>{const L=[['想成為',me.map(dn).join('、')],['今年先走',stars().map(dn).join('、')||nm0],['平常會做',get(id,'act'+i)],['今年',get(id,'see'+i)],['這一季',get(q,'g1_goal')]].filter(x=>String(x[1]||'').trim());return`${L.length?`<ul class="lay">${L.map(([a,b])=>`<li><b>${a}</b><p>${esc(b)}</p></li>`).join('')}</ul>`:'<p>還沒寫也沒關係，想到再回來。</p>'}<p style="margin-top:18px">月初寫這個月，週一寫這週，每日頁會提醒你。今天做什麼，你自己決定。</p><p style="margin-top:8px">想改的話，到「<a href="#vision">目標</a>」直接改，改完會自動儲存。</p>`}}[n]();
  const PT=[['看清楚',2,5],['選一個',6,6],['變成做得到',7,11]];
- return top(`<div class="row sp"><span class="mut">${PT.findIndex(x=>n<=x[2])+1}／3</span>${n<11?`<a href="${day}">今天先到這裡</a>`:''}</div><div class="pt">${PT.map(([l,a,z])=>`<div class="${n>=a&&n<=z?'on':''}">${l}<div>${Array.from({length:z-a+1},(_,k)=>`<i class="${a+k<=n?'f1':''}"></i>`).join('')}</div></div>`).join('')}</div><h1 style="font-size:32px;margin-top:20px">${H.replace("，","，<wbr>")}</h1>`)+`<div class="in"><div style="padding-top:12px">${B}</div><div class="step2"><a class="btn" href="#start-${n-1}">上一步</a>${n<11?`<a class="btn pri" href="#start-${n+1}">下一步</a>`:`<a class="btn pri" href="${day}">寫今天</a>`}</div></div>`},
+ return top(`<div class="row sp"><span class="mut">${PT.findIndex(x=>n<=x[2])+1}／3</span>${n<11?`<a href="${day}">今天先到這裡</a>`:''}</div><div class="pt">${PT.map(([l,a,z])=>`<div class="${n>=a&&n<=z?'on':''}">${l}<div>${Array.from({length:z-a+1},(_,k)=>`<i class="${a+k<=n?'f1':''}"></i>`).join('')}</div></div>`).join('')}</div>${H?`<h1 style="font-size:32px;margin-top:20px">${H.replace("，","，<wbr>")}</h1>`:""}`)+`<div class="in"><div style="padding-top:12px">${B}</div><div class="step2">${n===3&&tc>0?`<button data-ti="${tc-1}">上一個</button>`:`<a class="btn" href="#start-${n-1}">上一步</a>`}${n===3&&tc<mine.length-1?`<button class="pri" data-ti="${tc+1}">${seen(mine[tc]).length?'下一個':'先跳過'}</button>`:n<11?`<a class="btn pri" href="#start-${n+1}">下一步</a>`:`<a class="btn pri" href="${day}">寫今天</a>`}</div></div>`},
 write(s){const m=/^(\d{4}-\d\d-\d\d)-(\d)$/.exec(s||''),d=m?pd(m[1]):cur(),n=m?+m[2]:1,id='day-'+iso(d),t=add(d,1),nx='day-'+iso(t),L=['今天的時間去了哪裡？','今天的名詞','今天的收穫是什麼？','今天過得怎麼樣？','明天要做哪一小步？'];
  if(n>5)return top(`<h1>今天寫完了</h1><p>${parts(id).filter(x=>x[1]).length}／5 題，剩下的不寫也可以。</p>${ART(d.getMonth()+1,'鋼筆畫：'+MA[d.getMonth()])}<div class="ops"><a class="btn pri" href="#day-${iso(d)}">看今天這一頁</a></div>`)+`<div class="in">${FT('今天也寫了')}</div>`;
  const B=[()=>GRID(id),()=>TERM(id,d),()=>T(id,'gain','學到什麼',{r:4})+T(id,'gainuse','可以用在哪裡'),()=>`<p class="f">心情</p>${DOT(id,'mood','心情')}${T(id,'diary','想到什麼寫什麼',{r:6})}${PH(id)}`,()=>(get(id,'step')?`<p class="note">今天的一小步：${esc(get(id,'step'))}<br>${CK(id,'stepok','做完了')}</p>`:'')+(t<=Z?STEP(t,md(t)+' 的一小步'):'<p>今年的最後一天，辛苦了。</p>')][n-1]();
@@ -326,10 +352,10 @@ const txt=d=>{const o=[];for(const[k,l]of Object.entries(LB[kind(d)]||{})){const
 function slist(){if(!sq.trim())return'<p class="sec">輸入一個詞，就能找到日記、收穫、專案和點子。</p>';const q=sq.trim().toLowerCase(),r=[];for(const d of ids('').sort())for(const[l,v]of txt(d)){const i=v.toLowerCase().indexOf(q);if(i>=0)r.push(`<div class="item"><a href="#${esc(href(d))}"><p class="mut">${esc(nm(d))}　${esc(l)}</p><p>${esc(v.slice(Math.max(0,i-20),i))}<mark>${esc(v.slice(i,i+q.length))}</mark>${esc(v.slice(i+q.length,i+80))}</p></a></div>`)}return r.slice(0,100).join('')||'<p class="sec">找不到。</p>'}
 /* routing and drawing */
 let view='',arg='';
-function route(){const h=location.hash.slice(1),i=h.indexOf('-'),was=view;view=i<0?h:h.slice(0,i);arg=i<0?'':h.slice(i+1);if(!Object.hasOwn(V,view))view='day',arg='';if(was==='start'&&view!=='start'&&!get('vision','intro'))save('vision','intro','seen');if(was!==view||view!=='start')PB=null;mg=null;if(view==='start'){const k=+arg;if(k>=11)save('vision','at','done');else if(k>1&&get('vision','at')!=='done'&&+get('vision','at')!==k)save('vision','at',k)}draw();scrollTo(0,0)}
+function route(){const h=location.hash.slice(1),i=h.indexOf('-'),was=view;view=i<0?h:h.slice(0,i);arg=i<0?'':h.slice(i+1);if(!Object.hasOwn(V,view))view='day',arg='';if(was==='start'&&view!=='start'&&!get('vision','intro'))save('vision','intro','seen');if(was!==view||view!=='start')PB=null;mg=null;ti=null;if(view==='start'){const k=+arg;if(k>=11)save('vision','at','done');else if(k>1&&get('vision','at')!=='done'&&+get('vision','at')!==k)save('vision','at',k)}draw();scrollTo(0,0)}
 const grow=()=>{if(!CSS.supports('field-sizing','content'))M.querySelectorAll('textarea').forEach(e=>{e.style.height='auto';e.style.height=e.scrollHeight+'px'})};
 function draw(){const a=document.activeElement,fid=M.contains(a)?a.id:'',p=fid&&'selectionStart'in a?[a.selectionStart,a.selectionEnd]:0;const hk=view+arg,ol=draw.k===hk?[...M.querySelectorAll('details')].map(x=>[x.dataset.n,x.open]):[];draw.k=hk;document.body.dataset.v=view;M.innerHTML=V[view](arg);for(const[n,o]of ol){const e=M.querySelector(`details[data-n="${n}"]`);if(e)e.open=o||e.open}
- const on={write:0,day:0,week:0,month:1,vision:2,season:2,start:2,projects:3,proj:3}[view]??4;$('#nav').innerHTML=[['day-'+iso(cur()),'每日'],['month-'+mo(cur()),'月曆'],['vision','目標'],['projects','專案'],['ideas','收藏']].map(([h,l],i)=>`<a href="#${h}" class="${i===on?'on':''}" ${i===on?'aria-current="page"':''}>${l}</a>`).join('');grow();showPics();tbar();
+ const on={write:0,day:0,week:0,month:1,vision:2,season:2,start:2,projects:3,proj:3}[view]??4;$('#nav').innerHTML=[['day-'+iso(cur()),'每日'],['month-'+mo(cur()),'月曆'],['vision','目標'],['projects','專案'],['ideas','收藏']].map(([h,l],i)=>`<a href="#${h}" class="${i===on?'on':''}" ${i===on?'aria-current="page"':''}>${l}</a>`).join('');grow();showPics();tbar();{const e=M.querySelector('.dots [aria-current]');if(e)e.parentNode.scrollLeft=e.offsetLeft-e.parentNode.offsetLeft-(e.parentNode.clientWidth-e.offsetWidth)/2}
  if(fid){const e=document.getElementById(fid);if(e){e.focus({preventScroll:true});try{if(p)e.setSelectionRange(...p)}catch{}}}}
 addEventListener('hashchange',route);
 let comp=false,late=false;M.addEventListener('compositionstart',()=>comp=true);M.addEventListener('compositionend',()=>{comp=false;if(late){late=false;fresh()}});
@@ -355,6 +381,9 @@ M.addEventListener('submit',async e=>{e.preventDefault();
 const v=$('#nit').value.trim();if(!v)return;const d='idea-'+nid();save(d,'name',v);save(d,'date',today());$('#nit').value='';draw();$('#nit').focus()});
 M.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
  if(s.i!=null){if(pm()){if(e.detail===0)paint(+s.i,+s.i,true);return}const id=$('#g').dataset.id;pick=pick?.id===id&&pick.i===+s.i?null:{id,i:+s.i};draw();return}
+ if(s.ti){ti={x:+s.ti};draw();scrollTo(0,0);return}
+ if(s.own){ti={x:DR().filter(dn).filter(j=>!life(j)).indexOf(+s.own),own:+s.own};draw();$('#vision_v'+s.own)?.focus();return}
+ if(s.mo){const[c,b,x]=s.mo.split('|').map(Number),t=BANK[b][1][x],a=seen(c);save('vision','v'+c,(a.includes(t)?a.filter(y=>y!==t):[...a,t]).join('；'));ti={x:DR().filter(dn).filter(j=>!life(j)).indexOf(c),own:ti?.own};draw();return}
  if(s.newd){draw();const e=$('#dn'+free());e?.scrollIntoView({block:'center'});e?.focus();return}
  if(s.tr){addD(s.tr,s.kd);draw();return}
  if(s.rmd){const i=+s.rmd,u=undoV(),o=grab(i),full=o.v||o.act||o.see;if(full)save('vision','later',[...later(),o]);putD(i,{});draw();if(full)toast(`「${o.n}」放到以後再說了`,u);return}

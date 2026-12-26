@@ -36,7 +36,10 @@ async def main():
     for x in ('有智慧', '有表達力', '有品味'): await g.click(f'[data-tr={x}]')
     await g.click('[data-rmd] >> nth=0'); assert await g.locator('[data-rmd]').count() == 2; await g.click('[data-tr=有智慧]')
     await g.fill('#adp', '說話溫和'); await g.keyboard.press('Enter'); await g.click('summary:has-text("選不出來")'); await g.fill('#ada', '很冷靜'); await g.click('[data-addf]:has(#ada) button'); await shot(g, 'h2'); assert await g.locator('[data-rmd]').count() == 5
-    await nxt(g); await g.wait_for_timeout(100); assert await g.locator('main textarea').count() == 5; await g.fill('#vision_v2', '說得出電影好在哪裡'); await shot(g, 'h3')
+    await nxt(g); await g.wait_for_timeout(100); assert await g.locator('.card h2').inner_text() == '有智慧' and not await g.locator('main textarea').count(); await shot(g, 'h3')
+    assert await g.inner_text('.step2 .pri') == '先跳過'; await g.click('.mo button >> nth=1'); await shot(g, 'h3b'); assert await g.inner_text('.step2 .pri') == '下一個' and await g.input_value('#vision_v0') == '說得出自己的看法，也說得出為什麼'
+    await g.click('.mo button >> nth=2'); assert (await g.input_value('#vision_v0')).count('；') == 1; await g.click('.mo button >> nth=2'); await nxt(g); assert await g.locator('.card h2').inner_text() == '有表達力'; await nxt(g); await g.click('[data-own]'); await g.fill('#vision_v2', '說得出電影好在哪裡'); await nxt(g)
+    assert await g.locator('.card h2').inner_text() == '說話溫和'; await g.fill('#vision_v3', '不急著回嘴'); await g.click('[data-ti="1"]'); assert '夠用了' in await g.inner_text('.card'); await g.click('[data-ti="4"]'); await shot(g, 'h3c')
     await nxt(g); await g.wait_for_timeout(100); await g.fill('#vision_wed', '睡飽、吃完早餐去上班，做喜歡的工作，回家有寵物，練唱歌'); await g.wait_for_timeout(50); await g.click('[data-tr=做喜歡的工作]'); assert await g.locator('[data-rmd]').count() == 1; await g.click('[data-tr=練唱歌]'); await shot(g, 'h4')
     v = (await db(g))['vision']; assert not v.get('later') and v['n6'] == '練唱歌' and v['at'] == 4, v
     # 停下來，下次從停下的地方繼續
@@ -66,16 +69,16 @@ async def main():
     await db(g); st = await g.evaluate("localStorage['planner27-local']"); g = await new('2027-01-04T10:00:00+08:00'); await g.evaluate("s=>localStorage['planner27-local']=s", st); await g.goto('about:blank'); await g.goto(PAGE); await g.wait_for_timeout(400)
     assert '寫這個月' in await g.inner_text('.nx'); await g.click('.nx a'); await g.fill('#month-01_g1_goal', '主持 1 次'); await go(g, 'day'); await g.wait_for_timeout(100); assert '寫這週' in await g.inner_text('.nx'); await g.click('.nx a'); await g.wait_for_timeout(100); assert '這個月：主持 1 次' in await g.inner_text('main')
     # 特質那一句可以直接變成平常會做
-    g = await new(); await go(g, 'start-2'); await g.wait_for_timeout(80); await g.click('[data-tr=有品味]'); await go(g, 'start-3'); await g.wait_for_timeout(80); await g.fill('#vision_v0', '說得出好在哪裡'); await go(g, 'start-8'); await g.wait_for_timeout(80); await shot(g, 'h8'); await g.click('[data-usev]'); assert await g.input_value('#vision_act0') == '說得出好在哪裡'
+    g = await new(); await go(g, 'start-2'); await g.wait_for_timeout(80); await g.click('[data-tr=有品味]'); await go(g, 'start-3'); await g.wait_for_timeout(80); await g.click('[data-own]'); await g.fill('#vision_v0', '說得出好在哪裡'); await go(g, 'start-8'); await g.wait_for_timeout(80); await shot(g, 'h8'); await g.click('[data-usev]'); assert await g.input_value('#vision_act0') == '說得出好在哪裡'
     # 選項固定在原位：選了、取消、放到以後再說，都不會不見，拿回來時寫過的還在
     g = await new(); await go(g, 'start-2'); await g.wait_for_timeout(80); W = lambda: g.locator('.chips >> nth=0').locator('button').all_inner_texts(); w0 = await W(); assert len(w0) == 16
     await g.click('text="自在"'); await g.fill('#adp', '很冷靜'); await g.keyboard.press('Enter'); assert await W() == w0 + ['很冷靜']
-    await go(g, 'start-3'); await g.wait_for_timeout(80); await g.locator('main textarea').first.fill('不怕別人怎麼看'); await go(g, 'start-2'); await g.wait_for_timeout(80); await g.click('text="自在"'); assert await W() == w0 + ['很冷靜'] and await g.locator('[data-rmd]').count() == 1
+    await go(g, 'start-3'); await g.wait_for_timeout(80); await g.click('[data-own]'); await g.locator('main textarea').first.fill('不怕別人怎麼看'); await go(g, 'start-2'); await g.wait_for_timeout(80); await g.click('text="自在"'); assert await W() == w0 + ['很冷靜'] and await g.locator('[data-rmd]').count() == 1
     await shot(g, 'k2'); await g.click('text="自在"'); assert any(v == '不怕別人怎麼看' for v in (await db(g))['vision'].values()) and await g.locator('[data-rmd]').count() == 2
     # 沒有上限：16 個全選，再自己加；目標頁可以一直加
     g = await new(); await go(g, 'start-2'); await g.wait_for_timeout(80)
     for _ in range(16): await g.click('[data-tr] >> nth=0')
-    await g.fill('#adp', '第十七個'); await g.keyboard.press('Enter'); await go(g, 'start-3'); await g.wait_for_timeout(80); assert '先寫最有感覺的三個' in await g.inner_text('main') and await g.locator('main textarea').count() == 17; await g.fill('#vision_v16', '寫得到'); await go(g, 'start-5'); await g.wait_for_timeout(80); assert '你有 17 個' in await g.inner_text('h1'); await go(g, 'start-6'); await g.wait_for_timeout(80); await g.click('[data-sta="16"]'); await shot(g, 'n6')
+    await g.fill('#adp', '第十七個'); await g.keyboard.press('Enter'); await go(g, 'start-3'); await g.wait_for_timeout(80); assert await g.locator('.dots button').count() == 17; await g.click('[data-ti="16"]'); await g.fill('#vision_v16', '寫得到'); await shot(g, 'n3'); await go(g, 'start-5'); await g.wait_for_timeout(80); assert '你有 17 個' in await g.inner_text('h1'); await go(g, 'start-6'); await g.wait_for_timeout(80); await g.click('[data-sta="16"]'); await shot(g, 'n6')
     await go(g, 'vision'); await g.wait_for_timeout(80); assert await g.is_checked('#vision_star16'); await g.fill('#dn17', '第十八個'); await g.click('[data-newd]'); await g.fill('#dn18', '第十九個'); await shot(g, 'nv'); assert (await db(g))['vision']['n18'] == '第十九個'
     # 什麼都沒寫，一路按下一步也不會壞
     for w in (390, 320, 1100):
